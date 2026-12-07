@@ -1,0 +1,14 @@
+{
+  "name": "coffee",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pedido de café em grupo",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -35,7 +35,7 @@ main{padding:24px var(--gx)}
 {
 const CSS2=`
 .ordhead{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:12px}
-.ordrow{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-bottom:18px}.ordrow>.fs{flex:1 1 440px}.inwrap{position:relative;display:block}.inwrap input{padding-right:120px}.inwrap .ost{position:absolute;right:8px;top:50%;transform:translateY(-50%);pointer-events:none}.oacts{display:flex;flex-wrap:wrap;gap:10px}
+.ordrow{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-bottom:18px}.ordrow>.fs{flex:1 1 440px}.inwrap{position:relative;display:block}.inwrap input{padding-right:200px}.inwrap .ost{position:absolute;right:8px;top:50%;transform:translateY(-50%);pointer-events:none}.oacts{display:flex;flex-wrap:wrap;gap:10px}
 .tog{display:inline-flex;align-items:center;gap:8px}.tog svg{width:18px;height:18px;flex:none}.tog .chev{width:16px;height:16px;transition:transform .2s}
 .tog.on{background:var(--acc);border-color:var(--acc);color:#fff}.tog.on .chev{transform:rotate(180deg)}
 .imp{margin-top:-6px}
@@ -136,15 +136,18 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 @media(max-width:600px){.orow{grid-template-columns:minmax(0,1fr) auto}.orow .otot{grid-column:1/-1}}
 .bar{position:fixed;left:0;right:0;bottom:0;background:#111;color:#f4f2ec;padding:12px var(--gx);display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;z-index:5}
 .bar .btn{background:#f4f2ec;color:#111;border-color:#f4f2ec}
-.empty{border:2px dashed var(--line);border-radius:12px;padding:24px;text-align:center;color:var(--mut)}`;
+.empty{border:2px dashed var(--line);border-radius:12px;padding:24px;text-align:center;color:var(--mut)}
+.ordhead .full{grid-column:1/-1}.stsel{min-width:200px}.stsel select{font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:0 10px;min-height:44px;width:100%}.oacts{align-items:flex-end}
+.gate{max-width:360px;display:grid;gap:14px}.gate input{font-size:28px;letter-spacing:.4em;text-align:center}.gmsg{margin:0;color:var(--warn);font-weight:600}`;
 const st=document.createElement('style');st.textContent=CSS2;document.head.appendChild(st);
 
 const SRC=document.getElementById('main').textContent;
 const CSS=document.getElementById('css').textContent;
 const SEED=JSON.parse(document.getElementById('state').textContent);
+const SRV=window.COFFEE_SERVER||null;
 const BASE=SEED.rev||0,LOCAL=location.protocol==='file:';
-let S=SEED,dirty=false,art=null,dl=null,saving=false,msg='',confirmKey='',impOpen=false,impMsg='';
-try{const d=JSON.parse(localStorage.getItem('cafe-grupo-draft')||'null');if(d&&d.base===BASE&&d.state){S=d.state;dirty=true}}catch(e){}
+let S=SEED,dirty=false,art=null,dl=null,saving=false,msg='',confirmKey='',impOpen=false,impMsg='',srvRev=0,srvTimer=null,gate=SRV?'pin':'',gateMsg='',PIN='';
+if(!SRV)try{const d=JSON.parse(localStorage.getItem('cafe-grupo-draft')||'null');if(d&&d.base===BASE&&d.state){S=d.state;dirty=true}}catch(e){}
 const rid=()=>Math.random().toString(36).slice(2,9);
 function migrate(s){
   if(!s.orders){const o=s.order;o.id=o.id||'ped1';o.status='open';s.orders=[o];s.cur=o.id}
@@ -169,7 +172,10 @@ const coffee=id=>S.coffees.find(c=>c.id===id);
 const SZ={'250':'250g','500':'500g','1000':'1kg'};
 const GR=['Grão','Moído'];
 const ICO={'Grão':'<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><ellipse cx="12" cy="12" rx="6.5" ry="9.5" transform="rotate(30 12 12)" fill="currentColor"/><path d="M9.2 4.6c3.6 3.4-.6 8 5.6 14.8" fill="none" stroke-width="1.8" stroke-linecap="round" style="stroke:var(--sb)"/></svg>','Moído':'<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M2.5 20c1.6-5.6 5-8.6 9.5-8.6s7.9 3 9.5 8.6z" fill="currentColor"/><g fill="currentColor"><circle cx="7" cy="8.5" r="1.1"/><circle cx="11.5" cy="5.5" r="1.2"/><circle cx="16.5" cy="8" r="1"/><circle cx="13.8" cy="9.4" r=".8"/><circle cx="9.4" cy="10" r=".8"/><circle cx="19" cy="11.5" r=".7"/><circle cx="5" cy="12" r=".7"/></g></svg>'};
-const VIEWS=[['pedido','Pedido'],['fornecedor','Fornecedor'],['cardapio','Cardápio'],['precos','Preços'],['historico','Todos os pedidos']];
+const VIEWS=[['pedido','Pedido'],['fornecedor','Fornecedor'],['cardapio','Cardápio'],['precos','Preços'],['historico','Todos os pedidos']].filter(v=>!SRV||v[0]!=='historico');
+const STATUS=[['open','Em aberto'],['sent','Enviado'],['awaiting_reply','Aguardando resposta'],['awaiting_shipment','Aguardando envio'],['received','Recebido']];
+const stLabel=s=>(STATUS.find(x=>x[0]===s)||[0,s==='closed'?'Fechado':'Em aberto'])[1];
+const statusSel=o=>`<label class="fld stsel"><span>Status</span><select data-f="ostatus" data-oid="${esc(o.id)}">${[...STATUS,...(STATUS.some(x=>x[0]===o.status)?[]:[[o.status,stLabel(o.status)]])].map(([k,l])=>`<option value="${k}" ${k===o.status?'selected':''}>${l}</option>`).join('')}</select></label>`;
 const view=()=>VIEWS.some(v=>v[0]===location.hash.slice(1))?location.hash.slice(1):'pedido';
 const nm=o=>o.name||'Sem nome';
 
@@ -232,6 +238,7 @@ function hints(C){
 }
 function text(kind,C){
   const o=S.order,P=S.prices;
+  if(kind==='invite')return`*Café em grupo — ${o.title}*\nColoque o seu pedido em ${location.origin}/p/${SRV.num}\nPIN: ${PIN}`;
   if(kind==='sup'){let t=`*PEDIDO — ${o.title}*\nData: ${dbr(o.date)}\n`;if(o.address)t+=`Entregar em: ${o.address}\n`;if(o.contact)t+=`Contato: ${o.contact}\n`;
     for(const r of sheetRows()){t+=`\n*${r.c.name.toUpperCase()}*\n`;for(const sz of Object.keys(SZ))if(r.q[sz])t+=`• ${SZ[sz]} — grão: ${gq(r,sz,'Grão')} | moído: ${gq(r,sz,'Moído')}\n`}
     const tq=[['250',C.N],['500',C.A],['1000',C.B]].filter(([,v])=>v).map(([s,v])=>`${v}× ${SZ[s]}`).join(' · ');
@@ -252,15 +259,22 @@ function text(kind,C){
 }
 const bean=`<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="50" rx="30" ry="42" transform="rotate(30 50 50)" fill="#fff"/><path d="M30 18c22 14 4 38 26 64" stroke="currentColor" stroke-width="7" fill="none" stroke-linecap="round" transform="rotate(30 50 50) translate(-6 0)"/></svg>`;
 
-function headline(C){return`${S.coffees.filter(c=>c.available).length} cafés disponíveis · ${C.act.length} pessoa${C.act.length===1?'':'s'} no pedido atual · ${brl(C.total)}`}
+function headline(C){return`${SRV?`Pedido nº ${SRV.num} · `:''}${S.coffees.filter(c=>c.available).length} cafés disponíveis · ${C.act.length} pessoa${C.act.length===1?'':'s'} no pedido atual · ${brl(C.total)}`}
 function render(){
+  if(gate){app.innerHTML=vGate();document.getElementById('pin')?.focus();return}
   const v=view(),C=calc();
   const body=v==='pedido'?vPedido(C):v==='fornecedor'?vSup():v==='cardapio'?vMenu():v==='precos'?vPrices():vOrders();
   app.innerHTML=`<header class="top"><h1>Café em grupo</h1><p>${headline(C)}</p>
-  <nav class="tabs">${VIEWS.map(([h,l])=>`<a href="#${h}" class="${v===h?'on':''}">${l}</a>`).join('')}</nav></header><main>${body}</main>${vBar()}`;
-  if(v==='pedido'){renderSum(C);if(S.order.status!=='open')app.querySelectorAll('.fs input,.fs select,.fs button:not([data-act=paid])').forEach(e=>e.disabled=true)}if(v==='fornecedor')renderSheet(C);
+  <nav class="tabs">${VIEWS.map(([h,l])=>`<a href="#${h}" class="${v===h?'on':''}">${l}</a>`).join('')}${SRV?'<a href="/">Todos os pedidos</a>':''}</nav></header><main>${body}</main>${vBar()}`;
+  if(v==='pedido'){renderSum(C);if(S.order.status!=='open')app.querySelectorAll('.fs input,.fs select,.fs button:not([data-act=paid]):not([data-act=delivered])').forEach(e=>e.disabled=true)}if(v==='fornecedor')renderSheet(C);
+}
+function vGate(){
+  return`<header class="top"><h1>Café em grupo</h1><p>Pedido nº ${esc(SRV.num)}</p><nav class="tabs"><a href="/">Todos os pedidos</a></nav></header>
+  <main><form class="gate" id="gate"><label class="fld"><span>PIN do pedido (4 dígitos)</span><input id="pin" inputmode="numeric" maxlength="4" autocomplete="off" required></label>
+  <button class="btn">Abrir pedido</button>${gateMsg?`<p class="gmsg">${esc(gateMsg)}</p>`:''}<p class="mut" style="margin:0">Peça o PIN para quem criou o pedido.</p></form></main>`;
 }
 function vBar(){
+  if(SRV){if(!msg&&!dirty)return'';return`<div class="bar"><span>${esc(msg||(saving?'Salvando…':'Salvando em instantes…'))}</span>${/^Não|^Sem/.test(msg)?'<button class="btn" data-act="save">Tentar de novo</button>':''}</div>`}
   if(!art&&!LOCAL)return dirty?`<div class="bar"><span>Alterações guardadas só neste navegador.</span></div>`:'';
   if(!art)return`<div class="bar"><span>${dirty?'Salvo automaticamente neste navegador. Para guardar de vez, baixe o arquivo atualizado.':'Versão local: as alterações são salvas automaticamente neste navegador.'}</span><button class="btn" data-act="backup">Baixar arquivo atualizado</button></div>`;
   if(!dirty&&!msg)return'';
@@ -268,11 +282,12 @@ function vBar(){
 }
 function vPedido(C){
   const o=S.order,open=o.status==='open',a=`data-oid="${o.id}"`;
-  return`<div class="ordrow"><fieldset class="fs"><div class="ordhead"><label class="fld"><span>Nome do pedido</span><span class="inwrap"><input data-f="otitle" value="${esc(o.title)}"><span class="ost ${open?'open':'closed'}">${open?'Em aberto':'Fechado'}</span></span></label><label class="fld"><span>Data</span><input type="date" data-f="odate" value="${esc(o.date)}"></label></div></fieldset>
-  <div class="oacts">${open?`<button class="btn ghost" data-act="close-order" ${a}>Fechar</button>`:`<button class="btn" data-act="reopen" ${a}>Reabrir</button>`}
-  <button class="btn ghost tog ${impOpen?'on':''}" data-act="imp-toggle" aria-pressed="${impOpen}" aria-expanded="${impOpen}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></svg>Importar de um amigo<svg class="chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><button class="btn ghost" data-act="new-order">+ Novo pedido</button></div></div>
+  return`<div class="ordrow"><fieldset class="fs"><div class="ordhead"><label class="fld"><span>Nome do pedido</span><span class="inwrap"><input data-f="otitle" value="${esc(o.title)}"><span class="ost ${open?'open':'closed'}">${stLabel(o.status)}</span></span></label><label class="fld"><span>Data</span><input type="date" data-f="odate" value="${esc(o.date)}"></label>
+  <label class="fld full"><span>Endereço de entrega</span><input data-f="oaddr" value="${esc(o.address)}" placeholder="Onde a torrefação vai entregar"></label></div></fieldset>
+  <div class="oacts">${statusSel(o)}${SRV?'<button class="btn ghost" data-act="copy" data-k="invite">Copiar convite</button>':''}
+  <button class="btn ghost tog ${impOpen?'on':''}" data-act="imp-toggle" aria-pressed="${impOpen}" aria-expanded="${impOpen}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></svg>Importar de um amigo<svg class="chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>${SRV?'<a class="btn ghost" href="/#novo">+ Novo pedido</a>':'<button class="btn ghost" data-act="new-order">+ Novo pedido</button>'}</div></div>
   ${impOpen?`<div class="imp"><label class="fld"><span>Cole aqui a mensagem que seu amigo mandou (com o código CAFE:…)</span><textarea id="imp" rows="5"></textarea></label><div class="btns"><button class="btn" data-act="do-import">Importar para este pedido</button><button class="btn ghost" data-act="imp-toggle">Fechar</button></div>${impMsg?`<p class="impmsg" style="${/^Não/.test(impMsg)?'color:var(--warn)':''}">${esc(impMsg)}</p>`:''}</div>`:''}
-  ${open?'':`<p class="note">Este pedido está fechado: dá para consultar e marcar quem pagou, mas os itens ficam travados. Use “Reabrir” para mudar algo.</p>`}
+  ${open?'':`<p class="note">Este pedido está como “${stLabel(o.status)}”: dá para consultar e marcar quem pagou e quem recebeu, mas os itens ficam travados. Volte o status para “Em aberto” para mudar algo.</p>`}
   ${S.sample&&open?`<p class="note">Pedido de exemplo para mostrar o cálculo. Remova as pessoas com × ou crie um “+ Novo pedido”.</p>`:''}
   <div class="grid"><fieldset class="fs people">${o.people.length?o.people.map(p=>vPerson(p,C)).join(''):`<div class="empty">Ninguém no pedido ainda.</div>`}
   ${open?`<button class="btn ghost wide" data-act="add-person">+ Adicionar pessoa ou subgrupo</button>
@@ -283,7 +298,7 @@ function vPerson(p,C){
   const b=billOf(C,p),u=unitOf(C,p),av=S.coffees.filter(c=>c.available),a=`data-pid="${p.id}"`;
   const cardTot=C.U.filter(x=>x.card===p).reduce((s,x)=>s+x.total,0),others=b.units.length>1&&b.total!==u.total;
   return`<section class="person ${p.paid&&b.total?'paid':''}"><div class="ph"><input class="pname" data-f="pname" ${a} value="${esc(p.name)}" placeholder="Nome" aria-label="Nome">
-  ${b.total?`<button class="chip ${p.paid?'on':''}" data-act="paid" ${a}>${p.paid?'✓ Pago':'Marcar pago'}</button>`:''}<span class="ptot" title="Quanto ${esc(nm(p))} paga">${brl(b.total)}</span>
+  ${b.total?`<button class="chip ${p.paid?'on':''}" data-act="paid" ${a}>${p.paid?'✓ Pago':'Marcar pago'}</button>`:''}${u.total?dchip(p,a):''}<span class="ptot" title="Quanto ${esc(nm(p))} paga">${brl(b.total)}</span>
   <button class="x" data-act="del-person" ${a} aria-label="Remover" title="${confirmKey==='dp'+p.id?'Clique de novo para remover':'Remover'}" style="${confirmKey==='dp'+p.id?'color:var(--warn)':''}">×</button></div>
   ${p.items.map(it=>vItem(p,null,it,av)).join('')}
   <div class="pf"><span class="ibs"><button class="ib" data-act="add-item" ${a} aria-label="Adicionar café" data-tip="Adicionar café"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 10h11v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M15 12h1.5a2.5 2.5 0 0 1 0 5H15"/><path d="M8 3v3M11.5 3v3"/><circle cx="19" cy="5" r="0" /><path d="M19 2v6M16 5h6"/></svg></button><button class="ib" data-act="add-mem" ${a} aria-label="Adicionar pessoa neste subgrupo" data-tip="Adicionar pessoa neste subgrupo"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M19 8v6M16 11h6"/></svg></button> <button class="ib" data-act="send-card" ${a} aria-label="Compartilhar este pedido" data-tip="Compartilhar este pedido"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button></span><span class="mut">${u.total?`café ${brl(u.coffee)} + entrega ${brl(u.fee)}`:''}${others?` · paga também por ${b.units.length-1} pessoa${b.units.length>2?'s':''}`:''}</span></div>
@@ -291,11 +306,12 @@ function vPerson(p,C){
   ${p.members.map(m=>vMem(p,m,C,av)).join('')}
   ${p.members.length?`<div class="subt"><span>Subgrupo de <span data-rn="${p.id}">${esc(nm(p))}</span></span><strong>${brl(cardTot)}</strong></div>`:''}</section>`;
 }
+const dchip=(o,a)=>`<button class="chip ${o.delivered?'on':''}" data-act="delivered" ${a}>${o.delivered?'✓ Entregue':'Marcar entregue'}</button>`;
 function vMem(p,m,C,av){
   const u=unitOf(C,m),self=m.payer==='self',a=`data-pid="${p.id}" data-mid="${m.id}"`,dk='dm'+m.id;
   return`<div class="mem"><div class="mh"><input class="mname" data-f="pname" ${a} value="${esc(m.name)}" placeholder="Nome" aria-label="Nome">
   <select data-f="payer" ${a} aria-label="Quem paga"><option value="resp" data-rn="${p.id}" data-suf=" paga" ${self?'':'selected'}>${esc(nm(p))} paga</option><option value="self" ${self?'selected':''}>Paga o próprio</option></select>
-  ${self&&u.total?`<button class="chip ${m.paid?'on':''}" data-act="paid" ${a}>${m.paid?'✓ Pago':'Marcar pago'}</button>`:''}
+  ${self&&u.total?`<button class="chip ${m.paid?'on':''}" data-act="paid" ${a}>${m.paid?'✓ Pago':'Marcar pago'}</button>`:''}${u.total?dchip(m,a):''}
   <span class="mtot">${brl(u.total)}</span>${self?'':`<span class="via">na conta de <span data-rn="${p.id}">${esc(nm(p))}</span></span>`}
   <button class="x" data-act="del-mem" ${a} aria-label="Remover" style="${confirmKey===dk?'color:var(--warn)':''}" title="${confirmKey===dk?'Clique de novo para remover':'Remover'}">×</button></div>
   ${m.items.map(it=>vItem(p,m,it,av)).join('')}
@@ -322,6 +338,7 @@ function renderSum(C){
   ${h.length?`<ul class="hints">${h.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}
   <h3>Para a torrefação</h3>${supTable(C,sheetRows(),true)}
   <h3>Pagamentos</h3><div class="meter"><i style="width:${C.total?Math.min(100,rec/C.total*100):0}%"></i></div><p style="margin:0">${paid.length} de ${C.actBills.length} pagaram · recebido ${brl(rec)} · falta ${brl(Math.max(0,C.total-rec))}</p>
+  <h3>Entregas</h3><div class="meter"><i style="width:${C.act.length?C.act.filter(x=>x.who.delivered).length/C.act.length*100:0}%"></i></div><p style="margin:0">${C.act.filter(x=>x.who.delivered).length} de ${C.act.length} já receberam${C.act.some(x=>!x.who.delivered)?` · falta: ${esc(C.act.filter(x=>!x.who.delivered).map(x=>nm(x.who)).join(', '))}`:''}</p>
   <div class="btns"><a class="btn" href="#fornecedor">Pedido p/ fornecedor</a><button class="btn ghost" data-act="copy" data-k="charge">Copiar cobrança</button><button class="btn ghost" data-act="copy" data-k="menu">Copiar cardápio</button></div><div id="out"></div>`;
 }
 function vSup(){
@@ -331,8 +348,8 @@ function vSup(){
   <label class="fld"><span>Contato</span><input data-f="ocont" value="${esc(o.contact)}" placeholder="Nome e telefone"></label>
   <label class="fld"><span>Observações</span><input data-f="oobs" value="${esc(o.obs)}" placeholder="Ex.: entregar à tarde"></label>
   <label class="ck"><input type="checkbox" data-f="osplit" ${o.split?'checked':''}> Incluir a lista por pessoa (para embalar separado)</label>
-  <div class="btns"><button class="btn" data-act="png">Baixar imagem</button><button class="btn ghost" data-act="copy" data-k="sup">Copiar texto</button>${LOCAL?'<button class="btn ghost" data-act="print">Imprimir / PDF</button>':''}</div>
-  <p class="mut" style="margin:0;font-size:14px">A imagem é boa para mandar no WhatsApp; o texto já vem com negrito do WhatsApp.${LOCAL?'':' Para imprimir ou gerar PDF, use a cópia no computador (aba Preços).'}</p><div id="out"></div></div>
+  <div class="btns"><button class="btn" data-act="png">Baixar imagem</button><button class="btn ghost" data-act="copy" data-k="sup">Copiar texto</button>${LOCAL||SRV?'<button class="btn ghost" data-act="print">Imprimir / PDF</button>':''}</div>
+  <p class="mut" style="margin:0;font-size:14px">A imagem é boa para mandar no WhatsApp; o texto já vem com negrito do WhatsApp.${LOCAL||SRV?'':' Para imprimir ou gerar PDF, use a cópia no computador (aba Preços).'}</p><div id="out"></div></div>
   <article class="sheet" id="sheet" aria-label="Pedido para o fornecedor"></article></div>`;
 }
 function renderSheet(C){
@@ -404,20 +421,21 @@ function vPrices(){
 function vOrders(){
   const row=o=>{const C=calc(o),cur=o.id===S.cur,open=o.status==='open',a=`data-oid="${o.id}"`;
     return`<div class="orow ${cur?'cur':''}"><button class="otitle" data-act="open-order" ${a}><strong>${esc(o.title||'Sem nome')}</strong><span class="mut">${esc(dbr(o.date)||'sem data')} · ${C.act.length} pessoa${C.act.length===1?'':'s'} · ${C.N+C.A+C.B} pacotes${cur?' · em edição':''}</span></button>
-    <span class="ost ${open?'open':'closed'}">${open?'Em aberto':'Fechado'}</span><span class="otot">${brl(C.total)}</span>
-    <div class="oact">${open?`<button class="lnk" data-act="open-order" ${a}>Editar</button><button class="lnk" data-act="close-order" ${a}>Fechar</button>`:`<button class="lnk" data-act="open-order" ${a}>Ver</button><button class="lnk" data-act="reopen" ${a}>Reabrir</button>`}
+    <span class="ost ${open?'open':'closed'}">${stLabel(o.status)}</span><span class="otot">${brl(C.total)}</span>
+    <div class="oact"><button class="lnk" data-act="open-order" ${a}>${open?'Editar':'Ver'}</button>
     <button class="lnk" data-act="dup-order" ${a}>Duplicar</button><button class="lnk" data-act="friend-file" ${a}>Arquivo para os amigos</button><button class="lnk" style="color:var(--warn)" data-act="del-order" ${a}>${confirmKey==='do'+o.id?'Confirmar exclusão':'Excluir'}</button></div></div>`};
   const op=S.orders.filter(o=>o.status==='open'),cl=S.orders.filter(o=>o.status!=='open'),H=S.history;
-  return`<div class="hist"><div class="menuhead"><p>Clique num pedido para abrir. Os fechados ficam travados (só dá para marcar pagamentos) até você reabrir. “Duplicar” cria um pedido novo em aberto com as mesmas pessoas e cafés. “Arquivo para os amigos” baixa um HTML só com aquele pedido, o cardápio e os preços, para seus amigos preencherem e te mandarem o pedido deles.</p><button class="btn" data-act="new-order">+ Novo pedido</button></div>
+  return`<div class="hist"><div class="menuhead"><p>Clique num pedido para abrir. Os que saíram de “Em aberto” ficam travados (só dá para marcar pagamentos e entregas) até você voltar o status. “Duplicar” cria um pedido novo em aberto com as mesmas pessoas e cafés. “Arquivo para os amigos” baixa um HTML só com aquele pedido, o cardápio e os preços, para seus amigos preencherem e te mandarem o pedido deles.</p><button class="btn" data-act="new-order">+ Novo pedido</button></div>
   <h2 class="hh">Em aberto · ${op.length}</h2>${op.map(row).join('')||'<p class="mut" style="margin:0">Nenhum pedido em aberto.</p>'}
-  <h2 class="hh">Fechados · ${cl.length}</h2>${cl.map(row).join('')||'<p class="mut" style="margin:0">Nenhum pedido fechado.</p>'}
+  <h2 class="hh">Enviados e concluídos · ${cl.length}</h2>${cl.map(row).join('')||'<p class="mut" style="margin:0">Nenhum pedido fora de “Em aberto”.</p>'}
   ${H.length?`<h2 class="hh">Arquivados antes (só texto)</h2>${H.map(h=>`<details><summary><span>${esc(h.title)} · ${esc(dbr(h.date))}</span><span>${esc(brl(h.total))} · ${h.people} pessoa${h.people===1?'':'s'}</span></summary><pre>${esc(h.sup)}</pre><pre>${esc(h.charge)}</pre>
   <button class="lnk" style="color:var(--warn)" data-act="del-hist" data-hid="${esc(h.id)}">${confirmKey==='dh'+h.id?'Confirmar exclusão':'Excluir do histórico'}</button></details>`).join('')}`:''}</div>`;
 }
-function touch(full){dirty=true;msg='';try{localStorage.setItem('cafe-grupo-draft',JSON.stringify({base:BASE,state:S}))}catch(e){}
+function touch(full){dirty=true;msg='';if(SRV){clearTimeout(srvTimer);srvTimer=setTimeout(save,1200)}else try{localStorage.setItem('cafe-grupo-draft',JSON.stringify({base:BASE,state:S}))}catch(e){}
   if(full)return render();
   const C=calc();renderSum(C);renderSheet(C);const t=document.querySelector('.top p');if(t)t.textContent=headline(C);
-  const bar=document.querySelector('.bar');if(bar)bar.remove();app.insertAdjacentHTML('beforeend',vBar())}
+  bar()}
+function bar(){const b=document.querySelector('.bar');if(b)b.remove();if(!gate)app.insertAdjacentHTML('beforeend',vBar())}
 const person=id=>S.order.people.find(p=>p.id===id);
 const owner=(pid,mid)=>mid?person(pid)?.members.find(m=>m.id===mid):person(pid);
 const item=(pid,mid,iid)=>owner(pid,mid)?.items.find(i=>i.id===iid);
@@ -443,7 +461,7 @@ function importCard(text){
 function note(t){const out=document.getElementById('out');if(out)out.innerHTML=`<p>${esc(t)}</p>`}
 async function giveFile(name,data){
   if(dl){try{await dl.save({filename:name,data});note('Arquivo salvo.');return}catch(e){note(e&&e.code==='declined'?'Download cancelado.':'Não foi possível baixar nesta visualização.');return}}
-  if(LOCAL){const u=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type:'text/html'})),l=document.createElement('a');l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),3000);return}
+  if(LOCAL||SRV){const u=URL.createObjectURL(data instanceof Blob?data:new Blob([data],{type:'text/html'})),l=document.createElement('a');l.href=u;l.download=name;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),3000);return}
   note('Download indisponível nesta visualização.');
 }
 
@@ -466,19 +484,18 @@ app.addEventListener('click',async e=>{
   if(act==='del-person'){if(prev!=='dp'+d.pid){confirmKey='dp'+d.pid;render();return}S.order.people=S.order.people.filter(p=>p.id!==d.pid);if(!S.order.people.length)S.sample=false}
   else if(act==='del-mem'){if(prev!=='dm'+d.mid){confirmKey='dm'+d.mid;render();return}const p=person(d.pid);p.members=p.members.filter(m=>m.id!==d.mid)}
   else if(act==='paid'){const o=owner(d.pid,d.mid);o.paid=!o.paid}
+  else if(act==='delivered'){const o=owner(d.pid,d.mid);o.delivered=!o.delivered}
   else if(act==='add-item')owner(d.pid,d.mid).items.push(newItem());
   else if(act==='del-item'){const o=owner(d.pid,d.mid);o.items=o.items.filter(i=>i.id!==d.iid)}
   else if(act==='grind')item(d.pid,d.mid,d.iid).grind=d.g;
   else if(act==='inc')item(d.pid,d.mid,d.iid).qty++;
   else if(act==='dec'){const it=item(d.pid,d.mid,d.iid);if(it.qty>1)it.qty--;else{const o=owner(d.pid,d.mid);o.items=o.items.filter(i=>i!==it)}}
-  else if(act==='close-order'){const o=S.orders.find(x=>x.id===d.oid);o.status='closed';o.closedAt=today()}
-  else if(act==='reopen'){const o=S.orders.find(x=>x.id===d.oid);o.status='open';S.cur=o.id;if(view()!=='pedido'){touch(false);location.hash='pedido';return}}
   else if(act==='open-order'){S.cur=d.oid;if(view()!=='pedido'){location.hash='pedido';return}}
   else if(act==='new-order'){const c=S.order,ex=n=>/\(exemplo\)/.test(n),o={id:uid(),status:'open',title:'Novo pedido',date:today(),address:c?c.address:'',contact:c?c.contact:'',obs:'',split:c?c.split:false,
       people:(c?c.people:[]).filter(p=>!ex(p.name)).map(p=>({id:uid(),name:p.name,paid:false,items:[],members:p.members.filter(m=>!ex(m.name)).map(m=>({id:uid(),name:m.name,payer:m.payer,paid:false,items:[]}))}))};
     S.orders.unshift(o);S.cur=o.id;S.sample=false;touch(false);if(view()!=='pedido'){location.hash='pedido';return}}
   else if(act==='dup-order'){const src=S.orders.find(x=>x.id===d.oid),o=JSON.parse(JSON.stringify(src));o.id=uid();o.status='open';delete o.closedAt;o.title='Cópia de '+src.title;o.date=today();
-    for(const p of o.people){p.paid=false;for(const m of p.members)m.paid=false}S.orders.unshift(o);S.cur=o.id;touch(false);if(view()!=='pedido'){location.hash='pedido';return}}
+    for(const p of o.people){p.paid=p.delivered=false;for(const m of p.members)m.paid=m.delivered=false}S.orders.unshift(o);S.cur=o.id;touch(false);if(view()!=='pedido'){location.hash='pedido';return}}
   else if(act==='del-order'){if(prev!=='do'+d.oid){confirmKey='do'+d.oid;render();return}S.orders=S.orders.filter(x=>x.id!==d.oid);
     if(!S.orders.some(x=>x.id===S.cur)){const op=S.orders.find(x=>x.status==='open');if(op)S.cur=op.id;else{const n={id:uid(),status:'open',title:'Novo pedido',date:today(),people:[],address:'',contact:'',obs:'',split:false};S.orders.unshift(n);S.cur=n.id}}}
   else if(act==='avail'){const c=coffee(d.cid);c.available=!c.available}
@@ -490,7 +507,8 @@ app.addEventListener('click',async e=>{
 });
 function field(e,full){
   const t=e.target,d=t.dataset;if(!d.f)return;const o=S.order;
-  if(d.f==='otitle')o.title=t.value;else if(d.f==='odate')o.date=t.value;
+  if(d.f==='ostatus'){const x=S.orders.find(q=>q.id===d.oid);x.status=t.value;if(t.value!=='open'&&!x.closedAt)x.closedAt=today();full=true}
+  else if(d.f==='otitle')o.title=t.value;else if(d.f==='odate')o.date=t.value;
   else if(d.f==='oaddr')o.address=t.value;else if(d.f==='ocont')o.contact=t.value;else if(d.f==='oobs')o.obs=t.value;
   else if(d.f==='osplit'){o.split=t.checked;full=true}
   else if(d.f==='pname')owner(d.pid,d.mid).name=t.value;
@@ -509,13 +527,42 @@ function doc(state){
   const clean=JSON.parse(JSON.stringify(state));clean.coffees.forEach(c=>delete c._edit);
   return'<!DOCTYPE html>\n<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pedido de café em grupo</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet"><style id="css">'+CSS+'</style></head><body><div id="app"><header class="top"><h1>Café em grupo</h1><p>Carregando…</p></header></div><script type="application/json" id="state">'+JSON.stringify(clean).replace(/</g,'\\u003c')+'</'+'script><script id="main">'+SRC+'</'+'script></body></html>';
 }
+const PIN_KEY=SRV?'coffee-pin-'+SRV.num:'';
+function plain(s){const c=JSON.parse(JSON.stringify(s));c.coffees.forEach(x=>delete x._edit);return c}
+const api=(method,body)=>fetch('/api/orders/'+encodeURIComponent(SRV.num),{method,headers:{'content-type':'application/json','x-pin':PIN},body});
+function load(d){S=migrate(d.state);srvRev=d.rev;dirty=false}
+async function unlock(p){
+  PIN=p;gateMsg='';
+  try{const r=await api('GET');
+    if(r.ok){try{sessionStorage.setItem(PIN_KEY,p)}catch(e){}load(await r.json());gate='';render();return}
+    gateMsg=r.status===401?'PIN errado.':r.status===429?'Muitas tentativas erradas. Espere alguns minutos.':r.status===404?'Pedido não encontrado.':'Não deu para abrir agora. Tente de novo.'}
+  catch(e){gateMsg='Sem conexão. Tente de novo.'}
+  PIN='';try{sessionStorage.removeItem(PIN_KEY)}catch(e){}gate='pin';render();
+}
+async function srvSave(){
+  clearTimeout(srvTimer);if(saving){srvTimer=setTimeout(srvSave,800);return}if(!dirty)return;
+  saving=true;dirty=false;msg='';bar();
+  try{const r=await api('PUT',JSON.stringify({rev:srvRev,state:plain(S)}));
+    if(r.status===409){load(await r.json());msg='Outra pessoa salvou ao mesmo tempo. Carreguei a versão mais nova: confira e refaça sua última alteração, se precisar.';saving=false;render();return}
+    if(r.ok){srvRev=(await r.json()).rev;if(!dirty){msg='Salvo.';setTimeout(()=>{if(msg==='Salvo.'){msg='';bar()}},1500)}}
+    else{dirty=true;msg=r.status===401?'Não deu para salvar: o PIN não confere. Recarregue a página.':'Não deu para salvar agora.'}}
+  catch(e){dirty=true;msg='Sem conexão: não deu para salvar agora.'}
+  saving=false;if(dirty&&!msg)srvTimer=setTimeout(srvSave,800);bar();
+}
+async function refresh(){
+  if(!SRV||gate||dirty||saving||document.visibilityState!=='visible')return;
+  try{const r=await api('GET');if(r.ok){const d=await r.json();if(d.rev!==srvRev&&!dirty&&!saving){load(d);render()}}}catch(e){}
+}
+app.addEventListener('submit',e=>{if(e.target.id!=='gate')return;e.preventDefault();const p=document.getElementById('pin').value.trim();if(!/^\d{4}$/.test(p)){gateMsg='O PIN tem 4 dígitos.';render();return}unlock(p)});
+document.addEventListener('visibilitychange',refresh);
 async function save(){
+  if(SRV)return srvSave();
   if(!art||saving)return;saving=true;msg='Salvando…';render();
   try{await art.publish(doc({...S,rev:Date.now()}));msg='Salvo.';dirty=false;try{localStorage.removeItem('cafe-grupo-draft')}catch(e){}}
   catch(err){const c=String(err&&(err.code||err.message||err));msg=/conflict/.test(c)?'Outra versão foi salva antes; a página vai recarregar.':/not_(granted|writer)/.test(c)?'Você só tem acesso de leitura a esta página.':'Não deu para salvar agora. Tente de novo.'}
   saving=false;render();
 }
-render();
-if(window.claude&&claude.use){claude.use('artifact').then(a=>{art=a;render()}).catch(()=>{});claude.use('downloads').then(x=>{dl=x}).catch(()=>{})}
+if(SRV){let p='';try{p=sessionStorage.getItem(PIN_KEY)||''}catch(e){}if(p)unlock(p);else render()}else render();
+if(!SRV&&window.claude&&claude.use){claude.use('artifact').then(a=>{art=a;render()}).catch(()=>{});claude.use('downloads').then(x=>{dl=x}).catch(()=>{})}
 }
 </script></body></html>
