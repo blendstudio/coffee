@@ -7,21 +7,24 @@ const os = require('os');
 const path = require('path');
 const { createServer } = require('../server');
 
-async function start(date = '2026-12-07T15:00:00Z') {
-  const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'coffee-'));
+async function start({ date = '2026-12-07T15:00:00Z', adminPin = '9876', dataDir } = {}) {
+  const dir = dataDir || fs.mkdtempSync(path.join(os.tmpdir(), 'coffee-'));
   const clock = { now: new Date(date) };
-  const server = createServer({ dataDir, now: () => clock.now });
+  const server = createServer({ dataDir: dir, now: () => clock.now, adminPin });
   await new Promise((r) => server.listen(0, r));
   const base = `http://127.0.0.1:${server.address().port}`;
-  const call = (method, p, { body, pin } = {}) => fetch(base + p, {
+  const call = (method, p, { body, pin, admin } = {}) => fetch(base + p, {
     method,
-    headers: { 'content-type': 'application/json', ...(pin ? { 'x-pin': pin } : {}) },
+    headers: {
+      'content-type': 'application/json', ...(pin ? { 'x-pin': pin } : {}), ...(admin ? { 'x-admin-pin': admin } : {}),
+    },
     body: body && JSON.stringify(body),
   });
-  return { server, call, clock };
+  return { server, call, clock, dir };
 }
 
 const create = async (call, pin = '1234', title = 'Teste') => (await call('POST', '/api/orders', { body: { pin, title } })).json();
+const getOrder = async (call, num, pin = '1234') => (await call('GET', `/api/orders/${num}`, { pin })).json();
 
 test('numera pedidos como ANOMESSEQ e reinicia a cada mês', async (t) => {
   const { server, call, clock } = await start();
@@ -33,7 +36,7 @@ test('numera pedidos como ANOMESSEQ e reinicia a cada mês', async (t) => {
 });
 
 test('usa o mês de Brasília, não o de UTC', async (t) => {
-  const { server, call } = await start('2027-01-01T01:00:00Z');
+  const { server, call } = await start({ date: '2027-01-01T01:00:00Z' });
   t.after(() => server.close());
   assert.strictEqual((await create(call)).num, '2026120001');
 });
@@ -44,44 +47,48 @@ test('exige PIN de 4 dígitos para criar', async (t) => {
   assert.strictEqual((await call('POST', '/api/orders', { body: { pin: '12a4' } })).status, 400);
 });
 
-test('só abre e salva com o PIN certo', async (t) => {
+test('pedido novo vem com o frete padrão do catálogo e sem pessoas', async (t) => {
   const { server, call } = await start();
   t.after(() => server.close());
   const { num } = await create(call, '4321', 'Dezembro');
-  assert.strictEqual((await call('GET', `/api/orders/${num}`, { pin: '0000' })).status, 401);
-  const r = await call('GET', `/api/orders/${num}`, { pin: '4321' });
-  assert.strictEqual(r.status, 200);
-  const { rev, state } = await r.json();
-  assert.strictEqual(state.orders[0].id, num);
-  assert.strictEqual(state.orders[0].title, 'Dezembro');
-  assert.strictEqual(state.orders[0].status, 'open');
-  assert.strictEqual(state.prices.pix, '');
-
-  state.orders[0].status = 'sent';
-  state.orders[0].people.push({ id: 'p1', name: 'Ana', paid: false, delivered: true, items: [], members: [] });
-  assert.strictEqual((await call('PUT', `/api/orders/${num}`, { pin: '0000', body: { rev, state } })).status, 401);
-  const saved = await call('PUT', `/api/orders/${num}`, { pin: '4321', body: { rev, state } });
-  assert.strictEqual(saved.status, 200);
-
-  const list = await (await call('GET', '/api/orders')).json();
-  assert.deepStrictEqual(list.map((o) => [o.num, o.status, o.people]), [[num, 'sent', 1]]);
-  assert.ok(!('state' in list[0]));
+  const { order } = await getOrder(call, num, '4321');
+  assert.strictEqual(order.id, num);
+  assert.strictEqual(order.title, 'Dezembro');
+  assert.strictEqual(order.status, 'open');
+  assert.strictEqual(order.delivery, 8);
+  assert.deepStrictEqual(order.people, []);
+  assert.ok(!('coffees' in order) && !('prices' in order));
 });
 
-test('recusa salvar sobre uma versão mais nova', async (t) => {
+test('só abre e salva o pedido com o PIN certo', async (t) => {
+  const { server, call } = await start();
+  t.after(() => server.close());
+  const { num } = await create(call, '4321');
+  assert.strictEqual((await call('GET', `/api/orders/${num}`, { pin: '0000' })).status, 401);
+  const { rev, order } = await getOrder(call, num, '4321');
+  order.status = 'sent';
+  order.people.push({ id: 'p1', name: 'Ana', paid: false, delivered: true, items: [], members: [] });
+  assert.strictEqual((await call('PUT', `/api/orders/${num}`, { pin: '0000', body: { rev, order } })).status, 401);
+  assert.strictEqual((await call('PUT', `/api/orders/${num}`, { pin: '4321', body: { rev, order } })).status, 200);
+  const list = await (await call('GET', '/api/orders')).json();
+  assert.deepStrictEqual(list.map((o) => [o.num, o.status, o.people]), [[num, 'sent', 1]]);
+  assert.ok(!('order' in list[0]));
+});
+
+test('recusa salvar o pedido sobre uma versão mais nova', async (t) => {
   const { server, call } = await start();
   t.after(() => server.close());
   const { num } = await create(call);
-  const { rev, state } = await (await call('GET', `/api/orders/${num}`, { pin: '1234' })).json();
-  state.orders[0].title = 'Primeiro';
-  assert.strictEqual((await call('PUT', `/api/orders/${num}`, { pin: '1234', body: { rev, state } })).status, 200);
-  state.orders[0].title = 'Segundo';
-  const conflict = await call('PUT', `/api/orders/${num}`, { pin: '1234', body: { rev, state } });
+  const { rev, order } = await getOrder(call, num);
+  order.title = 'Primeiro';
+  assert.strictEqual((await call('PUT', `/api/orders/${num}`, { pin: '1234', body: { rev, order } })).status, 200);
+  order.title = 'Segundo';
+  const conflict = await call('PUT', `/api/orders/${num}`, { pin: '1234', body: { rev, order } });
   assert.strictEqual(conflict.status, 409);
-  assert.strictEqual((await conflict.json()).state.orders[0].title, 'Primeiro');
+  assert.strictEqual((await conflict.json()).order.title, 'Primeiro');
 });
 
-test('bloqueia depois de muitas tentativas erradas', async (t) => {
+test('bloqueia o pedido depois de muitas tentativas erradas', async (t) => {
   const { server, call } = await start();
   t.after(() => server.close());
   const { num } = await create(call);
@@ -89,31 +96,84 @@ test('bloqueia depois de muitas tentativas erradas', async (t) => {
   assert.strictEqual((await call('GET', `/api/orders/${num}`, { pin: '1234' })).status, 429);
 });
 
-test('novo pedido herda cardápio e preços do último salvo, sem o Pix', async (t) => {
+test('catálogo é público para ler e só o admin edita', async (t) => {
   const { server, call } = await start();
   t.after(() => server.close());
-  const first = await create(call);
-  const { rev, state } = await (await call('GET', `/api/orders/${first.num}`, { pin: '1234' })).json();
-  state.prices.delivery = 12;
-  state.prices.pix = 'Pix: 123';
-  state.coffees = state.coffees.slice(0, 2);
-  await call('PUT', `/api/orders/${first.num}`, { pin: '1234', body: { rev, state } });
-  const second = await create(call);
-  const s2 = (await (await call('GET', `/api/orders/${second.num}`, { pin: '1234' })).json()).state;
-  assert.strictEqual(s2.prices.delivery, 12);
-  assert.strictEqual(s2.prices.pix, '');
-  assert.strictEqual(s2.coffees.length, 2);
-  assert.deepStrictEqual(s2.orders[0].people, []);
+  const { rev, catalog } = await (await call('GET', '/api/catalog')).json();
+  assert.ok(catalog.coffees.length > 0);
+  assert.ok(!('pix' in catalog.prices) && !('deliveryMode' in catalog.prices));
+  catalog.prices.delivery = 12;
+  catalog.coffees = catalog.coffees.slice(0, 2);
+  assert.strictEqual((await call('PUT', '/api/catalog', { body: { rev, catalog } })).status, 401);
+  assert.strictEqual((await call('GET', '/api/admin', { admin: '0000' })).status, 401);
+  assert.strictEqual((await call('GET', '/api/admin', { admin: '9876' })).status, 200);
+  assert.strictEqual((await call('PUT', '/api/catalog', { admin: '9876', body: { rev, catalog } })).status, 200);
+  assert.strictEqual((await call('PUT', '/api/catalog', { admin: '9876', body: { rev, catalog } })).status, 409);
+  const after = (await (await call('GET', '/api/catalog')).json()).catalog;
+  assert.strictEqual(after.coffees.length, 2);
+  const { num } = await create(call);
+  assert.strictEqual((await getOrder(call, num)).order.delivery, 12);
 });
 
-test('serve a página do pedido em modo servidor e a versão local sem ele', async (t) => {
+test('sem ADMIN_PIN configurado, ninguém edita o catálogo', async (t) => {
+  const { server, call } = await start({ adminPin: '' });
+  t.after(() => server.close());
+  const { rev, catalog } = await (await call('GET', '/api/catalog')).json();
+  assert.strictEqual((await call('PUT', '/api/catalog', { admin: '', body: { rev, catalog } })).status, 403);
+  assert.strictEqual((await call('GET', '/api/admin', { admin: 'x' })).status, 403);
+});
+
+test('converte pedidos do formato antigo e monta o catálogo a partir deles', async (t) => {
+  const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'coffee-'));
+  fs.mkdirSync(path.join(dataDir, 'orders'));
+  const coffees = [{ id: 'arara', name: 'Arara', available: true }];
+  const prices = {
+    p250: [35.99, 59.89, 85.99, 99.99], t250: [{ min: 5, kg: 96 }], p500: 50.99, p1k: 95.99, p2k: 189,
+    bulkKg: 92.5, bulkMin: 5, delivery: 10, deliveryMode: 'each', split: 'all', pix: 'Pix: abc',
+  };
+  const legacy = (num, status, updatedAt) => ({
+    num, salt: 'aa', pinHash: require('crypto').scryptSync('1234', 'aa', 32).toString('hex'), rev: 3,
+    createdAt: updatedAt, updatedAt,
+    state: { coffees, prices, orders: [{ id: num, status, title: 'Texanos', people: [{ id: 'p1', name: 'Ana', items: [], members: [] }] }] },
+  });
+  fs.writeFileSync(path.join(dataDir, 'orders', '2026120001.json'), JSON.stringify(legacy('2026120001', 'open', '2026-12-07T20:43:48.885Z')));
+  fs.writeFileSync(path.join(dataDir, 'orders', '2026120002.json'), JSON.stringify(legacy('2026120002', 'sent', '2026-12-07T10:00:00.000Z')));
+  const { server, call } = await start({ dataDir });
+  t.after(() => server.close());
+
+  const { catalog } = await (await call('GET', '/api/catalog')).json();
+  assert.deepStrictEqual(catalog.coffees, coffees);
+  assert.strictEqual(catalog.prices.delivery, 10);
+  assert.ok(!('pix' in catalog.prices));
+
+  const open = await getOrder(call, '2026120001');
+  assert.strictEqual(open.rev, 3);
+  assert.strictEqual(open.order.title, 'Texanos');
+  assert.strictEqual(open.order.people[0].name, 'Ana');
+  assert.deepStrictEqual([open.order.delivery, open.order.deliveryMode, open.order.share, open.order.pix], [10, 'each', 'all', 'Pix: abc']);
+  assert.ok(!open.order.frozen);
+  const sent = await getOrder(call, '2026120002');
+  assert.deepStrictEqual(sent.order.frozen.coffees, coffees);
+  assert.ok(!('pix' in sent.order.frozen.prices));
+
+  assert.strictEqual((await call('PUT', '/api/orders/2026120001', { pin: '1234', body: { rev: 3, order: open.order } })).status, 200);
+  const stored = JSON.parse(fs.readFileSync(path.join(dataDir, 'orders', '2026120001.json'), 'utf8'));
+  assert.ok(stored.order && !stored.state);
+});
+
+test('serve a página inicial e a do pedido em modo servidor, e a versão local com o catálogo atual', async (t) => {
   const { server, call } = await start();
   t.after(() => server.close());
   const { num } = await create(call);
-  const page = await (await call('GET', `/p/${num}`)).text();
-  assert.match(page, new RegExp(`window.COFFEE_SERVER=\\{"num":"${num}"\\}</script><script id="main">`));
+  assert.match(await (await call('GET', '/')).text(), /window\.COFFEE_SERVER=\{"page":"home"\}<\/script><script id="main">/);
+  assert.match(await (await call('GET', `/p/${num}`)).text(), new RegExp(`window.COFFEE_SERVER=\\{"page":"order","num":"${num}"\\}`));
   assert.strictEqual((await call('GET', '/p/2026129999')).status, 404);
   const local = await call('GET', '/coffee.html');
   assert.match(local.headers.get('content-disposition'), /attachment/);
-  assert.doesNotMatch(await local.text(), /window\.COFFEE_SERVER=/);
+  const html = await local.text();
+  assert.doesNotMatch(html, /window\.COFFEE_SERVER=/);
+  const state = JSON.parse(html.match(/<script type="application\/json" id="state">([\s\S]*?)<\/script>/)[1]);
+  assert.strictEqual(state.sample, false);
+  assert.deepStrictEqual(state.orders, []);
+  assert.ok(state.catalog.coffees.length > 0);
 });

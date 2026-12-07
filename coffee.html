@@ -31,7 +31,7 @@ main{padding:24px var(--gx)}
 .note{background:var(--card);border-left:4px solid var(--acc);padding:10px 14px;border-radius:0 8px 8px 0;margin:0 0 18px}
 .fld{display:grid;gap:4px;font-size:14px;color:var(--mut)}
 .fld input,.fld select,.fld textarea{font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px;width:100%}
-</style></head><body><div id="app"><header class="top"><h1>Café em grupo</h1><p>Carregando…</p></header></div><script type="application/json" id="state">{"rev": 0, "sample": true, "coffees": [{"id": "arara", "name": "Arara", "region": "Mogiana/SP", "profile": "Corpo licoroso / doçura alta / acidez presente", "notes": "Bala de mel / mate tostado", "variety": "Arara", "color": "#0b6b34", "available": true}, {"id": "caramelo", "name": "Caramelo Selvagem", "region": "Sul/MG", "profile": "Doçura alta / acidez baixa / corpo denso", "notes": "Flor de sal / malte tostado", "variety": "Bourbon Amarelo", "color": "#e6d300", "available": true}, {"id": "lote86", "name": "Lote 86", "region": "Sul/MG", "profile": "Corpo sedoso / doçura alta / acidez baixa", "notes": "Creme de avelã", "variety": "Catuaí Vermelho", "color": "#e31e24", "available": true}, {"id": "salada", "name": "Salada", "region": "Sul/MG", "profile": "Corpo sedoso / doçura alta / acidez presente", "notes": "Baunilha / salada de frutas / favo de mel", "variety": "Mundo Novo", "color": "#b99a5b", "available": true}, {"id": "bshoney", "name": "BS Honey", "region": "Matas/MG", "profile": "Corpo alto / doçura alta / acidez brilhante e cítrica / licoroso", "notes": "Rapadura / laranja / chocolate", "variety": "Catucaí Amarelo", "color": "#b0168f", "available": true}, {"id": "bsnatural", "name": "BS Natural", "region": "Matas/MG", "profile": "Corpo amanteigado / doçura alta / acidez baixa", "notes": "Doce de leite / biscoito maizena", "variety": "Bourbon Amarelo", "color": "#6a3a8f", "available": true}], "prices": {"p250": [35.99, 59.89, 85.99, 99.99], "p500": 50.99, "p1k": 95.99, "p2k": 189, "bulkKg": 92.5, "bulkMin": 5, "delivery": 8, "deliveryMode": "split", "pix": ""}, "order": {"title": "Pedido de dezembro", "date": "2026-12-07", "people": [{"id": "p1", "name": "Ana (exemplo)", "paid": true, "items": [{"id": "i1", "coffee": "arara", "size": "250", "grind": "Grão", "qty": 2}], "members": []}, {"id": "p2", "name": "Bruno (exemplo)", "paid": false, "items": [{"id": "i2", "coffee": "bshoney", "size": "250", "grind": "Moído", "qty": 1}, {"id": "i3", "coffee": "lote86", "size": "1000", "grind": "Grão", "qty": 1}], "members": [{"id": "m1", "name": "Mãe do Bruno (exemplo)", "payer": "resp", "paid": false, "items": [{"id": "i5", "coffee": "caramelo", "size": "250", "grind": "Moído", "qty": 1}]}]}, {"id": "p3", "name": "Carla (exemplo)", "paid": false, "items": [{"id": "i4", "coffee": "salada", "size": "500", "grind": "Grão", "qty": 2}], "members": [{"id": "m2", "name": "Dani (exemplo)", "payer": "self", "paid": false, "items": [{"id": "i6", "coffee": "lote86", "size": "1000", "grind": "Grão", "qty": 1}]}]}], "address": "", "contact": "", "obs": "", "split": false}, "history": []}</script><script id="main">
+</style></head><body><div id="app"><header class="top"><h1>Café em grupo</h1><p>Carregando…</p></header></div><script type="application/json" id="state">{"rev":0,"sample":true,"catalog":{"coffees":[{"id":"arara","name":"Arara","region":"Mogiana/SP","profile":"Corpo licoroso / doçura alta / acidez presente","notes":"Bala de mel / mate tostado","variety":"Arara","color":"#0b6b34","available":true},{"id":"caramelo","name":"Caramelo Selvagem","region":"Sul/MG","profile":"Doçura alta / acidez baixa / corpo denso","notes":"Flor de sal / malte tostado","variety":"Bourbon Amarelo","color":"#e6d300","available":true},{"id":"lote86","name":"Lote 86","region":"Sul/MG","profile":"Corpo sedoso / doçura alta / acidez baixa","notes":"Creme de avelã","variety":"Catuaí Vermelho","color":"#e31e24","available":true},{"id":"salada","name":"Salada","region":"Sul/MG","profile":"Corpo sedoso / doçura alta / acidez presente","notes":"Baunilha / salada de frutas / favo de mel","variety":"Mundo Novo","color":"#b99a5b","available":true},{"id":"bshoney","name":"BS Honey","region":"Matas/MG","profile":"Corpo alto / doçura alta / acidez brilhante e cítrica / licoroso","notes":"Rapadura / laranja / chocolate","variety":"Catucaí Amarelo","color":"#b0168f","available":true},{"id":"bsnatural","name":"BS Natural","region":"Matas/MG","profile":"Corpo amanteigado / doçura alta / acidez baixa","notes":"Doce de leite / biscoito maizena","variety":"Bourbon Amarelo","color":"#6a3a8f","available":true}],"prices":{"p250":[35.99,59.89,85.99,99.99],"p500":50.99,"p1k":95.99,"p2k":189,"bulkKg":92.5,"bulkMin":5,"delivery":8,"t250":[{"min":5,"kg":96},{"min":8,"kg":94.5},{"min":20,"kg":92.5}]}},"orders":[{"title":"Pedido de dezembro","date":"2026-12-07","people":[{"id":"p1","name":"Ana (exemplo)","paid":true,"items":[{"id":"i1","coffee":"arara","size":"250","grind":"Grão","qty":2}],"members":[]},{"id":"p2","name":"Bruno (exemplo)","paid":false,"items":[{"id":"i2","coffee":"bshoney","size":"250","grind":"Moído","qty":1},{"id":"i3","coffee":"lote86","size":"1000","grind":"Grão","qty":1}],"members":[{"id":"m1","name":"Mãe do Bruno (exemplo)","payer":"resp","paid":false,"items":[{"id":"i5","coffee":"caramelo","size":"250","grind":"Moído","qty":1}]}]},{"id":"p3","name":"Carla (exemplo)","paid":false,"items":[{"id":"i4","coffee":"salada","size":"500","grind":"Grão","qty":2}],"members":[{"id":"m2","name":"Dani (exemplo)","payer":"self","paid":false,"items":[{"id":"i6","coffee":"lote86","size":"1000","grind":"Grão","qty":1}]}]}],"address":"","contact":"","obs":"","split":false,"id":"ped1","status":"open","delivery":8,"deliveryMode":"split","share":"sep","pix":""}],"cur":"ped1","history":[]}</script><script id="main">
 {
 const CSS2=`
 .ordhead{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:12px}
@@ -139,26 +139,26 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}
 .empty{border:2px dashed var(--line);border-radius:12px;padding:24px;text-align:center;color:var(--mut)}
 .ordhead .full{grid-column:1/-1}.stsel{min-width:200px}.stsel select{font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:0 10px;min-height:44px;width:100%}.oacts{align-items:flex-end}
 .gate{max-width:360px;display:grid;gap:14px}.gate input{font-size:28px;letter-spacing:.4em;text-align:center}.gmsg{margin:0;color:var(--warn);font-weight:600}`;
-const st=document.createElement('style');st.textContent=CSS2;document.head.appendChild(st);
+const CSS3=`
+.note a{color:var(--acc);font-weight:600}
+.top .back{display:flex;width:fit-content;align-items:center;min-height:36px;color:#c9c6bc;text-decoration:none;font-weight:600;margin:-8px 0 8px}.top .back:hover{color:#fff}
+.dados{border:1px solid var(--line);border-radius:12px;padding:0 14px;margin-bottom:18px}.dados summary{cursor:pointer;min-height:52px;display:flex;align-items:center;gap:4px 14px;flex-wrap:wrap;font-family:Oswald,sans-serif;font-size:18px;text-transform:uppercase}.dados summary .mut{font-family:Barlow,sans-serif;font-size:14px;text-transform:none}
+.dgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:4px 0 16px}.dgrid .w2{grid-column:span 2}
+@media(max-width:700px){.dgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.dgrid .w2{grid-column:1/-1}}
+.adm{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;background:var(--card);border-left:4px solid #e6b800;padding:12px 14px;border-radius:0 8px 8px 0;margin-bottom:18px}.adm p{margin:0;flex:1 1 260px}.adm .fld input{width:130px;letter-spacing:.3em;text-align:center}.adm .gmsg{flex-basis:100%}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px;margin-bottom:28px}.cols form{display:grid;gap:12px}.cols .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cols .hh{margin-top:0}
+a.orow{text-decoration:none;color:inherit}a.orow:hover{border-color:var(--acc);background:var(--card)}
+.ostat{align-items:flex-end}.ostat .btn{min-height:44px}`;
+const st=document.createElement('style');st.textContent=CSS2+CSS3;document.head.appendChild(st);
 
 const SRC=document.getElementById('main').textContent;
 const CSS=document.getElementById('css').textContent;
 const SEED=JSON.parse(document.getElementById('state').textContent);
-const SRV=window.COFFEE_SERVER||null;
+const SRV=window.COFFEE_SERVER||null,PAGE=SRV?SRV.page:'local';
 const BASE=SEED.rev||0,LOCAL=location.protocol==='file:';
-let S=SEED,dirty=false,art=null,dl=null,saving=false,msg='',confirmKey='',impOpen=false,impMsg='',srvRev=0,srvTimer=null,gate=SRV?'pin':'',gateMsg='',PIN='';
+let S=SEED,dirty=false,art=null,dl=null,saving=false,msg='',confirmKey='',impOpen=false,impMsg='';
+let rev=0,srvTimer=null,gate=PAGE==='order'?'pin':'',gateMsg='',PIN='',ADMIN='',adminMsg='',formMsg={},orderList=null,dadosOpen=null,CTX=null;
 if(!SRV)try{const d=JSON.parse(localStorage.getItem('cafe-grupo-draft')||'null');if(d&&d.base===BASE&&d.state){S=d.state;dirty=true}}catch(e){}
-const rid=()=>Math.random().toString(36).slice(2,9);
-function migrate(s){
-  if(!s.orders){const o=s.order;o.id=o.id||'ped1';o.status='open';s.orders=[o];s.cur=o.id}
-  delete s.order;
-  for(const o of s.orders){o.people=o.people||[];o.status=o.status||'open';for(const p of o.people){p.items=p.items||[];p.members=p.members||[];for(const m of p.members){m.items=m.items||[];m.payer=m.payer||'resp'}}
-    for(const k of['address','contact','obs'])o[k]=o[k]||'';o.split=!!o.split}
-  if(!s.orders.some(o=>o.id===s.cur)){const op=s.orders.find(o=>o.status==='open');if(op)s.cur=op.id;else{const n={id:rid(),status:'open',title:'Novo pedido',date:'',people:[],address:'',contact:'',obs:'',split:false};s.orders.unshift(n);s.cur=n.id}}
-  Object.defineProperty(s,'order',{get(){return s.orders.find(o=>o.id===s.cur)},enumerable:false,configurable:true});
-s.history=s.history||[];s.prices.split=s.prices.split||'sep';if(!s.prices.t250)s.prices.t250=[{min:s.prices.kg250Min||5,kg:s.prices.kg250??96},{min:8,kg:94.5},{min:20,kg:92.5}];delete s.prices.kg250;delete s.prices.kg250Min;return s}
-S=migrate(S);
-
 const app=document.getElementById('app');
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const col=c=>/^#[0-9a-f]{3,8}$/i.test(c||'')?c:'#888888';
@@ -168,29 +168,53 @@ const kgf=k=>(Math.round(k*100)/100).toLocaleString('pt-BR');
 const uid=()=>Math.random().toString(36).slice(2,9);
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const dbr=s=>s&&/^\d{4}-\d\d-\d\d$/.test(s)?s.split('-').reverse().join('/'):'';
-const coffee=id=>S.coffees.find(c=>c.id===id);
 const SZ={'250':'250g','500':'500g','1000':'1kg'};
 const GR=['Grão','Moído'];
 const ICO={'Grão':'<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><ellipse cx="12" cy="12" rx="6.5" ry="9.5" transform="rotate(30 12 12)" fill="currentColor"/><path d="M9.2 4.6c3.6 3.4-.6 8 5.6 14.8" fill="none" stroke-width="1.8" stroke-linecap="round" style="stroke:var(--sb)"/></svg>','Moído':'<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M2.5 20c1.6-5.6 5-8.6 9.5-8.6s7.9 3 9.5 8.6z" fill="currentColor"/><g fill="currentColor"><circle cx="7" cy="8.5" r="1.1"/><circle cx="11.5" cy="5.5" r="1.2"/><circle cx="16.5" cy="8" r="1"/><circle cx="13.8" cy="9.4" r=".8"/><circle cx="9.4" cy="10" r=".8"/><circle cx="19" cy="11.5" r=".7"/><circle cx="5" cy="12" r=".7"/></g></svg>'};
-const VIEWS=[['pedido','Pedido'],['fornecedor','Fornecedor'],['cardapio','Cardápio'],['precos','Preços'],['historico','Todos os pedidos']].filter(v=>!SRV||v[0]!=='historico');
+const nm=o=>o.name||'Sem nome';
+const clone=v=>JSON.parse(JSON.stringify(v));
+const parseNum=s=>{const v=parseFloat(String(s).replace(/\s/g,'').replace(',','.'));return isNaN(v)||v<0?null:v};
+function migrateCatalog(c){c.coffees=c.coffees||[];const p=c.prices=c.prices||{};if(!p.t250)p.t250=[{min:p.kg250Min||5,kg:p.kg250??96},{min:8,kg:94.5},{min:20,kg:92.5}];delete p.kg250;delete p.kg250Min;if(p.delivery==null)p.delivery=8;for(const k of['deliveryMode','split','pix'])delete p[k];return c}
+function migrateOrder(o,old,c){o.people=o.people||[];o.status=o.status||'open';for(const p of o.people){p.items=p.items||[];p.members=p.members||[];for(const m of p.members){m.items=m.items||[];m.payer=m.payer||'resp'}}
+  for(const k of['address','contact','obs'])o[k]=o[k]||'';o.split=!!o.split;
+  if(o.delivery==null)o.delivery=old.delivery??c.prices.delivery;if(!o.deliveryMode)o.deliveryMode=old.deliveryMode||'split';if(!o.share)o.share=old.split==='all'?'all':'sep';if(o.pix==null)o.pix=old.pix||'';
+  if(o.frozen)migrateCatalog(o.frozen);return o}
+function migrate(s){
+  const old=s.prices||{};
+  if(!s.catalog)s.catalog={coffees:s.coffees||[],prices:{...old}};delete s.coffees;delete s.prices;migrateCatalog(s.catalog);
+  if(!s.orders)s.orders=s.order?[Object.assign(s.order,{id:s.order.id||'ped1'})]:[];
+  delete s.order;
+  for(const o of s.orders)migrateOrder(o,old,s.catalog);
+  if(!s.orders.some(o=>o.id===s.cur))s.cur=(s.orders[0]||{}).id||'';
+  Object.defineProperty(s,'order',{get(){return s.orders.find(o=>o.id===s.cur)},enumerable:false,configurable:true});
+  s.history=s.history||[];return s}
+S=migrate(S);
+function plainCatalog(c){const x=clone(c);x.coffees.forEach(k=>delete k._edit);return x}
+
+const ord=()=>CTX||S.order;
+const cat=o=>(o&&o.frozen)||S.catalog;
+const coffees=()=>cat(ord()).coffees;
+const coffee=id=>coffees().find(c=>c.id===id);
+const gcoffee=id=>S.catalog.coffees.find(c=>c.id===id);
+function PR(o){o=o||ord();return{...cat(o).prices,delivery:+o.delivery||0,deliveryMode:o.deliveryMode,split:o.share,pix:o.pix}}
 const STATUS=[['open','Em aberto'],['sent','Enviado'],['awaiting_reply','Aguardando resposta'],['awaiting_shipment','Aguardando envio'],['received','Recebido']];
 const stLabel=s=>(STATUS.find(x=>x[0]===s)||[0,s==='closed'?'Fechado':'Em aberto'])[1];
-const statusSel=o=>`<label class="fld stsel"><span>Status</span><select data-f="ostatus" data-oid="${esc(o.id)}">${[...STATUS,...(STATUS.some(x=>x[0]===o.status)?[]:[[o.status,stLabel(o.status)]])].map(([k,l])=>`<option value="${k}" ${k===o.status?'selected':''}>${l}</option>`).join('')}</select></label>`;
-const view=()=>VIEWS.some(v=>v[0]===location.hash.slice(1))?location.hash.slice(1):'pedido';
-const nm=o=>o.name||'Sem nome';
-
+const statusSel=o=>`<label class="fld stsel"><span>Status</span><select data-f="ostatus">${[...STATUS,...(STATUS.some(x=>x[0]===o.status)?[]:[[o.status,stLabel(o.status)]])].map(([k,l])=>`<option value="${k}" ${k===o.status?'selected':''}>${l}</option>`).join('')}</select></label>`;
+const GV=[['pedidos','Pedidos'],['cardapio','Cardápio'],['precos','Preços']],OV=[['pedido','Pedido'],['fornecedor','Para a torrefação']];
+const inOrder=v=>OV.some(x=>x[0]===v);
+function view(){const h=location.hash.slice(1);if(PAGE==='order')return inOrder(h)?h:'pedido';if(PAGE==='local'&&inOrder(h)&&S.order)return h;return GV.some(x=>x[0]===h)?h:'pedidos'}
 function tier250(n,P){let t=null;for(const x of P.t250)if(x.kg>0&&n>=x.min&&(!t||x.min>t.min))t=x;return t}
 function p250(n,P){if(!n)return 0;const tk=tier250(n,P);if(tk)return n*.25*tk.kg;const t=P.p250;return Math.floor(n/4)*t[3]+(n%4?t[n%4-1]:0)}
-function priceLines(C){const P=S.prices,L=[];
+function priceLines(C){const P=PR(),L=[];
   if(C.N){let d;const tk=tier250(C.N,P);if(tk)d=`${C.N} × ${brl(tk.kg/4)} (${brl(tk.kg)}/kg, a partir de ${tk.min} pacotes)`;else{const k=Math.floor(C.N/4),r=C.N%4;d=[k?`${k>1?k+' kits':'kit'} de 4 × ${brl(P.p250[3])}`:'',r?`${r} por ${brl(P.p250[r-1])}`:''].filter(Boolean).join(' + ')}L.push([`250g · ${C.N} pacote${C.N>1?'s':''}`,d,C.g250])}
   if(C.kg){const pk=[C.A?`${C.A}×500g`:'',C.B?`${C.B}×1kg`:''].filter(Boolean).join(' + '),rt=rateBig(C.kg,P);
     L.push([`500g e 1kg · ${kgf(C.kg)} kg (${pk})`,C.kg<1?`1 pacote de 500g avulso`:`${kgf(C.kg)} kg × ${brl(rt)}/kg (${C.kg>=P.bulkMin?`a partir de ${kgf(P.bulkMin)} kg`:C.kg>=2?'a partir de 2 kg':'até 2 kg'})`,C.gBig])}
-  L.push(['Entrega BH',P.deliveryMode==='each'?`${C.cards.length} × ${brl(P.delivery)}`:'',C.fee]);return L}
+  L.push(['Frete (entrega BH)',P.deliveryMode==='each'?`${C.cards.length} × ${brl(P.delivery)}`:'',C.fee]);return L}
 function rateBig(kg,P){return kg>=P.bulkMin?P.bulkKg:kg>=2?P.p2k/2:P.p1k}
 function pBig(a,b,P){const kg=a*.5+b;if(!kg)return 0;if(kg<1)return a*P.p500;return kg*rateBig(kg,P)}
 function count(items){let n=0,a=0,b=0;for(const it of items){if(!coffee(it.coffee))continue;if(it.size==='250')n+=it.qty;else if(it.size==='500')a+=it.qty;else b+=it.qty}return{n,a,b}}
-function calc(o){o=o||S.order;
-  const P=S.prices;let N=0,A=0,B=0,V=0;
+function calc(o){o=o||S.order;const prevCtx=CTX;CTX=o;try{
+  const P=PR(o);let N=0,A=0,B=0,V=0;
   const U=[];for(const p of o.people){U.push({card:p,who:p,mem:false});for(const m of p.members)U.push({card:p,who:m,mem:true})}
   let V2=0;for(const x of U){Object.assign(x,count(x.who.items));x.val=(x.a*.5+x.b)*P.p1k;x.v2=x.val+x.n*P.p250[0];N+=x.n;A+=x.a;B+=x.b;V+=x.val;V2+=x.v2}
   const act=U.filter(x=>x.n+x.a+x.b>0),cards=[...new Set(act.map(x=>x.card))],each=P.deliveryMode==='each';
@@ -202,18 +226,18 @@ function calc(o){o=o||S.order;
   for(const b of bills)b.total=Math.round(b.units.reduce((s,x)=>s+x.total,0)*100)/100;
   const actBills=bills.filter(b=>b.total>0);
   let solo=0;for(const p of cards){const c=U.filter(x=>x.card===p).reduce((s,x)=>({n:s.n+x.n,a:s.a+x.a,b:s.b+x.b}),{n:0,a:0,b:0});solo+=p250(c.n,P)+pBig(c.a,c.b,P)+P.delivery}
-  return{U,act,cards,bills,actBills,N,A,B,kg:A*.5+B,g250,gBig,fee,total,solo};
+  return{U,act,cards,bills,actBills,N,A,B,kg:A*.5+B,g250,gBig,fee,total,solo}}finally{CTX=prevCtx}
 }
-const pct=C=>{const P=S.prices,list=C.N*P.p250[0]+C.kg*P.p1k;return list?Math.round((1-(C.g250+C.gBig)/list)*100)+'%':'0%'};
+const pct=C=>{const P=PR(),list=C.N*P.p250[0]+C.kg*P.p1k;return list?Math.round((1-(C.g250+C.gBig)/list)*100)+'%':'0%'};
 const unitOf=(C,o)=>C.U.find(x=>x.who===o);
 const billOf=(C,o)=>C.bills.find(b=>b.who===o);
 function lines(o){return o.items.filter(it=>coffee(it.coffee)&&it.qty>0).map(it=>`${it.qty}× ${coffee(it.coffee).name} ${SZ[it.size]} ${it.grind.toLowerCase()}`)}
-function owners(){const r=[];for(const p of S.order.people){r.push(p);r.push(...p.members)}return r}
+function owners(){const r=[];for(const p of ord().people){r.push(p);r.push(...p.members)}return r}
 function consolidated(){
   const m=new Map();
   for(const o of owners())for(const it of o.items){if(!coffee(it.coffee)||!it.qty)continue;const k=it.coffee+'|'+it.size+'|'+it.grind;m.set(k,(m.get(k)||0)+it.qty)}
-  const ord=id=>S.coffees.findIndex(c=>c.id===id);
-  return[...m].map(([k,q])=>{const[c,s,g]=k.split('|');return{c:coffee(c),s,g,q,o:ord(c)}}).sort((x,y)=>x.o-y.o||(+x.s)-(+y.s)||x.g.localeCompare(y.g));
+  const idx=id=>coffees().findIndex(c=>c.id===id);
+  return[...m].map(([k,q])=>{const[c,s,g]=k.split('|');return{c:coffee(c),s,g,q,o:idx(c)}}).sort((x,y)=>x.o-y.o||(+x.s)-(+y.s)||x.g.localeCompare(y.g));
 }
 function sheetRows(){const m=new Map();for(const r of consolidated()){if(!m.has(r.c.id))m.set(r.c.id,{c:r.c,q:{}});const q=m.get(r.c.id).q;q[r.s]=q[r.s]||{t:0,g:{}};q[r.s].t+=r.q;q[r.s].g[r.g]=(q[r.s].g[r.g]||0)+r.q}return[...m.values()]}
 function ghtml(cell){const p=GR.filter(g=>cell.g[g]);return p.map(g=>`<span class="gi">${ICO[g]}${p.length>1?cell.g[g]+' ':''}${g.toLowerCase()}</span>`).join('')}
@@ -228,16 +252,16 @@ function supTable(C,rows,cmp,io){if(!rows.length)return'<p style="margin:0">Nenh
 function sizesUsed(rows){return Object.keys(SZ).filter(s=>rows.some(r=>r.q[s]))}
 const gq=(r,s,g)=>(r.q[s]&&r.q[s].g[g])||0;
 function gtxt(cell){const p=GR.filter(g=>cell.g[g]);return p.length===1?p[0].toLowerCase():p.map(g=>`${cell.g[g]} ${g.toLowerCase()}`).join(' · ')}
-function peopleLines(){const out=[];for(const p of S.order.people){const own=lines(p),ms=p.members.filter(m=>lines(m).length);if(!own.length&&!ms.length)continue;
+function peopleLines(){const out=[];for(const p of ord().people){const own=lines(p),ms=p.members.filter(m=>lines(m).length);if(!own.length&&!ms.length)continue;
   out.push({name:nm(p),text:own.length?own.join(', '):'(só para o subgrupo)',sub:false});for(const m of ms)out.push({name:nm(m),text:lines(m).join(', '),sub:true})}return out}
 function hints(C){
-  const P=S.prices,h=[];
+  const P=PR(),h=[];
   if(C.N){const c=P.t250.filter(x=>x.kg>0&&x.min>C.N).map(x=>x.min-C.N);if(C.N<4)c.push(4-C.N);const f=Math.min(...c),nx=C.N+f,ex=p250(nx,P)-p250(C.N,P);if(isFinite(f)&&f<=4&&p250(nx,P)/nx<p250(C.N,P)/C.N-0.005)h.push(`Mais ${f} pacote${f>1?'s':''} de 250g e o pacote sai a ${brl(p250(nx,P)/nx)} — o total sobe só ${brl(ex)}.`)}
   if(C.kg>0&&C.kg<P.bulkMin){const nx=C.kg<2?2:P.bulkMin,need=nx-C.kg,ex=pBig(0,nx,P)-C.gBig;if(need<=1.5)h.push(`Mais ${kgf(need)} kg em pacotes de 500g/1kg e o kg cai para ${brl(rateBig(nx,P))} — o total sobe só ${brl(ex)}.`);else if(C.kg>=2)h.push(`A partir de ${kgf(P.bulkMin)} kg em pacotes de 500g/1kg o kg cai para ${brl(P.bulkKg)} (faltam ${kgf(need)} kg).`)}
   return h;
 }
 function text(kind,C){
-  const o=S.order,P=S.prices;
+  const o=S.order,P=o?PR(o):null,G=S.catalog.prices;
   if(kind==='invite')return`*Café em grupo — ${o.title}*\nColoque o seu pedido em ${location.origin}/p/${SRV.num}\nPIN: ${PIN}`;
   if(kind==='sup'){let t=`*PEDIDO — ${o.title}*\nData: ${dbr(o.date)}\n`;if(o.address)t+=`Entregar em: ${o.address}\n`;if(o.contact)t+=`Contato: ${o.contact}\n`;
     for(const r of sheetRows()){t+=`\n*${r.c.name.toUpperCase()}*\n`;for(const sz of Object.keys(SZ))if(r.q[sz])t+=`• ${SZ[sz]} — grão: ${gq(r,sz,'Grão')} | moído: ${gq(r,sz,'Moído')}\n`}
@@ -253,23 +277,29 @@ function text(kind,C){
       for(const u of us)t+=`   ${us.length>1?nm(u.who)+': ':''}${lines(u.who).join(', ')}${us.length>1?` — ${brl(u.total)}`:''}\n`}
     t+=`\nTotal: ${brl(C.total)} (inclui entrega ${brl(C.fee)})`;if(P.pix)t+=`\n\n${P.pix}`;return t}
   let t='Cafés disponíveis nesta rodada\n';
-  for(const c of S.coffees.filter(c=>c.available))t+=`\n*${c.name.toUpperCase()}* — ${c.region} · ${c.variety}\n${c.profile}\nNotas: ${c.notes}\n`;
-  t+=`\nPreços\n250g: 1 por ${brl(P.p250[0])} · 2 por ${brl(P.p250[1])} · 3 por ${brl(P.p250[2])} · 4 por ${brl(P.p250[3])}${P.t250.filter(x=>x.kg>0).sort((a,b)=>a.min-b.min).map(x=>` · ${x.min}+: ${brl(x.kg/4)} cada (${brl(x.kg)}/kg)`).join('')}\n500g e 1kg, pelo total em kg do grupo: ${brl(P.p1k)}/kg · a partir de 2 kg ${brl(P.p2k/2)}/kg · a partir de ${kgf(P.bulkMin)} kg ${brl(P.bulkKg)}/kg (1 pacote de 500g sozinho: ${brl(P.p500)})\nEntrega BH: ${brl(P.delivery)}\n\nOs descontos valem pro pedido do grupo todo — responda com café, tamanho e se quer em grão ou moído.`;
+  for(const c of S.catalog.coffees.filter(c=>c.available))t+=`\n*${c.name.toUpperCase()}* — ${c.region} · ${c.variety}\n${c.profile}\nNotas: ${c.notes}\n`;
+  t+=`\nPreços\n250g: 1 por ${brl(G.p250[0])} · 2 por ${brl(G.p250[1])} · 3 por ${brl(G.p250[2])} · 4 por ${brl(G.p250[3])}${G.t250.filter(x=>x.kg>0).sort((a,b)=>a.min-b.min).map(x=>` · ${x.min}+: ${brl(x.kg/4)} cada (${brl(x.kg)}/kg)`).join('')}\n500g e 1kg, pelo total em kg do grupo: ${brl(G.p1k)}/kg · a partir de 2 kg ${brl(G.p2k/2)}/kg · a partir de ${kgf(G.bulkMin)} kg ${brl(G.bulkKg)}/kg (1 pacote de 500g sozinho: ${brl(G.p500)})\nFrete (entrega BH): ${brl(o&&inOrder(view())?+o.delivery:G.delivery)}\n\nOs descontos valem pro pedido do grupo todo — responda com café, tamanho e se quer em grão ou moído.`;
   return t;
 }
 const bean=`<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="50" rx="30" ry="42" transform="rotate(30 50 50)" fill="#fff"/><path d="M30 18c22 14 4 38 26 64" stroke="currentColor" stroke-width="7" fill="none" stroke-linecap="round" transform="rotate(30 50 50) translate(-6 0)"/></svg>`;
-
-function headline(C){return`${SRV?`Pedido nº ${SRV.num} · `:''}${S.coffees.filter(c=>c.available).length} cafés disponíveis · ${C.act.length} pessoa${C.act.length===1?'':'s'} no pedido atual · ${brl(C.total)}`}
+const tabs=(list,v)=>`<nav class="tabs">${list.map(([h,l])=>`<a href="#${h}" class="${v===h?'on':''}">${l}</a>`).join('')}</nav>`;
+function oHead(C){const o=S.order;return`${SRV?`Nº ${SRV.num} · `:''}${stLabel(o.status)} · ${C.act.length} pessoa${C.act.length===1?'':'s'} · ${brl(C.total)}`}
+function gHead(){const n=S.catalog.coffees.filter(c=>c.available).length,op=(PAGE==='home'?orderList||[]:S.orders).filter(o=>o.status==='open').length;
+  return`${n} café${n===1?'':'s'} disponíve${n===1?'l':'is'} · ${op} pedido${op===1?'':'s'} em aberto`}
+const canEditCatalog=()=>PAGE!=='home'||!!ADMIN;
 function render(){
   if(gate){app.innerHTML=vGate();document.getElementById('pin')?.focus();return}
-  const v=view(),C=calc();
-  const body=v==='pedido'?vPedido(C):v==='fornecedor'?vSup():v==='cardapio'?vMenu():v==='precos'?vPrices():vOrders();
-  app.innerHTML=`<header class="top"><h1>Café em grupo</h1><p>${headline(C)}</p>
-  <nav class="tabs">${VIEWS.map(([h,l])=>`<a href="#${h}" class="${v===h?'on':''}">${l}</a>`).join('')}${SRV?'<a href="/">Todos os pedidos</a>':''}</nav></header><main>${body}</main>${vBar()}`;
-  if(v==='pedido'){renderSum(C);if(S.order.status!=='open')app.querySelectorAll('.fs input:not([data-k=delivery]),.fs select,.fs button:not([data-act=paid]):not([data-act=delivered])').forEach(e=>e.disabled=true)}if(v==='fornecedor')renderSheet(C);
+  const v=view();
+  if(inOrder(v)){
+    const o=S.order,C=calc();
+    app.innerHTML=`<header class="top"><a class="back" href="${PAGE==='order'?'/':'#pedidos'}">← Pedidos</a><h1>${esc(o.title||'Sem nome')}</h1><p>${oHead(C)}</p>${tabs(OV,v)}</header><main>${v==='pedido'?vPedido(C):vSup()}</main>${vBar()}`;
+    if(v==='pedido'){renderSum(C);lockPeople()}else renderSheet(C);
+    return}
+  app.innerHTML=`<header class="top"><h1>Café em grupo</h1><p>${gHead()}</p>${tabs(GV,v)}</header><main>${v==='cardapio'?vMenu():v==='precos'?vPrices():vOrders()}</main>${vBar()}`;
+  if(!canEditCatalog()&&v==='precos')app.querySelectorAll('.ptab input').forEach(e=>e.disabled=true);
 }
 function vGate(){
-  return`<header class="top"><h1>Café em grupo</h1><p>Pedido nº ${esc(SRV.num)}</p><nav class="tabs"><a href="/">Todos os pedidos</a></nav></header>
+  return`<header class="top"><a class="back" href="/">← Pedidos</a><h1>Pedido nº ${esc(SRV.num)}</h1><p>Este pedido é protegido por PIN.</p></header>
   <main><form class="gate" id="gate"><label class="fld"><span>PIN do pedido (4 dígitos)</span><input id="pin" inputmode="numeric" maxlength="4" autocomplete="off" required></label>
   <button class="btn">Abrir pedido</button>${gateMsg?`<p class="gmsg">${esc(gateMsg)}</p>`:''}<p class="mut" style="margin:0">Peça o PIN para quem criou o pedido.</p></form></main>`;
 }
@@ -281,22 +311,95 @@ function vBar(){
   return`<div class="bar"><span>${esc(msg||'Você tem alterações não salvas.')}</span>${dirty?`<button class="btn" data-act="save" ${saving?'disabled':''}>${saving?'Salvando…':'Salvar alterações'}</button>`:''}</div>`;
 }
 function vPedido(C){
-  const o=S.order,open=o.status==='open',a=`data-oid="${o.id}"`;
-  return`<div class="ordrow"><fieldset class="fs"><div class="ordhead"><label class="fld"><span>Nome do pedido</span><span class="inwrap"><input data-f="otitle" value="${esc(o.title)}"><span class="ost ${open?'open':'closed'}">${stLabel(o.status)}</span></span></label><label class="fld"><span>Data</span><input type="date" data-f="odate" value="${esc(o.date)}"></label>
-  <label class="fld"><span>Endereço de entrega</span><input data-f="oaddr" value="${esc(o.address)}" placeholder="Onde a torrefação vai entregar"></label>
-  <label class="fld"><span>Frete (R$)</span><input inputmode="decimal" data-f="pf" data-k="delivery" value="${esc(num(S.prices.delivery))}"></label></div></fieldset>
-  <div class="oacts">${statusSel(o)}${SRV?'<button class="btn ghost" data-act="copy" data-k="invite">Copiar convite</button>':''}
-  <button class="btn ghost tog ${impOpen?'on':''}" data-act="imp-toggle" aria-pressed="${impOpen}" aria-expanded="${impOpen}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></svg>Importar de um amigo<svg class="chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>${SRV?'<a class="btn ghost" href="/#novo">+ Novo pedido</a>':'<button class="btn ghost" data-act="new-order">+ Novo pedido</button>'}</div></div>
-  ${impOpen?`<div class="imp"><label class="fld"><span>Cole aqui a mensagem que seu amigo mandou (com o código CAFE:…)</span><textarea id="imp" rows="5"></textarea></label><div class="btns"><button class="btn" data-act="do-import">Importar para este pedido</button><button class="btn ghost" data-act="imp-toggle">Fechar</button></div>${impMsg?`<p class="impmsg" style="${/^Não/.test(impMsg)?'color:var(--warn)':''}">${esc(impMsg)}</p>`:''}</div>`:''}
-  ${open?'':`<p class="note">Este pedido está como “${stLabel(o.status)}”: dá para consultar e marcar quem pagou e quem recebeu, mas os itens ficam travados. Volte o status para “Em aberto” para mudar algo.</p>`}
-  ${S.sample&&open?`<p class="note">Pedido de exemplo para mostrar o cálculo. Remova as pessoas com × ou crie um “+ Novo pedido”.</p>`:''}
-  <div class="grid"><fieldset class="fs people">${o.people.length?o.people.map(p=>vPerson(p,C)).join(''):`<div class="empty">Ninguém no pedido ainda.</div>`}
+  const o=S.order,open=o.status==='open';
+  if(dadosOpen===null)dadosOpen=!o.address;
+  const fld=(f,l,v,cls,extra)=>`<label class="fld ${cls||''}"><span>${l}</span><input data-f="${f}" value="${esc(v)}" ${extra||''}></label>`;
+  const sum=dadosSummary(o);
+  return`<div class="ostat">${statusSel(o)}${SRV?'<button class="btn ghost" data-act="copy" data-k="invite">Copiar convite</button>':`<button class="btn ghost tog ${impOpen?'on':''}" data-act="imp-toggle" aria-pressed="${impOpen}" aria-expanded="${impOpen}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></svg>Importar de um amigo<svg class="chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>`}</div>
+  ${impOpen&&!SRV?`<div class="imp"><label class="fld"><span>Cole aqui a mensagem que seu amigo mandou (com o código CAFE:…)</span><textarea id="imp" rows="5"></textarea></label><div class="btns"><button class="btn" data-act="do-import">Importar para este pedido</button><button class="btn ghost" data-act="imp-toggle">Fechar</button></div>${impMsg?`<p class="impmsg" style="${/^Não/.test(impMsg)?'color:var(--warn)':''}">${esc(impMsg)}</p>`:''}</div>`:''}
+  <details class="dados" ${dadosOpen?'open':''}><summary>Dados do pedido <span class="mut">${esc(sum)}</span></summary><div class="dgrid">
+  ${fld('otitle','Nome do pedido',o.title,'w2')}<label class="fld"><span>Data</span><input type="date" data-f="odate" value="${esc(o.date)}"></label>${fld('ocont','Contato',o.contact,'','placeholder="Nome e telefone"')}
+  ${fld('oaddr','Endereço de entrega',o.address,'w2','placeholder="Onde a torrefação vai entregar"')}${fld('odel','Frete (R$)',num(o.delivery),'','inputmode="decimal"')}
+  <label class="fld"><span>Como dividir o frete</span><select data-f="odm"><option value="split" ${o.deliveryMode!=='each'?'selected':''}>Uma entrega, dividida</option><option value="each" ${o.deliveryMode==='each'?'selected':''}>Uma taxa por subgrupo</option></select></label>
+  ${fld('opix','Texto no fim da cobrança (ex.: chave Pix)',o.pix,'w2','placeholder="Pix: …"')}${fld('oobs','Observações para a torrefação',o.obs,'w2','placeholder="Ex.: entregar à tarde"')}
+  </div></details>
+  ${open?'':`<p class="note">Este pedido está como “${stLabel(o.status)}”: os itens ficam travados, e os preços e cafés ficaram guardados como estavam quando ele saiu de “Em aberto”. Ainda dá para marcar quem pagou e quem recebeu. Para mudar itens, volte o status para “Em aberto” (aí ele passa a usar a tabela de preços atual).</p>`}
+  ${S.sample&&!SRV&&open?`<p class="note">Pedido de exemplo para mostrar o cálculo. Remova as pessoas com × ou crie um pedido novo na aba Pedidos.</p>`:''}
+  <div class="grid">${vPeople(C)}<aside id="sum" class="sum"></aside></div>`;
+}
+const dadosSummary=o=>[o.address?`entrega em ${o.address}`:'sem endereço de entrega',`frete ${brl(+o.delivery||0)}`].join(' · ');
+function vPeople(C){
+  const o=S.order,open=o.status==='open';
+  return`<fieldset class="fs people">${o.people.length?o.people.map(p=>vPerson(p,C)).join(''):`<div class="empty">Ninguém no pedido ainda.</div>`}
   ${open?`<button class="btn ghost wide" data-act="add-person">+ Adicionar pessoa ou subgrupo</button>
-  <p class="mut" style="font-size:14px;margin:0">Quer o mesmo café em grão e moído? Use “+ café” e faça uma linha para cada. Para alguém que pede por outras pessoas, use “+ pessoa neste subgrupo” no card dela.</p>`:''}</fieldset>
-  <aside id="sum" class="sum"></aside></div>`;
+  <p class="mut" style="font-size:14px;margin:0">Quer o mesmo café em grão e moído? Use “+ café” e faça uma linha para cada. Para alguém que pede por outras pessoas, use “+ pessoa neste subgrupo” no card dela.</p>`:''}</fieldset>`;
+}
+function lockPeople(){
+  if(S.order.status!=='open')app.querySelectorAll('.people input,.people select,.people button:not([data-act=paid]):not([data-act=delivered])').forEach(e=>e.disabled=true);
+  if(SRV)app.querySelectorAll('[data-act=send-card]').forEach(e=>e.remove());
+}
+function refreshPeople(){const el=app.querySelector('.fs.people');if(!el)return;el.outerHTML=vPeople(calc());lockPeople()}
+function vSup(){
+  const o=S.order;
+  return`<div class="supgrid"><div class="supform"><p style="margin:0">Esta é a folha para mandar à torrefação. Data, endereço, contato e observações vêm dos <a href="#pedido">dados do pedido</a>.</p>
+  <label class="ck"><input type="checkbox" data-f="osplit" ${o.split?'checked':''}> Incluir a lista por pessoa (para embalar separado)</label>
+  <div class="btns"><button class="btn" data-act="png">Baixar imagem</button><button class="btn ghost" data-act="copy" data-k="sup">Copiar texto</button>${LOCAL||SRV?'<button class="btn ghost" data-act="print">Imprimir / PDF</button>':''}</div>
+  <p class="mut" style="margin:0;font-size:14px">A imagem é boa para mandar no WhatsApp; o texto já vem com negrito do WhatsApp.</p>
+  ${SRV?'<div><button class="btn ghost" data-act="export">Baixar este pedido para usar sem internet</button></div>':''}<div id="out"></div></div>
+  <article class="sheet" id="sheet" aria-label="Pedido para a torrefação"></article></div>`;
+}
+function adminBar(){
+  if(canEditCatalog())return'';
+  return`<form class="adm" id="adm"><p>Cardápio e preços valem para todos os pedidos. Para editar, entre com o PIN de administrador.</p><label class="fld"><span>PIN de admin</span><input id="apin" inputmode="numeric" autocomplete="off"></label><button class="btn">Editar</button>${adminMsg?`<p class="gmsg">${esc(adminMsg)}</p>`:''}</form>`;
+}
+function vMenu(){
+  const ed=canEditCatalog();
+  return`${adminBar()}<div class="menuhead"><p>${ed?'Ligue só os cafés que a torrefação tem nesta rodada. Os desligados somem da escolha nos pedidos em aberto, mas ficam guardados para quando voltarem.':'Cafés da torrefação. Os pedidos em aberto escolhem a partir deste cardápio.'}</p>
+  <button class="btn ghost" data-act="copy" data-k="menu">Copiar cardápio</button>${ed?'<button class="btn" data-act="add-coffee">+ Novo café</button>':''}</div><div id="out" style="margin-bottom:16px"></div>
+  <div class="labels">${S.catalog.coffees.map(c=>vCoffee(c,ed)).join('')}</div>`;
+}
+function vCoffee(c,ed){
+  const open=ed&&c._edit,a=`data-cid="${esc(c.id)}"`;
+  return`<article class="lab ${c.available?'':'off'}"><div class="sq" style="background:${col(c.color)};color:${col(c.color)}">${bean}</div><div>
+  <div class="lt"><h2>${esc(c.name||'Sem nome')}</h2><span style="color:${col(c.color)}">${esc(c.region)}</span></div>
+  <div class="lb">${esc(c.profile)}</div><div class="lb">${esc(c.notes)}</div><div class="lv" style="color:${col(c.color)}">${esc(c.variety)}</div>
+  <div class="lf">${ed?`<button class="sw ${c.available?'on':''}" data-act="avail" ${a} aria-pressed="${!!c.available}"><i></i>${c.available?'Disponível':'Indisponível'}</button>
+  <span><button class="lnk" data-act="edit" ${a}>${open?'Fechar':'Editar'}</button>${open?`<button class="lnk" style="color:var(--warn)" data-act="del-coffee" ${a}>${confirmKey==='dc'+c.id?'Confirmar exclusão':'Excluir'}</button>`:''}</span>`:`<span class="mut">${c.available?'Disponível':'Indisponível'}</span>`}</div></div>
+  ${open?`<div class="edit">${[['name','Nome'],['region','Região'],['variety','Variedade'],['color','Cor','color'],['profile','Perfil (corpo / doçura / acidez)',0,1],['notes','Notas sensoriais',0,1]].map(([k,l,t,f])=>`<label class="fld ${f?'full':''}"><span>${l}</span><input ${t?`type="${t}"`:''} data-f="cf" data-k="${k}" ${a} value="${esc(c[k])}"></label>`).join('')}</div>`:''}</article>`;
+}
+function vPrices(){
+  const P=S.catalog.prices,f=(k,l,v)=>`<label class="fld"><span>${l}</span><input inputmode="decimal" data-f="pf" data-k="${k}" value="${esc(num(v))}"></label>`;
+  return`${adminBar()}<div class="ptab"><p class="mut" style="margin:0">Tabela da torrefação. Vale para todos os pedidos em aberto; os que já saíram de “Em aberto” guardam os preços daquele momento.</p>
+  <section><h2>Pacotes de 250g</h2><div class="row4">${P.p250.map((v,i)=>f('p250_'+i,`${i+1} pacote${i?'s':''} por`,v)).join('')}</div>${P.t250.map((x,i)=>`<div class="row3">${f(`t250_${i}_min`,'A partir de (pacotes)',x.min)}${f(`t250_${i}_kg`,'o kg sai a',x.kg)}<p class="mut" style="margin:0;align-self:end;padding-bottom:10px">= ${brl(x.kg/4)} o pacote</p></div>`).join('')}<p class="mut" style="margin:0;font-size:14px">De 1 a 4 pacotes vale a tabela acima; a partir daí, vale o preço por kg da maior faixa atingida. Para desligar uma faixa, deixe o kg em 0.</p></section>
+  <section><h2>500g e 1kg</h2><div class="row3">${f('p500','1 pacote de 500g sozinho',P.p500)}${f('p1k','O kg, de 1 a 2 kg',P.p1k)}${f('p2k','Preço de 2 kg',P.p2k)}</div>
+  <div class="row3">${f('bulkMin','A partir de (kg)',P.bulkMin)}${f('bulkKg','o kg sai a',P.bulkKg)}</div><p class="mut" style="margin:0;font-size:14px">Soma os kg dos pacotes de 500g e 1kg do pedido todo (os de 250g têm a tabela própria) e cobra tudo pelo preço do kg da faixa: abaixo de 2 kg, ${brl(P.p1k)}/kg; de 2 kg, ${brl(P.p2k/2)}/kg; de ${kgf(P.bulkMin)} kg, ${brl(P.bulkKg)}/kg. A única exceção é um pacote de 500g sozinho, que custa ${brl(P.p500)}.</p></section>
+  <section><h2>Frete</h2><div class="row3">${f('delivery','Frete padrão para pedidos novos',P.delivery)}</div><p class="mut" style="margin:0;font-size:14px">Cada pedido tem o próprio frete, nos dados do pedido. Este valor só preenche os pedidos novos.</p></section>
+  <section><h2>Como o valor é dividido</h2><p style="margin:0">O preço é sempre calculado sobre o pedido inteiro, e cada pedido escolhe no resumo como dividir o desconto. <strong>Separar:</strong> o desconto dos 250g fica só com quem pediu 250g (igual por pacote), e o de 500g/1kg só com quem pediu esses tamanhos (proporcional ao preço de tabela). <strong>Dividir igualmente:</strong> soma toda a economia e todo mundo recebe o mesmo percentual de desconto sobre o preço de tabela do que pediu (250g a ${brl(P.p250[0])}, 500g e 1kg pelo preço avulso). Em um subgrupo, cada pessoa tem seu valor; quem escolheu “Paga o próprio” é cobrado separado, e os demais entram na conta do responsável.</p></section></div>`;
+}
+function vOrders(){
+  if(PAGE==='home'){
+    const fm=k=>formMsg[k]?`<p class="gmsg">${esc(formMsg[k])}</p>`:'';
+    const rows=orderList===null?'<p class="mut" style="margin:0">Carregando…</p>':orderList.length?orderList.map(o=>`<a class="orow" href="/p/${esc(o.num)}"><span class="otitle"><strong>${esc(o.title||'Sem nome')}</strong><span class="mut">Nº ${esc(o.num)} · ${esc(dbr(o.date)||'sem data')} · ${o.people} pessoa${o.people===1?'':'s'}</span></span><span class="ost ${o.status==='open'?'open':'closed'}">${esc(stLabel(o.status))}</span></a>`).join(''):'<p class="mut" style="margin:0">Nenhum pedido ainda.</p>';
+    return`<div class="cols"><section><h2 class="hh">Novo pedido</h2><form id="create"><label class="fld"><span>Nome do pedido</span><input name="title" placeholder="Ex.: Pedido de dezembro" maxlength="120"></label>
+    <div class="row"><label class="fld"><span>PIN (4 dígitos)</span><input name="pin" inputmode="numeric" maxlength="4" autocomplete="off" required></label><label class="fld"><span>Repita o PIN</span><input name="pin2" inputmode="numeric" maxlength="4" autocomplete="off" required></label></div>
+    <button class="btn">Criar pedido</button>${fm('create')}<p class="mut" style="margin:0;font-size:14px">Quem tiver o número e o PIN consegue ver e editar o pedido.</p></form></section>
+    <section><h2 class="hh">Abrir pedido</h2><form id="openf"><label class="fld"><span>Número do pedido</span><input name="num" inputmode="numeric" maxlength="10" placeholder="Ex.: 2026120001" required></label><button class="btn ghost">Abrir</button>${fm('open')}</form></section></div>
+    <h2 class="hh">Pedidos</h2><div class="hist">${rows}</div>
+    <p class="note" style="margin-top:24px">Prefere usar sem internet? <a href="/coffee.html">Baixe a versão local</a>: um arquivo só, que abre direto no navegador, já com o cardápio e os preços atuais.</p>`}
+  const row=o=>{const C=calc(o),open=o.status==='open',a=`data-oid="${esc(o.id)}"`;
+    return`<div class="orow"><button class="otitle" data-act="open-order" ${a}><strong>${esc(o.title||'Sem nome')}</strong><span class="mut">${esc(dbr(o.date)||'sem data')} · ${C.act.length} pessoa${C.act.length===1?'':'s'} · ${C.N+C.A+C.B} pacotes</span></button>
+    <span class="ost ${open?'open':'closed'}">${stLabel(o.status)}</span><span class="otot">${brl(C.total)}</span>
+    <div class="oact"><button class="lnk" data-act="open-order" ${a}>Abrir</button><button class="lnk" data-act="dup-order" ${a}>Duplicar</button><button class="lnk" data-act="friend-file" ${a}>Arquivo para os amigos</button><button class="lnk" style="color:var(--warn)" data-act="del-order" ${a}>${confirmKey==='do'+o.id?'Confirmar exclusão':'Excluir'}</button></div></div>`};
+  const op=S.orders.filter(o=>o.status==='open'),cl=S.orders.filter(o=>o.status!=='open'),H=S.history;
+  return`<div class="hist"><div class="menuhead"><p>Cada pedido tem as próprias pessoas, endereço, frete e status. “Duplicar” cria um pedido novo em aberto com as mesmas pessoas e cafés. “Arquivo para os amigos” baixa um HTML só com aquele pedido, o cardápio e os preços, para seus amigos preencherem e te mandarem o pedido deles.</p><button class="btn" data-act="new-order">+ Novo pedido</button></div>
+  <h2 class="hh">Em aberto · ${op.length}</h2>${op.map(row).join('')||'<p class="mut" style="margin:0">Nenhum pedido em aberto.</p>'}
+  <h2 class="hh">Enviados e concluídos · ${cl.length}</h2>${cl.map(row).join('')||'<p class="mut" style="margin:0">Nenhum pedido fora de “Em aberto”.</p>'}
+  ${H.length?`<h2 class="hh">Arquivados antes (só texto)</h2>${H.map(h=>`<details><summary><span>${esc(h.title)} · ${esc(dbr(h.date))}</span><span>${esc(brl(h.total))} · ${h.people} pessoa${h.people===1?'':'s'}</span></summary><pre>${esc(h.sup)}</pre><pre>${esc(h.charge)}</pre>
+  <button class="lnk" style="color:var(--warn)" data-act="del-hist" data-hid="${esc(h.id)}">${confirmKey==='dh'+h.id?'Confirmar exclusão':'Excluir do histórico'}</button></details>`).join('')}`:''}
+  <h2 class="hh">Cópia no computador</h2><p style="margin:0">Baixa um arquivo .html com tudo (cardápio, preços, pedidos e histórico) que abre direto no navegador, sem internet.</p><div><button class="btn ghost" data-act="backup">Baixar cópia (.html)</button></div><div id="out"></div></div>`;
 }
 function vPerson(p,C){
-  const b=billOf(C,p),u=unitOf(C,p),av=S.coffees.filter(c=>c.available),a=`data-pid="${p.id}"`;
+  const b=billOf(C,p),u=unitOf(C,p),av=coffees().filter(c=>c.available),a=`data-pid="${p.id}"`;
   const cardTot=C.U.filter(x=>x.card===p).reduce((s,x)=>s+x.total,0),others=b.units.length>1&&b.total!==u.total;
   return`<section class="person ${p.paid&&b.total?'paid':''}"><div class="ph"><input class="pname" data-f="pname" ${a} value="${esc(p.name)}" placeholder="Nome" aria-label="Nome">
   ${b.total?`<button class="chip ${p.paid?'on':''}" data-act="paid" ${a}>${p.paid?'✓ Pago':'Marcar pago'}</button>`:''}${u.total?dchip(p,a):''}<span class="ptot" title="Quanto ${esc(nm(p))} paga">${brl(b.total)}</span>
@@ -330,28 +433,17 @@ function vItem(p,m,it,av){
 }
 function renderSum(C){
   const el=document.getElementById('sum');if(!el)return;C=C||calc();
-  const P=S.prices,rows=consolidated(),paid=C.actBills.filter(b=>b.who.paid),rec=paid.reduce((s,b)=>s+b.total,0),eco=C.solo-C.total,h=hints(C);
+  const P=PR(),rows=consolidated(),paid=C.actBills.filter(b=>b.who.paid),rec=paid.reduce((s,b)=>s+b.total,0),eco=C.solo-C.total,h=hints(C);
   el.innerHTML=`<div class="tot"><span class="lbl">Total do grupo</span><strong>${brl(C.total)}</strong><span class="mut">${C.N+C.A+C.B} pacotes · ${kgf(C.N*.25+C.kg)} kg</span><br>${eco>0.005?`<span class="save">Economia de ${brl(eco)} vs. cada subgrupo pedir sozinho</span>`:''}</div>
-  <label class="fld"><span>Rateio do desconto</span><select data-f="pf" data-k="split"><option value="sep" ${P.split!=='all'?'selected':''}>Separar 250g de 500g/1kg</option><option value="all" ${P.split==='all'?'selected':''}>Dividir igualmente entre todos</option></select></label>
+  <label class="fld"><span>Rateio do desconto</span><select data-f="oshare"><option value="sep" ${P.split!=='all'?'selected':''}>Separar 250g de 500g/1kg</option><option value="all" ${P.split==='all'?'selected':''}>Dividir igualmente entre todos</option></select></label>
   <dl class="brk"><div><dt>250g · ${C.N} pacote${C.N===1?'':'s'}<small>${P.split==='all'?'desconto somado ao do 500g/1kg':'dividido só entre quem pediu 250g, igual por pacote'}</small></dt><dd>${brl(C.g250)}</dd></div>
   <div><dt>500g e 1kg · ${kgf(C.kg)} kg${C.kg>=1?` · ${brl(rateBig(C.kg,P))}/kg`:''}<small>${P.split==='all'?`desconto total de ${pct(C)} aplicado igual para todos sobre o preço de tabela`:'dividido só entre quem pediu 500g/1kg, proporcional aos kg de cada um'}</small></dt><dd>${brl(C.gBig)}</dd></div>
-  <div><dt>Entrega BH${P.deliveryMode==='each'?' (por subgrupo)':''}<small>${P.deliveryMode==='each'?'uma taxa por card, dividida dentro dele':'dividida entre todas as pessoas que pediram'}</small></dt><dd>${brl(C.fee)}</dd></div></dl>
+  <div><dt>Frete${P.deliveryMode==='each'?' (por subgrupo)':''}<small>${P.deliveryMode==='each'?'uma taxa por subgrupo, dividida dentro dele':'dividido entre todas as pessoas que pediram'}</small></dt><dd>${brl(C.fee)}</dd></div></dl>
   ${h.length?`<ul class="hints">${h.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:''}
   <h3>Para a torrefação</h3>${supTable(C,sheetRows(),true)}
   <h3>Pagamentos</h3><div class="meter"><i style="width:${C.total?Math.min(100,rec/C.total*100):0}%"></i></div><p style="margin:0">${paid.length} de ${C.actBills.length} pagaram · recebido ${brl(rec)} · falta ${brl(Math.max(0,C.total-rec))}</p>
   <h3>Entregas</h3><div class="meter"><i style="width:${C.act.length?C.act.filter(x=>x.who.delivered).length/C.act.length*100:0}%"></i></div><p style="margin:0">${C.act.filter(x=>x.who.delivered).length} de ${C.act.length} já receberam${C.act.some(x=>!x.who.delivered)?` · falta: ${esc(C.act.filter(x=>!x.who.delivered).map(x=>nm(x.who)).join(', '))}`:''}</p>
-  <div class="btns"><a class="btn" href="#fornecedor">Pedido p/ fornecedor</a><button class="btn ghost" data-act="copy" data-k="charge">Copiar cobrança</button><button class="btn ghost" data-act="copy" data-k="menu">Copiar cardápio</button></div><div id="out"></div>`;
-}
-function vSup(){
-  const o=S.order;
-  return`<div class="supgrid"><div class="supform"><p style="margin:0">Esta é a folha para mandar à torrefação. Os dados abaixo ficam guardados para os próximos pedidos.</p>
-  <label class="fld"><span>Entregar em</span><input data-f="oaddr" value="${esc(o.address)}" placeholder="Endereço em BH"></label>
-  <label class="fld"><span>Contato</span><input data-f="ocont" value="${esc(o.contact)}" placeholder="Nome e telefone"></label>
-  <label class="fld"><span>Observações</span><input data-f="oobs" value="${esc(o.obs)}" placeholder="Ex.: entregar à tarde"></label>
-  <label class="ck"><input type="checkbox" data-f="osplit" ${o.split?'checked':''}> Incluir a lista por pessoa (para embalar separado)</label>
-  <div class="btns"><button class="btn" data-act="png">Baixar imagem</button><button class="btn ghost" data-act="copy" data-k="sup">Copiar texto</button>${LOCAL||SRV?'<button class="btn ghost" data-act="print">Imprimir / PDF</button>':''}</div>
-  <p class="mut" style="margin:0;font-size:14px">A imagem é boa para mandar no WhatsApp; o texto já vem com negrito do WhatsApp.${LOCAL||SRV?'':' Para imprimir ou gerar PDF, use a cópia no computador (aba Preços).'}</p><div id="out"></div></div>
-  <article class="sheet" id="sheet" aria-label="Pedido para o fornecedor"></article></div>`;
+  <div class="btns"><a class="btn" href="#fornecedor">Para a torrefação</a><button class="btn ghost" data-act="copy" data-k="charge">Copiar cobrança</button><button class="btn ghost" data-act="copy" data-k="menu">Copiar cardápio</button></div><div id="out"></div>`;
 }
 function renderSheet(C){
   const el=document.getElementById('sheet');if(!el)return;C=C||calc();
@@ -394,60 +486,22 @@ async function sheetPNG(){
   const H=Math.min(cv.height,y+pad),out=document.createElement('canvas');out.width=W;out.height=H;out.getContext('2d').drawImage(cv,0,0);
   return new Promise(r=>out.toBlob(r,'image/png'));
 }
-function vMenu(){
-  return`<div class="menuhead"><p>Ligue só os cafés que a torrefação tem nesta rodada. Os desligados somem da escolha nos pedidos, mas ficam guardados para quando voltarem.</p>
-  <button class="btn ghost" data-act="copy" data-k="menu">Copiar cardápio</button><button class="btn" data-act="add-coffee">+ Novo café</button></div><div id="out" style="margin-bottom:16px"></div>
-  <div class="labels">${S.coffees.map(vCoffee).join('')}</div>`;
-}
-function vCoffee(c){
-  const ed=c._edit,a=`data-cid="${esc(c.id)}"`;
-  return`<article class="lab ${c.available?'':'off'}"><div class="sq" style="background:${col(c.color)};color:${col(c.color)}">${bean}</div><div>
-  <div class="lt"><h2>${esc(c.name||'Sem nome')}</h2><span style="color:${col(c.color)}">${esc(c.region)}</span></div>
-  <div class="lb">${esc(c.profile)}</div><div class="lb">${esc(c.notes)}</div><div class="lv" style="color:${col(c.color)}">${esc(c.variety)}</div>
-  <div class="lf"><button class="sw ${c.available?'on':''}" data-act="avail" ${a} aria-pressed="${!!c.available}"><i></i>${c.available?'Disponível':'Indisponível'}</button>
-  <span><button class="lnk" data-act="edit" ${a}>${ed?'Fechar':'Editar'}</button>${ed?`<button class="lnk" style="color:var(--warn)" data-act="del-coffee" ${a}>${confirmKey==='dc'+c.id?'Confirmar exclusão':'Excluir'}</button>`:''}</span></div></div>
-  ${ed?`<div class="edit">${[['name','Nome'],['region','Região'],['variety','Variedade'],['color','Cor','color'],['profile','Perfil (corpo / doçura / acidez)',0,1],['notes','Notas sensoriais',0,1]].map(([k,l,t,f])=>`<label class="fld ${f?'full':''}"><span>${l}</span><input ${t?`type="${t}"`:''} data-f="cf" data-k="${k}" ${a} value="${esc(c[k])}"></label>`).join('')}</div>`:''}</article>`;
-}
-function vPrices(){
-  const P=S.prices,f=(k,l,v)=>`<label class="fld"><span>${l}</span><input inputmode="decimal" data-f="pf" data-k="${k}" value="${esc(num(v))}"></label>`;
-  return`<div class="ptab"><p class="mut" style="margin:0">Mude aqui quando a tabela da torrefação mudar — todos os cálculos seguem estes valores.</p>
-  <section><h2>Pacotes de 250g</h2><div class="row4">${P.p250.map((v,i)=>f('p250_'+i,`${i+1} pacote${i?'s':''} por`,v)).join('')}</div>${P.t250.map((x,i)=>`<div class="row3">${f(`t250_${i}_min`,'A partir de (pacotes)',x.min)}${f(`t250_${i}_kg`,'o kg sai a',x.kg)}<p class="mut" style="margin:0;align-self:end;padding-bottom:10px">= ${brl(x.kg/4)} o pacote</p></div>`).join('')}<p class="mut" style="margin:0;font-size:14px">De 1 a 4 pacotes vale a tabela acima; a partir daí, vale o preço por kg da maior faixa atingida. Para desligar uma faixa, deixe o kg em 0.</p></section>
-  <section><h2>500g e 1kg</h2><div class="row3">${f('p500','1 pacote de 500g sozinho',P.p500)}${f('p1k','O kg, de 1 a 2 kg',P.p1k)}${f('p2k','Preço de 2 kg',P.p2k)}</div>
-  <div class="row3">${f('bulkMin','A partir de (kg)',P.bulkMin)}${f('bulkKg','o kg sai a',P.bulkKg)}</div><p class="mut" style="margin:0;font-size:14px">Soma os kg dos pacotes de 500g e 1kg do grupo todo (os de 250g têm a tabela própria) e cobra tudo pelo preço do kg da faixa: abaixo de 2 kg, ${brl(P.p1k)}/kg; de 2 kg, ${brl(P.p2k/2)}/kg; de ${kgf(P.bulkMin)} kg, ${brl(P.bulkKg)}/kg. A única exceção é um pacote de 500g sozinho, que custa ${brl(P.p500)}.</p></section>
-  <section><h2>Entrega e cobrança</h2><div class="row3">${f('delivery','Frete (taxa de entrega BH)',P.delivery)}<label class="fld"><span>Como cobrar a entrega</span><select data-f="pf" data-k="deliveryMode"><option value="split" ${P.deliveryMode==='split'?'selected':''}>Uma entrega, dividida</option><option value="each" ${P.deliveryMode==='each'?'selected':''}>Uma taxa por subgrupo</option></select></label></div>
-  <label class="fld"><span>Texto no fim da cobrança (ex.: sua chave Pix)</span><input data-f="pf" data-k="pix" value="${esc(P.pix)}" placeholder="Pix: …"></label></section>
-  <section><h2>Como o valor é dividido</h2><label class="fld"><span>Rateio do desconto</span><select data-f="pf" data-k="split"><option value="sep" ${P.split!=='all'?'selected':''}>Separar 250g de 500g/1kg</option><option value="all" ${P.split==='all'?'selected':''}>Dividir igualmente entre todos</option></select></label><p style="margin:0">O preço é sempre calculado sobre o pedido do grupo inteiro. <strong>Separar:</strong> o desconto dos 250g fica só com quem pediu 250g (igual por pacote), e o de 500g/1kg só com quem pediu esses tamanhos (proporcional ao preço de tabela). <strong>Dividir igualmente:</strong> soma toda a economia do grupo e todo mundo recebe o mesmo percentual de desconto sobre o preço de tabela do que pediu (250g a R$ ${num(P.p250[0])}, 500g e 1kg pelo preço avulso). Em um subgrupo, cada pessoa tem seu valor; quem escolheu “Paga o próprio” é cobrado separado, e os demais entram na conta do responsável.</p></section>
-  <section><h2>Cópia no computador</h2><p style="margin:0">Baixa um arquivo .html com tudo (cardápio, preços, pedido e histórico) que abre direto no navegador, sem internet.</p><div><button class="btn ghost" data-act="backup">Baixar cópia (.html)</button></div><div id="out"></div></section></div>`;
-}
-function vOrders(){
-  const row=o=>{const C=calc(o),cur=o.id===S.cur,open=o.status==='open',a=`data-oid="${o.id}"`;
-    return`<div class="orow ${cur?'cur':''}"><button class="otitle" data-act="open-order" ${a}><strong>${esc(o.title||'Sem nome')}</strong><span class="mut">${esc(dbr(o.date)||'sem data')} · ${C.act.length} pessoa${C.act.length===1?'':'s'} · ${C.N+C.A+C.B} pacotes${cur?' · em edição':''}</span></button>
-    <span class="ost ${open?'open':'closed'}">${stLabel(o.status)}</span><span class="otot">${brl(C.total)}</span>
-    <div class="oact"><button class="lnk" data-act="open-order" ${a}>${open?'Editar':'Ver'}</button>
-    <button class="lnk" data-act="dup-order" ${a}>Duplicar</button><button class="lnk" data-act="friend-file" ${a}>Arquivo para os amigos</button><button class="lnk" style="color:var(--warn)" data-act="del-order" ${a}>${confirmKey==='do'+o.id?'Confirmar exclusão':'Excluir'}</button></div></div>`};
-  const op=S.orders.filter(o=>o.status==='open'),cl=S.orders.filter(o=>o.status!=='open'),H=S.history;
-  return`<div class="hist"><div class="menuhead"><p>Clique num pedido para abrir. Os que saíram de “Em aberto” ficam travados (só dá para marcar pagamentos e entregas) até você voltar o status. “Duplicar” cria um pedido novo em aberto com as mesmas pessoas e cafés. “Arquivo para os amigos” baixa um HTML só com aquele pedido, o cardápio e os preços, para seus amigos preencherem e te mandarem o pedido deles.</p><button class="btn" data-act="new-order">+ Novo pedido</button></div>
-  <h2 class="hh">Em aberto · ${op.length}</h2>${op.map(row).join('')||'<p class="mut" style="margin:0">Nenhum pedido em aberto.</p>'}
-  <h2 class="hh">Enviados e concluídos · ${cl.length}</h2>${cl.map(row).join('')||'<p class="mut" style="margin:0">Nenhum pedido fora de “Em aberto”.</p>'}
-  ${H.length?`<h2 class="hh">Arquivados antes (só texto)</h2>${H.map(h=>`<details><summary><span>${esc(h.title)} · ${esc(dbr(h.date))}</span><span>${esc(brl(h.total))} · ${h.people} pessoa${h.people===1?'':'s'}</span></summary><pre>${esc(h.sup)}</pre><pre>${esc(h.charge)}</pre>
-  <button class="lnk" style="color:var(--warn)" data-act="del-hist" data-hid="${esc(h.id)}">${confirmKey==='dh'+h.id?'Confirmar exclusão':'Excluir do histórico'}</button></details>`).join('')}`:''}</div>`;
-}
 function touch(full){dirty=true;msg='';if(SRV){clearTimeout(srvTimer);srvTimer=setTimeout(save,1200)}else try{localStorage.setItem('cafe-grupo-draft',JSON.stringify({base:BASE,state:S}))}catch(e){}
   if(full)return render();
-  const C=calc();renderSum(C);renderSheet(C);const t=document.querySelector('.top p');if(t)t.textContent=headline(C);
+  if(inOrder(view())){const C=calc();renderSum(C);renderSheet(C);const t=document.querySelector('.top p');if(t)t.textContent=oHead(C);const h=document.querySelector('.top h1');if(h)h.textContent=S.order.title||'Sem nome';const ds=document.querySelector('.dados summary .mut');if(ds)ds.textContent=dadosSummary(S.order)}
   bar()}
 function bar(){const b=document.querySelector('.bar');if(b)b.remove();if(!gate)app.insertAdjacentHTML('beforeend',vBar())}
 const person=id=>S.order.people.find(p=>p.id===id);
 const owner=(pid,mid)=>mid?person(pid)?.members.find(m=>m.id===mid):person(pid);
 const item=(pid,mid,iid)=>owner(pid,mid)?.items.find(i=>i.id===iid);
-function newItem(){const c=S.coffees.find(c=>c.available);return{id:uid(),coffee:c?c.id:'',size:'250',grind:'Grão',qty:1}}
+function newItem(){const c=coffees().find(c=>c.available);return{id:uid(),coffee:c?c.id:'',size:'250',grind:'Grão',qty:1}}
 const enc=o=>'CAFE:'+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
 const dec=t=>{const m=String(t).match(/CAFE:([A-Za-z0-9+/=]+)/);if(!m)throw new Error('Não achei o código CAFE: na mensagem.');return JSON.parse(decodeURIComponent(escape(atob(m[1]))))};
 function cardText(p){const o=S.order,ls=[`Meu pedido de café — ${nm(p)} (${o.title})`];const own=lines(p);if(own.length)ls.push(...own.map(l=>'• '+l));
   for(const m of p.members){const ml=lines(m);if(ml.length)ls.push(`${nm(m)}${m.payer==='self'?' (paga o próprio)':` (na conta de ${nm(p)})`}:`,...ml.map(l=>'  • '+l))}
   const cs={};for(const it of[...p.items,...p.members.flatMap(m=>m.items)]){const c=coffee(it.coffee);if(c)cs[c.id]=c.name}
   ls.push('','Código para importar (não altere):',enc({v:1,oid:o.id,card:{id:p.id,name:p.name,items:p.items,members:p.members.map(m=>({id:m.id,name:m.name,payer:m.payer,items:m.items}))},cs}));return ls.join('\n')}
-function cleanItems(arr,cs,warn){const out=[];for(const it of(Array.isArray(arr)?arr:[]).slice(0,60)){let c=coffee(String(it&&it.coffee));if(!c&&cs&&it){const n=String(cs[it.coffee]||'').trim().toLowerCase();c=S.coffees.find(k=>k.name.trim().toLowerCase()===n)}
+function cleanItems(arr,cs,warn){const out=[];for(const it of(Array.isArray(arr)?arr:[]).slice(0,60)){let c=coffee(String(it&&it.coffee));if(!c&&cs&&it){const n=String(cs[it.coffee]||'').trim().toLowerCase();c=coffees().find(k=>k.name.trim().toLowerCase()===n)}
   if(!c){warn.add(String((cs&&it&&cs[it.coffee])||'café desconhecido'));continue}const q=Math.max(1,Math.min(99,parseInt(it.qty)||1));
   out.push({id:uid(),coffee:c.id,size:SZ[it.size]?String(it.size):'250',grind:GR.includes(it.grind)?it.grind:'Grão',qty:q})}return out}
 function importCard(text){
@@ -469,17 +523,18 @@ async function giveFile(name,data){
 app.addEventListener('click',async e=>{
   const b=e.target.closest('[data-act]');if(!b)return;
   const d=b.dataset,act=d.act,prev=confirmKey;confirmKey='';
-  if(act==='copy'){const C=calc(),t=text(d.k,C),out=document.getElementById('out');let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(err){}
+  if(act==='copy'){const C=inOrder(view())?calc():null,t=text(d.k,C),out=document.getElementById('out');let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(err){}
     out.innerHTML=`<p>${ok?'Copiado! Cole no WhatsApp.':'Selecione o texto abaixo e copie.'}</p><textarea readonly aria-label="Texto para copiar"></textarea>`;const ta=out.querySelector('textarea');ta.value=t;if(!ok){ta.focus();ta.select()}return}
   if(act==='save')return save();
   if(act==='imp-toggle'){impOpen=!impOpen;impMsg='';render();if(impOpen)document.getElementById('imp')?.focus();return}
-  if(act==='do-import'){const t=document.getElementById('imp').value;try{if(S.order.status!=='open')throw new Error('Este pedido está fechado. Reabra para importar.');impMsg=importCard(t);touch(true);document.getElementById('imp').value=''}catch(err){impMsg='Não deu para importar: '+(err&&err.message||'código inválido.');render()}return}
+  if(act==='do-import'){const t=document.getElementById('imp').value;try{if(S.order.status!=='open')throw new Error('Este pedido não está em aberto. Volte o status para importar.');impMsg=importCard(t);touch(true);document.getElementById('imp').value=''}catch(err){impMsg='Não deu para importar: '+(err&&err.message||'código inválido.');render()}return}
   if(act==='send-card'){const t=cardText(person(d.pid)),out=document.querySelector(`[data-co="${d.pid}"]`);let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(err){}
     out.innerHTML=`<p>${ok?'Copiado! Mande essa mensagem para quem organiza o pedido.':'Selecione o texto abaixo, copie e mande para quem organiza o pedido.'}</p><textarea readonly rows="6" aria-label="Mensagem para enviar"></textarea>`;const ta=out.querySelector('textarea');ta.value=t;if(!ok){ta.focus();ta.select()}return}
   if(act==='friend-file'){const st=JSON.parse(JSON.stringify({...S,rev:Date.now()}));const fo=S.orders.find(o=>o.id===(d.oid||S.cur));st.orders=st.orders.filter(o=>o.id===fo.id);st.cur=fo.id;st.history=[];st.sample=false;await giveFile(`Pedido de cafe ${String(fo.title).replace(/[^\p{L}\p{N} _.-]/gu,'').trim()}.html`,doc(st));return}
   if(act==='backup'){await giveFile(`Pedido de cafe ${today()}.html`,doc({...S,rev:Date.now()}));if(LOCAL){dirty=false;render()}return}
   if(act==='png'){note('Gerando imagem…');const blob=await sheetPNG();if(blob)await giveFile(`Pedido ${String(S.order.title).replace(/[^\p{L}\p{N} _.-]/gu,'').trim()||'cafe'}.png`,blob);else note('Não foi possível gerar a imagem.');return}
   if(act==='print'){try{window.print()}catch(err){}return}
+  if(act==='export'){await giveFile(`Pedido ${SRV.num}.html`,doc({rev:Date.now(),sample:false,catalog:S.catalog,orders:[S.order],cur:S.order.id,history:[]}));return}
   if(act==='add-person'){const p={id:uid(),name:'',paid:false,items:[newItem()],members:[]};S.order.people.push(p);touch(true);document.querySelector(`.pname[data-pid="${p.id}"]`)?.focus();return}
   if(act==='add-mem'){const m={id:uid(),name:'',payer:'resp',paid:false,items:[newItem()]};person(d.pid).members.push(m);touch(true);document.querySelector(`.mname[data-mid="${m.id}"]`)?.focus();return}
   if(act==='del-person'){if(prev!=='dp'+d.pid){confirmKey='dp'+d.pid;render();return}S.order.people=S.order.people.filter(p=>p.id!==d.pid);if(!S.order.people.length)S.sample=false}
@@ -491,70 +546,96 @@ app.addEventListener('click',async e=>{
   else if(act==='grind')item(d.pid,d.mid,d.iid).grind=d.g;
   else if(act==='inc')item(d.pid,d.mid,d.iid).qty++;
   else if(act==='dec'){const it=item(d.pid,d.mid,d.iid);if(it.qty>1)it.qty--;else{const o=owner(d.pid,d.mid);o.items=o.items.filter(i=>i!==it)}}
-  else if(act==='open-order'){S.cur=d.oid;if(view()!=='pedido'){location.hash='pedido';return}}
-  else if(act==='new-order'){const c=S.order,ex=n=>/\(exemplo\)/.test(n),o={id:uid(),status:'open',title:'Novo pedido',date:today(),address:c?c.address:'',contact:c?c.contact:'',obs:'',split:c?c.split:false,
-      people:(c?c.people:[]).filter(p=>!ex(p.name)).map(p=>({id:uid(),name:p.name,paid:false,items:[],members:p.members.filter(m=>!ex(m.name)).map(m=>({id:uid(),name:m.name,payer:m.payer,paid:false,items:[]}))}))};
-    S.orders.unshift(o);S.cur=o.id;S.sample=false;touch(false);if(view()!=='pedido'){location.hash='pedido';return}}
-  else if(act==='dup-order'){const src=S.orders.find(x=>x.id===d.oid),o=JSON.parse(JSON.stringify(src));o.id=uid();o.status='open';delete o.closedAt;o.title='Cópia de '+src.title;o.date=today();
-    for(const p of o.people){p.paid=p.delivered=false;for(const m of p.members)m.paid=m.delivered=false}S.orders.unshift(o);S.cur=o.id;touch(false);if(view()!=='pedido'){location.hash='pedido';return}}
-  else if(act==='del-order'){if(prev!=='do'+d.oid){confirmKey='do'+d.oid;render();return}S.orders=S.orders.filter(x=>x.id!==d.oid);
-    if(!S.orders.some(x=>x.id===S.cur)){const op=S.orders.find(x=>x.status==='open');if(op)S.cur=op.id;else{const n={id:uid(),status:'open',title:'Novo pedido',date:today(),people:[],address:'',contact:'',obs:'',split:false};S.orders.unshift(n);S.cur=n.id}}}
-  else if(act==='avail'){const c=coffee(d.cid);c.available=!c.available}
-  else if(act==='edit'){const c=coffee(d.cid);c._edit=!c._edit;render();return}
-  else if(act==='add-coffee'){S.coffees.unshift({id:uid(),name:'Novo café',region:'',profile:'',notes:'',variety:'',color:'#5b4636',available:true,_edit:true})}
-  else if(act==='del-coffee'){if(prev!=='dc'+d.cid){confirmKey='dc'+d.cid;render();return}S.coffees=S.coffees.filter(c=>c.id!==d.cid)}
+  else if(act==='open-order'){S.cur=d.oid;dadosOpen=null;impOpen=false;if(view()==='pedido')render();else location.hash='pedido';return}
+  else if(act==='new-order'){const src=S.orders[0],ex=n=>/\(exemplo\)/.test(n),o={id:uid(),status:'open',title:'Novo pedido',date:today(),address:src?src.address:'',contact:src?src.contact:'',obs:'',split:src?src.split:false,
+      delivery:S.catalog.prices.delivery,deliveryMode:src?src.deliveryMode:'split',share:src?src.share:'sep',pix:src?src.pix:'',
+      people:(src?src.people:[]).filter(p=>!ex(p.name)).map(p=>({id:uid(),name:p.name,paid:false,items:[],members:p.members.filter(m=>!ex(m.name)).map(m=>({id:uid(),name:m.name,payer:m.payer,paid:false,items:[]}))}))};
+    S.orders.unshift(o);S.cur=o.id;S.sample=false;dadosOpen=null;touch(false);location.hash='pedido';return}
+  else if(act==='dup-order'){const src=S.orders.find(x=>x.id===d.oid),o=clone(src);o.id=uid();o.status='open';delete o.closedAt;delete o.frozen;o.title='Cópia de '+src.title;o.date=today();
+    for(const p of o.people){p.paid=p.delivered=false;for(const m of p.members)m.paid=m.delivered=false}S.orders.unshift(o);S.cur=o.id;dadosOpen=null;touch(false);location.hash='pedido';return}
+  else if(act==='del-order'){if(prev!=='do'+d.oid){confirmKey='do'+d.oid;render();return}S.orders=S.orders.filter(x=>x.id!==d.oid);if(!S.orders.some(x=>x.id===S.cur))S.cur=(S.orders[0]||{}).id||''}
+  else if(act==='avail'){const c=gcoffee(d.cid);c.available=!c.available}
+  else if(act==='edit'){const c=gcoffee(d.cid);c._edit=!c._edit;render();return}
+  else if(act==='add-coffee'){S.catalog.coffees.unshift({id:uid(),name:'Novo café',region:'',profile:'',notes:'',variety:'',color:'#5b4636',available:true,_edit:true})}
+  else if(act==='del-coffee'){if(prev!=='dc'+d.cid){confirmKey='dc'+d.cid;render();return}S.catalog.coffees=S.catalog.coffees.filter(c=>c.id!==d.cid)}
   else if(act==='del-hist'){if(prev!=='dh'+d.hid){confirmKey='dh'+d.hid;render();return}S.history=S.history.filter(h=>h.id!==d.hid)}
   touch(true);
 });
 function field(e,full){
   const t=e.target,d=t.dataset;if(!d.f)return;const o=S.order;
-  if(d.f==='ostatus'){const x=S.orders.find(q=>q.id===d.oid);x.status=t.value;if(t.value!=='open'&&!x.closedAt)x.closedAt=today();full=true}
+  if(d.f==='ostatus'){o.status=t.value;if(t.value==='open'){delete o.frozen;delete o.closedAt}else{if(!o.frozen)o.frozen=plainCatalog(S.catalog);if(!o.closedAt)o.closedAt=today()}full=true}
   else if(d.f==='otitle')o.title=t.value;else if(d.f==='odate')o.date=t.value;
-  else if(d.f==='oaddr')o.address=t.value;else if(d.f==='ocont')o.contact=t.value;else if(d.f==='oobs')o.obs=t.value;
+  else if(d.f==='oaddr')o.address=t.value;else if(d.f==='ocont')o.contact=t.value;else if(d.f==='oobs')o.obs=t.value;else if(d.f==='opix')o.pix=t.value;
+  else if(d.f==='odel'){const v=parseNum(t.value);if(v===null)return;o.delivery=v}
+  else if(d.f==='odm'){o.deliveryMode=t.value;full=true}
+  else if(d.f==='oshare'){o.share=t.value;full=true}
   else if(d.f==='osplit'){o.split=t.checked;full=true}
   else if(d.f==='pname')owner(d.pid,d.mid).name=t.value;
   else if(d.f==='payer'){owner(d.pid,d.mid).payer=t.value;full=true}
   else if(d.f==='it'){item(d.pid,d.mid,d.iid)[d.k]=t.value;full=true}
-  else if(d.f==='cf'){coffee(d.cid)[d.k]=t.value}
-  else if(d.f==='pf'){const P=S.prices;if(d.k==='pix'||d.k==='deliveryMode'||d.k==='split')P[d.k]=t.value;else{const v=parseFloat(t.value.replace(/\s/g,'').replace(',','.'));if(isNaN(v)||v<0)return;if(d.k.startsWith('p250_'))P.p250[+d.k.slice(5)]=v;else if(d.k.startsWith('t250_')){const[,i,k]=d.k.split('_');P.t250[+i][k]=v}else P[d.k]=v}}
+  else if(d.f==='cf'){gcoffee(d.cid)[d.k]=t.value}
+  else if(d.f==='pf'){const P=S.catalog.prices,v=parseNum(t.value);if(v===null)return;if(d.k.startsWith('p250_'))P.p250[+d.k.slice(5)]=v;else if(d.k.startsWith('t250_')){const[,i,k]=d.k.split('_');P.t250[+i][k]=v}else P[d.k]=v}
   touch(full);
 }
 app.addEventListener('input',e=>{if(e.target.tagName!=='SELECT'&&e.target.type!=='checkbox')field(e,false)});
-app.addEventListener('change',e=>{const t=e.target;if(t.tagName==='SELECT'||t.type==='checkbox')field(e,true);else if(t.dataset.f==='pname'){if(!t.dataset.mid){const p=person(t.dataset.pid);document.querySelectorAll(`[data-rn="${t.dataset.pid}"]`).forEach(e=>e.textContent=nm(p)+(e.dataset.suf||''))}}else if(t.dataset.f==='cf'||(t.dataset.k==='delivery'&&view()==='pedido')){if(ptr)pend=true;else render()}});
+app.addEventListener('change',e=>{const t=e.target;if(t.tagName==='SELECT'||t.type==='checkbox')field(e,true);else if(t.dataset.f==='pname'){if(!t.dataset.mid){const p=person(t.dataset.pid);document.querySelectorAll(`[data-rn="${t.dataset.pid}"]`).forEach(e=>e.textContent=nm(p)+(e.dataset.suf||''))}}else if(t.dataset.f==='odel')refreshPeople();else if(t.dataset.f==='cf'){if(ptr)pend=true;else render()}});
+app.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('dados'))dadosOpen=e.target.open},true);
 let ptr=false,pend=false;document.addEventListener('pointerdown',()=>{ptr=true},true);document.addEventListener('pointerup',()=>{ptr=false;if(pend){pend=false;setTimeout(render,0)}},true);
 addEventListener('hashchange',()=>{confirmKey='';render();scrollTo(0,0)});
 
 function doc(state){
-  const clean=JSON.parse(JSON.stringify(state));clean.coffees.forEach(c=>delete c._edit);
+  const clean=clone(state);clean.catalog=plainCatalog(clean.catalog);
   return'<!DOCTYPE html>\n<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pedido de café em grupo</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet"><style id="css">'+CSS+'</style></head><body><div id="app"><header class="top"><h1>Café em grupo</h1><p>Carregando…</p></header></div><script type="application/json" id="state">'+JSON.stringify(clean).replace(/</g,'\\u003c')+'</'+'script><script id="main">'+SRC+'</'+'script></body></html>';
 }
-const PIN_KEY=SRV?'coffee-pin-'+SRV.num:'';
-function plain(s){const c=JSON.parse(JSON.stringify(s));c.coffees.forEach(x=>delete x._edit);return c}
-const api=(method,body)=>fetch('/api/orders/'+encodeURIComponent(SRV.num),{method,headers:{'content-type':'application/json','x-pin':PIN},body});
-function load(d){S=migrate(d.state);srvRev=d.rev;dirty=false}
+
+const PIN_KEY=SRV&&SRV.num?'coffee-pin-'+SRV.num:'';
+const http=(method,url,body,headers)=>fetch(url,{method,headers:{'content-type':'application/json',...(headers||{})},body:body&&JSON.stringify(body)});
+const orderUrl=()=>'/api/orders/'+encodeURIComponent(SRV.num);
+const errOf=async r=>{try{return(await r.json()).error||''}catch(e){return''}};
+function setCatalog(d){S.catalog=migrateCatalog(d.catalog);if(PAGE==='home')rev=d.rev}
+function setOrder(d){S.orders=[migrateOrder(d.order,{},S.catalog)];S.cur=d.order.id;rev=d.rev;dirty=false}
 async function unlock(p){
   PIN=p;gateMsg='';
-  try{const r=await api('GET');
-    if(r.ok){load(await r.json());gate='';render();return}
+  try{const[r,c]=await Promise.all([http('GET',orderUrl(),null,{'x-pin':p}),fetch('/api/catalog')]);
+    if(r.ok&&c.ok){setCatalog(await c.json());setOrder(await r.json());gate='';render();return}
     gateMsg=r.status===401?'PIN errado.':r.status===429?'Muitas tentativas erradas. Espere alguns minutos.':r.status===404?'Pedido não encontrado.':'Não deu para abrir agora. Tente de novo.'}
   catch(e){gateMsg='Sem conexão. Tente de novo.'}
   PIN='';gate='pin';render();
 }
+async function loadHome(){
+  try{const[c,l]=await Promise.all([fetch('/api/catalog'),fetch('/api/orders')]);if(c.ok)setCatalog(await c.json());if(l.ok)orderList=await l.json()}catch(e){if(orderList===null)orderList=[]}
+}
 async function srvSave(){
   clearTimeout(srvTimer);if(saving){srvTimer=setTimeout(srvSave,800);return}if(!dirty)return;
-  saving=true;dirty=false;msg='';bar();
-  try{const r=await api('PUT',JSON.stringify({rev:srvRev,state:plain(S)}));
-    if(r.status===409){load(await r.json());msg='Outra pessoa salvou ao mesmo tempo. Carreguei a versão mais nova: confira e refaça sua última alteração, se precisar.';saving=false;render();return}
-    if(r.ok){srvRev=(await r.json()).rev;if(!dirty){msg='Salvo.';setTimeout(()=>{if(msg==='Salvo.'){msg='';bar()}},1500)}}
-    else{dirty=true;msg=r.status===401?'Não deu para salvar: o PIN não confere. Recarregue a página.':'Não deu para salvar agora.'}}
+  const home=PAGE==='home';saving=true;dirty=false;msg='';bar();
+  try{const r=home?await http('PUT','/api/catalog',{rev,catalog:plainCatalog(S.catalog)},{'x-admin-pin':ADMIN}):await http('PUT',orderUrl(),{rev,order:clone(S.order)},{'x-pin':PIN});
+    if(r.status===409){const d=await r.json();if(home)setCatalog(d);else setOrder(d);msg='Outra pessoa salvou ao mesmo tempo. Carreguei a versão mais nova: confira e refaça sua última alteração, se precisar.';saving=false;render();return}
+    if(r.ok){rev=(await r.json()).rev;if(!dirty){msg='Salvo.';setTimeout(()=>{if(msg==='Salvo.'){msg='';bar()}},1500)}}
+    else{dirty=true;msg=r.status===401?'Não deu para salvar: o PIN não confere. Recarregue a página.':'Não deu para salvar agora. '+(await errOf(r))}}
   catch(e){dirty=true;msg='Sem conexão: não deu para salvar agora.'}
   saving=false;if(dirty&&!msg)srvTimer=setTimeout(srvSave,800);bar();
 }
 async function refresh(){
   if(!SRV||gate||dirty||saving||document.visibilityState!=='visible')return;
-  try{const r=await api('GET');if(r.ok){const d=await r.json();if(d.rev!==srvRev&&!dirty&&!saving){load(d);render()}}}catch(e){}
+  const typing=()=>document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
+  try{
+    if(PAGE==='home'){await loadHome();if(!dirty&&!typing())render();return}
+    const[r,c]=await Promise.all([http('GET',orderUrl(),null,{'x-pin':PIN}),fetch('/api/catalog')]);
+    if(!r.ok||!c.ok||dirty||saving)return;const d=await r.json();setCatalog(await c.json());if(d.rev!==rev)setOrder(d);if(!typing())render();
+  }catch(e){}
 }
-app.addEventListener('submit',e=>{if(e.target.id!=='gate')return;e.preventDefault();const p=document.getElementById('pin').value.trim();if(!/^\d{4}$/.test(p)){gateMsg='O PIN tem 4 dígitos.';render();return}unlock(p)});
+app.addEventListener('submit',async e=>{
+  const f=e.target;e.preventDefault();
+  if(f.id==='gate'){const p=f.querySelector('#pin').value.trim();if(!/^\d{4}$/.test(p)){gateMsg='O PIN tem 4 dígitos.';render();return}unlock(p);return}
+  if(f.id==='adm'){const p=f.querySelector('#apin').value.trim();if(!p)return;adminMsg='';
+    try{const r=await http('GET','/api/admin',null,{'x-admin-pin':p});if(r.ok){ADMIN=p;render();return}adminMsg=(await errOf(r))||'Não deu para entrar.'}catch(err){adminMsg='Sem conexão.'}
+    render();return}
+  if(f.id==='create'){const pin=f.pin.value.trim();formMsg={};
+    if(!/^\d{4}$/.test(pin))formMsg.create='O PIN precisa ter 4 dígitos.';else if(pin!==f.pin2.value.trim())formMsg.create='Os PINs não conferem.';
+    else try{const r=await http('POST','/api/orders',{title:f.elements.title.value,pin});if(r.ok){const{num}=await r.json();try{sessionStorage.setItem('coffee-pin-'+num,pin)}catch(err){}location.href='/p/'+num;return}formMsg.create=(await errOf(r))||'Não deu para criar o pedido.'}catch(err){formMsg.create='Sem conexão. Tente de novo.'}
+    const title=f.elements.title.value;render();const nf=document.getElementById('create');if(nf)nf.elements.title.value=title;return}
+  if(f.id==='openf'){const n=f.num.value.trim();if(/^\d{10}$/.test(n)){location.href='/p/'+n;return}formMsg={open:'O número tem 10 dígitos, como 2026120001.'};render()}
+});
 document.addEventListener('visibilitychange',refresh);
 async function save(){
   if(SRV)return srvSave();
@@ -563,7 +644,9 @@ async function save(){
   catch(err){const c=String(err&&(err.code||err.message||err));msg=/conflict/.test(c)?'Outra versão foi salva antes; a página vai recarregar.':/not_(granted|writer)/.test(c)?'Você só tem acesso de leitura a esta página.':'Não deu para salvar agora. Tente de novo.'}
   saving=false;render();
 }
-if(SRV){let p='';try{p=sessionStorage.getItem(PIN_KEY)||'';sessionStorage.removeItem(PIN_KEY)}catch(e){}if(p)unlock(p);else render()}else render();
+if(PAGE==='order'){let p='';try{p=sessionStorage.getItem(PIN_KEY)||'';sessionStorage.removeItem(PIN_KEY)}catch(e){}if(p)unlock(p);else render()}
+else if(PAGE==='home'){S.orders=[];S.cur='';loadHome().then(render)}
+else render();
 if(!SRV&&window.claude&&claude.use){claude.use('artifact').then(a=>{art=a;render()}).catch(()=>{});claude.use('downloads').then(x=>{dl=x}).catch(()=>{})}
 }
 </script></body></html>

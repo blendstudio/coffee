@@ -1,47 +1,58 @@
 # coffee
 
-Pedido de café em grupo. O mesmo app funciona de dois jeitos:
+Pedido de café em grupo. O mesmo app funciona online (com servidor) e como um arquivo só, sem internet.
 
-## Versão local (sem servidor)
+## Como o app é organizado
 
-Abra o `coffee.html` direto no navegador (duplo clique). Tudo fica salvo no próprio navegador, e na aba **Preços** dá para baixar uma cópia atualizada do arquivo, com todos os pedidos dentro. Dá para ter vários pedidos e mandar um "arquivo para os amigos" preencherem.
+**Geral** — vale para todos os pedidos (abas do topo do site):
+
+- **Pedidos:** lista, criar pedido e abrir pelo número.
+- **Cardápio:** os cafés da torrefação e quais estão disponíveis nesta rodada.
+- **Preços:** a tabela da torrefação (250g, 500g/1kg, faixas por kg) e o frete padrão dos pedidos novos.
+
+**Pedido** — cada pedido é independente (abas dentro do pedido, com "← Pedidos" para voltar):
+
+- **Pedido:** status, dados do pedido (nome, data, endereço, contato, frete, como dividir o frete, texto da cobrança/Pix, observações), as pessoas e seus cafés, e o resumo com pagamentos e entregas.
+- **Para a torrefação:** a folha para mandar à torrefação (imagem, texto para WhatsApp, imprimir).
+
+**Status do pedido:** Em aberto → Enviado → Aguardando resposta → Aguardando envio → Recebido. Ao sair de "Em aberto", o pedido guarda uma cópia dos cafés e preços daquele momento, então mudanças na tabela geral não alteram pedidos já enviados. Os itens ficam travados, mas ainda dá para marcar quem pagou e quem recebeu. Voltar para "Em aberto" destrava e passa a usar a tabela atual.
 
 ## Versão online
 
-Um servidor pequeno (Node, sem dependências) guarda cada pedido separado:
+Um servidor pequeno (Node, sem dependências):
 
-- **Número do pedido** no formato `AAAAMM` + sequência de 4 dígitos que recomeça todo mês, no horário de Brasília: `2026120001`, `2026120002`, …
-- **PIN de 4 dígitos** escolhido por quem cria o pedido. Sem o PIN não dá para ver nem editar o pedido. Depois de 8 PINs errados, o pedido fica bloqueado por 15 minutos.
-- **Página inicial** com a lista de pedidos (número, nome, status, data e quantas pessoas; nada além disso) e os formulários para criar e para abrir um pedido.
-- **Status do pedido:** Em aberto → Enviado → Aguardando resposta → Aguardando envio → Recebido. Fora de "Em aberto" os itens ficam travados, mas ainda dá para marcar quem pagou e quem recebeu.
-- **Entregue por pessoa:** cada pessoa (e cada pessoa de um subgrupo) tem "Marcar entregue", e o resumo mostra quem ainda não recebeu.
-- **Endereço de entrega** direto na tela do pedido.
+- **Número do pedido** `AAAAMM` + sequência de 4 dígitos que recomeça todo mês, no horário de Brasília: `2026120001`, `2026120002`, …
+- **PIN de 4 dígitos** por pedido, escolhido por quem cria. Sem ele não dá para ver nem editar o pedido; o PIN é pedido toda vez que alguém abre. Depois de 8 PINs errados, o pedido fica bloqueado por 15 minutos.
+- **PIN de administrador** (`ADMIN_PIN`) para editar cardápio e preços. Sem ele, todo mundo vê, mas ninguém edita. Se a variável não estiver configurada, a edição fica desligada.
+- **A lista de pedidos** mostra só número, nome, status, data e quantas pessoas.
 - **Salva sozinho** alguns instantes depois de cada alteração. Se duas pessoas salvam ao mesmo tempo, quem salvou depois recebe a versão mais nova e um aviso para conferir.
 - **Copiar convite** gera a mensagem com o link e o PIN para mandar no grupo.
-- **Exportar:** "Baixar cópia (.html)" na aba Preços gera a versão local com aquele pedido; a página inicial também tem o arquivo local em branco.
-
-Um pedido novo herda o cardápio e os preços do último pedido salvo (menos a chave Pix).
+- **Usar sem internet:** a aba Pedidos oferece a versão local com o cardápio e os preços atuais, e cada pedido pode ser baixado como arquivo.
 
 ### Rodar na sua máquina
 
 Precisa do Node 20 ou mais novo.
 
 ```sh
-npm start      # http://localhost:3000, dados em ./data
+ADMIN_PIN=1234 npm start   # http://localhost:3000, dados em ./data
 npm test
 ```
 
-Variáveis de ambiente: `PORT` (padrão 3000) e `DATA_DIR` (padrão `./data`). Cada pedido é um arquivo `DATA_DIR/orders/<número>.json`, então o backup é copiar essa pasta.
+Variáveis de ambiente: `PORT` (padrão 3000), `DATA_DIR` (padrão `./data`) e `ADMIN_PIN`. Os dados ficam em `DATA_DIR/catalog.json` (cardápio e preços) e `DATA_DIR/orders/<número>.json` (um por pedido), então o backup é copiar essa pasta.
 
 ### Publicar
 
-Funciona em qualquer lugar que rode Node com um disco persistente. No Railway, por exemplo:
+Funciona em qualquer lugar que rode Node com um disco persistente. No Railway:
 
-1. Novo projeto a partir deste repositório (ele detecta o Node e roda `npm start`).
-2. Adicione um volume montado em `/data` e a variável `DATA_DIR=/data`.
+1. Novo serviço a partir deste repositório (ele detecta o Node e roda `npm start`).
+2. Adicione um volume montado em `/data` e as variáveis `DATA_DIR=/data` e `ADMIN_PIN`.
 3. Gere um domínio em Settings → Networking.
 
 Sem o volume, os pedidos somem a cada deploy.
+
+## Versão local
+
+Abra o `coffee.html` direto no navegador (duplo clique). Tudo fica salvo no próprio navegador, sem PIN. Na aba Pedidos dá para baixar uma cópia atualizada do arquivo, duplicar pedidos e gerar um "arquivo para os amigos" preencherem e mandarem o pedido deles de volta ("Importar de um amigo", dentro do pedido).
 
 ## Contribuindo
 
