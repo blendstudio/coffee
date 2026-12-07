@@ -266,7 +266,7 @@ function render(){
   const body=v==='pedido'?vPedido(C):v==='fornecedor'?vSup():v==='cardapio'?vMenu():v==='precos'?vPrices():vOrders();
   app.innerHTML=`<header class="top"><h1>Café em grupo</h1><p>${headline(C)}</p>
   <nav class="tabs">${VIEWS.map(([h,l])=>`<a href="#${h}" class="${v===h?'on':''}">${l}</a>`).join('')}${SRV?'<a href="/">Todos os pedidos</a>':''}</nav></header><main>${body}</main>${vBar()}`;
-  if(v==='pedido'){renderSum(C);if(S.order.status!=='open')app.querySelectorAll('.fs input,.fs select,.fs button:not([data-act=paid]):not([data-act=delivered])').forEach(e=>e.disabled=true)}if(v==='fornecedor')renderSheet(C);
+  if(v==='pedido'){renderSum(C);if(S.order.status!=='open')app.querySelectorAll('.fs input:not([data-k=delivery]),.fs select,.fs button:not([data-act=paid]):not([data-act=delivered])').forEach(e=>e.disabled=true)}if(v==='fornecedor')renderSheet(C);
 }
 function vGate(){
   return`<header class="top"><h1>Café em grupo</h1><p>Pedido nº ${esc(SRV.num)}</p><nav class="tabs"><a href="/">Todos os pedidos</a></nav></header>
@@ -283,7 +283,8 @@ function vBar(){
 function vPedido(C){
   const o=S.order,open=o.status==='open',a=`data-oid="${o.id}"`;
   return`<div class="ordrow"><fieldset class="fs"><div class="ordhead"><label class="fld"><span>Nome do pedido</span><span class="inwrap"><input data-f="otitle" value="${esc(o.title)}"><span class="ost ${open?'open':'closed'}">${stLabel(o.status)}</span></span></label><label class="fld"><span>Data</span><input type="date" data-f="odate" value="${esc(o.date)}"></label>
-  <label class="fld full"><span>Endereço de entrega</span><input data-f="oaddr" value="${esc(o.address)}" placeholder="Onde a torrefação vai entregar"></label></div></fieldset>
+  <label class="fld"><span>Endereço de entrega</span><input data-f="oaddr" value="${esc(o.address)}" placeholder="Onde a torrefação vai entregar"></label>
+  <label class="fld"><span>Frete (R$)</span><input inputmode="decimal" data-f="pf" data-k="delivery" value="${esc(num(S.prices.delivery))}"></label></div></fieldset>
   <div class="oacts">${statusSel(o)}${SRV?'<button class="btn ghost" data-act="copy" data-k="invite">Copiar convite</button>':''}
   <button class="btn ghost tog ${impOpen?'on':''}" data-act="imp-toggle" aria-pressed="${impOpen}" aria-expanded="${impOpen}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></svg>Importar de um amigo<svg class="chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>${SRV?'<a class="btn ghost" href="/#novo">+ Novo pedido</a>':'<button class="btn ghost" data-act="new-order">+ Novo pedido</button>'}</div></div>
   ${impOpen?`<div class="imp"><label class="fld"><span>Cole aqui a mensagem que seu amigo mandou (com o código CAFE:…)</span><textarea id="imp" rows="5"></textarea></label><div class="btns"><button class="btn" data-act="do-import">Importar para este pedido</button><button class="btn ghost" data-act="imp-toggle">Fechar</button></div>${impMsg?`<p class="impmsg" style="${/^Não/.test(impMsg)?'color:var(--warn)':''}">${esc(impMsg)}</p>`:''}</div>`:''}
@@ -413,7 +414,7 @@ function vPrices(){
   <section><h2>Pacotes de 250g</h2><div class="row4">${P.p250.map((v,i)=>f('p250_'+i,`${i+1} pacote${i?'s':''} por`,v)).join('')}</div>${P.t250.map((x,i)=>`<div class="row3">${f(`t250_${i}_min`,'A partir de (pacotes)',x.min)}${f(`t250_${i}_kg`,'o kg sai a',x.kg)}<p class="mut" style="margin:0;align-self:end;padding-bottom:10px">= ${brl(x.kg/4)} o pacote</p></div>`).join('')}<p class="mut" style="margin:0;font-size:14px">De 1 a 4 pacotes vale a tabela acima; a partir daí, vale o preço por kg da maior faixa atingida. Para desligar uma faixa, deixe o kg em 0.</p></section>
   <section><h2>500g e 1kg</h2><div class="row3">${f('p500','1 pacote de 500g sozinho',P.p500)}${f('p1k','O kg, de 1 a 2 kg',P.p1k)}${f('p2k','Preço de 2 kg',P.p2k)}</div>
   <div class="row3">${f('bulkMin','A partir de (kg)',P.bulkMin)}${f('bulkKg','o kg sai a',P.bulkKg)}</div><p class="mut" style="margin:0;font-size:14px">Soma os kg dos pacotes de 500g e 1kg do grupo todo (os de 250g têm a tabela própria) e cobra tudo pelo preço do kg da faixa: abaixo de 2 kg, ${brl(P.p1k)}/kg; de 2 kg, ${brl(P.p2k/2)}/kg; de ${kgf(P.bulkMin)} kg, ${brl(P.bulkKg)}/kg. A única exceção é um pacote de 500g sozinho, que custa ${brl(P.p500)}.</p></section>
-  <section><h2>Entrega e cobrança</h2><div class="row3">${f('delivery','Taxa de entrega BH',P.delivery)}<label class="fld"><span>Como cobrar a entrega</span><select data-f="pf" data-k="deliveryMode"><option value="split" ${P.deliveryMode==='split'?'selected':''}>Uma entrega, dividida</option><option value="each" ${P.deliveryMode==='each'?'selected':''}>Uma taxa por subgrupo</option></select></label></div>
+  <section><h2>Entrega e cobrança</h2><div class="row3">${f('delivery','Frete (taxa de entrega BH)',P.delivery)}<label class="fld"><span>Como cobrar a entrega</span><select data-f="pf" data-k="deliveryMode"><option value="split" ${P.deliveryMode==='split'?'selected':''}>Uma entrega, dividida</option><option value="each" ${P.deliveryMode==='each'?'selected':''}>Uma taxa por subgrupo</option></select></label></div>
   <label class="fld"><span>Texto no fim da cobrança (ex.: sua chave Pix)</span><input data-f="pf" data-k="pix" value="${esc(P.pix)}" placeholder="Pix: …"></label></section>
   <section><h2>Como o valor é dividido</h2><label class="fld"><span>Rateio do desconto</span><select data-f="pf" data-k="split"><option value="sep" ${P.split!=='all'?'selected':''}>Separar 250g de 500g/1kg</option><option value="all" ${P.split==='all'?'selected':''}>Dividir igualmente entre todos</option></select></label><p style="margin:0">O preço é sempre calculado sobre o pedido do grupo inteiro. <strong>Separar:</strong> o desconto dos 250g fica só com quem pediu 250g (igual por pacote), e o de 500g/1kg só com quem pediu esses tamanhos (proporcional ao preço de tabela). <strong>Dividir igualmente:</strong> soma toda a economia do grupo e todo mundo recebe o mesmo percentual de desconto sobre o preço de tabela do que pediu (250g a R$ ${num(P.p250[0])}, 500g e 1kg pelo preço avulso). Em um subgrupo, cada pessoa tem seu valor; quem escolheu “Paga o próprio” é cobrado separado, e os demais entram na conta do responsável.</p></section>
   <section><h2>Cópia no computador</h2><p style="margin:0">Baixa um arquivo .html com tudo (cardápio, preços, pedido e histórico) que abre direto no navegador, sem internet.</p><div><button class="btn ghost" data-act="backup">Baixar cópia (.html)</button></div><div id="out"></div></section></div>`;
@@ -519,7 +520,7 @@ function field(e,full){
   touch(full);
 }
 app.addEventListener('input',e=>{if(e.target.tagName!=='SELECT'&&e.target.type!=='checkbox')field(e,false)});
-app.addEventListener('change',e=>{const t=e.target;if(t.tagName==='SELECT'||t.type==='checkbox')field(e,true);else if(t.dataset.f==='pname'){if(!t.dataset.mid){const p=person(t.dataset.pid);document.querySelectorAll(`[data-rn="${t.dataset.pid}"]`).forEach(e=>e.textContent=nm(p)+(e.dataset.suf||''))}}else if(t.dataset.f==='cf'){if(ptr)pend=true;else render()}});
+app.addEventListener('change',e=>{const t=e.target;if(t.tagName==='SELECT'||t.type==='checkbox')field(e,true);else if(t.dataset.f==='pname'){if(!t.dataset.mid){const p=person(t.dataset.pid);document.querySelectorAll(`[data-rn="${t.dataset.pid}"]`).forEach(e=>e.textContent=nm(p)+(e.dataset.suf||''))}}else if(t.dataset.f==='cf'||(t.dataset.k==='delivery'&&view()==='pedido')){if(ptr)pend=true;else render()}});
 let ptr=false,pend=false;document.addEventListener('pointerdown',()=>{ptr=true},true);document.addEventListener('pointerup',()=>{ptr=false;if(pend){pend=false;setTimeout(render,0)}},true);
 addEventListener('hashchange',()=>{confirmKey='';render();scrollTo(0,0)});
 
@@ -534,10 +535,10 @@ function load(d){S=migrate(d.state);srvRev=d.rev;dirty=false}
 async function unlock(p){
   PIN=p;gateMsg='';
   try{const r=await api('GET');
-    if(r.ok){try{sessionStorage.setItem(PIN_KEY,p)}catch(e){}load(await r.json());gate='';render();return}
+    if(r.ok){load(await r.json());gate='';render();return}
     gateMsg=r.status===401?'PIN errado.':r.status===429?'Muitas tentativas erradas. Espere alguns minutos.':r.status===404?'Pedido não encontrado.':'Não deu para abrir agora. Tente de novo.'}
   catch(e){gateMsg='Sem conexão. Tente de novo.'}
-  PIN='';try{sessionStorage.removeItem(PIN_KEY)}catch(e){}gate='pin';render();
+  PIN='';gate='pin';render();
 }
 async function srvSave(){
   clearTimeout(srvTimer);if(saving){srvTimer=setTimeout(srvSave,800);return}if(!dirty)return;
@@ -562,7 +563,7 @@ async function save(){
   catch(err){const c=String(err&&(err.code||err.message||err));msg=/conflict/.test(c)?'Outra versão foi salva antes; a página vai recarregar.':/not_(granted|writer)/.test(c)?'Você só tem acesso de leitura a esta página.':'Não deu para salvar agora. Tente de novo.'}
   saving=false;render();
 }
-if(SRV){let p='';try{p=sessionStorage.getItem(PIN_KEY)||''}catch(e){}if(p)unlock(p);else render()}else render();
+if(SRV){let p='';try{p=sessionStorage.getItem(PIN_KEY)||'';sessionStorage.removeItem(PIN_KEY)}catch(e){}if(p)unlock(p);else render()}else render();
 if(!SRV&&window.claude&&claude.use){claude.use('artifact').then(a=>{art=a;render()}).catch(()=>{});claude.use('downloads').then(x=>{dl=x}).catch(()=>{})}
 }
 </script></body></html>
