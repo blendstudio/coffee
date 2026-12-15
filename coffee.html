@@ -38,7 +38,8 @@ const CSS2=`
 .ordrow{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-bottom:18px}.ordrow>.fs{flex:1 1 440px}.inwrap{position:relative;display:block}.inwrap input{padding-right:200px}.inwrap .ost{position:absolute;right:8px;top:50%;transform:translateY(-50%);pointer-events:none}.oacts{display:flex;flex-wrap:wrap;gap:10px}
 .tog{display:inline-flex;align-items:center;gap:8px}.tog svg{width:18px;height:18px;flex:none}.tog .chev{width:16px;height:16px;transition:transform .2s}
 .tog.on{background:var(--acc);border-color:var(--acc);color:#fff}.tog.on .chev{transform:rotate(180deg)}
-.imp{margin-top:-6px}
+.imp{margin-top:-6px}.impask{background:var(--card);border-left:4px solid #e6b800;border-radius:0 8px 8px 0;padding:10px 14px;display:grid;gap:8px}.impask p{margin:0}.prev{font-size:15px}.prev td{vertical-align:middle}.prev select{min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:15px;padding:0 6px;max-width:100%}.prev tr.need td{background:color-mix(in srgb,#e6b800 14%,transparent)}.prev small{display:block;margin:2px 0 0}.ccode{font:600 13px/1 ui-monospace,monospace;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:5px 7px;white-space:nowrap;letter-spacing:.04em}
+.dupw{margin:0 0 6px;font-size:14px;color:var(--warn);font-weight:500}
 .grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start}
 @media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
 .people{display:grid;gap:14px}
@@ -148,7 +149,8 @@ const CSS3=`
 .adm{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;background:var(--card);border-left:4px solid #e6b800;padding:12px 14px;border-radius:0 8px 8px 0;margin-bottom:18px}.adm p{margin:0;flex:1 1 260px}.adm .fld input{width:130px;letter-spacing:.3em;text-align:center}.adm .gmsg{flex-basis:100%}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px;margin-bottom:28px}.cols form{display:grid;gap:12px}.cols .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.cols .hh{margin-top:0}
 a.orow{text-decoration:none;color:inherit}a.orow:hover{border-color:var(--acc);background:var(--card)}
-.ostat{align-items:flex-end}.ostat .btn{min-height:44px}`;
+.ostat{align-items:flex-end}.ostat .btn{min-height:44px}
+.ib.big{width:44px;height:44px;border:2px solid var(--ink);color:var(--ink)}.ib.big.on{background:var(--acc);border-color:var(--acc);color:#fff}.menuhead .ib:hover::after,.menuhead .ib:focus-visible::after{left:auto;right:0;transform:none}`;
 const st=document.createElement('style');st.textContent=CSS2+CSS3;document.head.appendChild(st);
 
 const SRC=document.getElementById('main').textContent;
@@ -156,7 +158,7 @@ const CSS=document.getElementById('css').textContent;
 const SEED=JSON.parse(document.getElementById('state').textContent);
 const SRV=window.COFFEE_SERVER||null,PAGE=SRV?SRV.page:'local';
 const BASE=SEED.rev||0,LOCAL=location.protocol==='file:';
-let S=SEED,dirty=false,art=null,dl=null,saving=false,msg='',confirmKey='',impOpen=false,impMsg='';
+let S=SEED,dirty=false,art=null,dl=null,saving=false,msg='',confirmKey='',impOpen=false,impMsg='',impAsk='',pendImp='',impPrev=null,shareTxt='',shareOk=false,shareKind='';
 let rev=0,srvTimer=null,gate=PAGE==='order'?'pin':'',gateMsg='',PIN='',ADMIN='',adminMsg='',formMsg={},orderList=null,dadosOpen=null,CTX=null;
 if(!SRV)try{const d=JSON.parse(localStorage.getItem('cafe-grupo-draft')||'null');if(d&&d.base===BASE&&d.state){S=d.state;dirty=true}}catch(e){}
 const app=document.getElementById('app');
@@ -166,6 +168,9 @@ const brl=n=>(Math.round(n*100)/100).toLocaleString('pt-BR',{style:'currency',cu
 const num=v=>String(v).replace('.',',');
 const kgf=k=>(Math.round(k*100)/100).toLocaleString('pt-BR');
 const uid=()=>Math.random().toString(36).slice(2,9);
+const CAB='ABCDEFGHJKMNPQRSTUVWXYZ23456789',mkCode=()=>{let c='';for(let i=0;i<5;i++)c+=CAB[Math.floor(Math.random()*CAB.length)];return c};
+const codeFor=s=>{let h=2166136261;for(const ch of String(s))h=Math.imul(h^ch.charCodeAt(0),16777619)>>>0;let c='';for(let i=0;i<5;i++){c+=CAB[h%CAB.length];h=Math.floor(h/CAB.length)}return c};
+const validCode=c=>/^[A-Z0-9]{4,8}$/.test(String(c||''));
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const dbr=s=>s&&/^\d{4}-\d\d-\d\d$/.test(s)?s.split('-').reverse().join('/'):'';
 const SZ={'250':'250g','500':'500g','1000':'1kg'};
@@ -175,7 +180,7 @@ const nm=o=>o.name||'Sem nome';
 const clone=v=>JSON.parse(JSON.stringify(v));
 const parseNum=s=>{const v=parseFloat(String(s).replace(/\s/g,'').replace(',','.'));return isNaN(v)||v<0?null:v};
 function migrateCatalog(c){c.coffees=c.coffees||[];const p=c.prices=c.prices||{};if(!p.t250)p.t250=[{min:p.kg250Min||5,kg:p.kg250??96},{min:8,kg:94.5},{min:20,kg:92.5}];delete p.kg250;delete p.kg250Min;if(p.delivery==null)p.delivery=8;for(const k of['deliveryMode','split','pix'])delete p[k];return c}
-function migrateOrder(o,old,c){o.people=o.people||[];o.status=o.status||'open';for(const p of o.people){p.items=p.items||[];p.members=p.members||[];for(const m of p.members){m.items=m.items||[];m.payer=m.payer||'resp'}}
+function migrateOrder(o,old,c){o.people=o.people||[];o.status=o.status||'open';if(!validCode(o.code))o.code=codeFor('o'+o.id);for(const p of o.people){if(!validCode(p.code))p.code=codeFor('p'+p.id);p.items=p.items||[];p.members=p.members||[];for(const m of p.members){m.items=m.items||[];m.payer=m.payer||'resp'}}
   for(const k of['address','contact','obs'])o[k]=o[k]||'';o.split=!!o.split;
   if(o.delivery==null)o.delivery=old.delivery??c.prices.delivery;if(!o.deliveryMode)o.deliveryMode=old.deliveryMode||'split';if(!o.share)o.share=old.split==='all'?'all':'sep';if(o.pix==null)o.pix=old.pix||'';
   if(o.frozen)migrateCatalog(o.frozen);return o}
@@ -283,7 +288,7 @@ function text(kind,C){
 }
 const bean=`<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="50" rx="30" ry="42" transform="rotate(30 50 50)" fill="#fff"/><path d="M30 18c22 14 4 38 26 64" stroke="currentColor" stroke-width="7" fill="none" stroke-linecap="round" transform="rotate(30 50 50) translate(-6 0)"/></svg>`;
 const tabs=(list,v)=>`<nav class="tabs">${list.map(([h,l])=>`<a href="#${h}" class="${v===h?'on':''}">${l}</a>`).join('')}</nav>`;
-function oHead(C){const o=S.order;return`${SRV?`Nº ${SRV.num} · `:''}${stLabel(o.status)} · ${C.act.length} pessoa${C.act.length===1?'':'s'} · ${brl(C.total)}`}
+function oHead(C){const o=S.order;return`${SRV?`Nº ${SRV.num}`:`#${o.code}`} · ${stLabel(o.status)} · ${C.act.length} pessoa${C.act.length===1?'':'s'} · ${brl(C.total)}`}
 function gHead(){const n=S.catalog.coffees.filter(c=>c.available).length,op=(PAGE==='home'?orderList||[]:S.orders).filter(o=>o.status==='open').length;
   return`${n} café${n===1?'':'s'} disponíve${n===1?'l':'is'} · ${op} pedido${op===1?'':'s'} em aberto`}
 const canEditCatalog=()=>PAGE!=='home'||!!ADMIN;
@@ -315,8 +320,7 @@ function vPedido(C){
   if(dadosOpen===null)dadosOpen=!o.address;
   const fld=(f,l,v,cls,extra)=>`<label class="fld ${cls||''}"><span>${l}</span><input data-f="${f}" value="${esc(v)}" ${extra||''}></label>`;
   const sum=dadosSummary(o);
-  return`<div class="ostat">${statusSel(o)}${SRV?'<button class="btn ghost" data-act="copy" data-k="invite">Copiar convite</button>':`<button class="btn ghost tog ${impOpen?'on':''}" data-act="imp-toggle" aria-pressed="${impOpen}" aria-expanded="${impOpen}"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></svg>Importar de um amigo<svg class="chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>`}</div>
-  ${impOpen&&!SRV?`<div class="imp"><label class="fld"><span>Cole aqui a mensagem que seu amigo mandou (com o código CAFE:…)</span><textarea id="imp" rows="5"></textarea></label><div class="btns"><button class="btn" data-act="do-import">Importar para este pedido</button><button class="btn ghost" data-act="imp-toggle">Fechar</button></div>${impMsg?`<p class="impmsg" style="${/^Não/.test(impMsg)?'color:var(--warn)':''}">${esc(impMsg)}</p>`:''}</div>`:''}
+  return`<div class="ostat">${statusSel(o)}${SRV?'<button class="btn ghost" data-act="copy" data-k="invite">Copiar convite</button>':''}${tools('order','este pedido')}</div>${vPanels()}
   <details class="dados" ${dadosOpen?'open':''}><summary>Dados do pedido <span class="mut">${esc(sum)}</span></summary><div class="dgrid">
   ${fld('otitle','Nome do pedido',o.title,'w2')}<label class="fld"><span>Data</span><input type="date" data-f="odate" value="${esc(o.date)}"></label>${fld('ocont','Contato',o.contact,'','placeholder="Nome e telefone"')}
   ${fld('oaddr','Endereço de entrega',o.address,'w2','placeholder="Onde a torrefação vai entregar"')}${fld('odel','Frete (R$)',num(o.delivery),'','inputmode="decimal"')}
@@ -355,7 +359,7 @@ function adminBar(){
 function vMenu(){
   const ed=canEditCatalog();
   return`${adminBar()}<div class="menuhead"><p>${ed?'Ligue só os cafés que a torrefação tem nesta rodada. Os desligados somem da escolha nos pedidos em aberto, mas ficam guardados para quando voltarem.':'Cafés da torrefação. Os pedidos em aberto escolhem a partir deste cardápio.'}</p>
-  <button class="btn ghost" data-act="copy" data-k="menu">Copiar cardápio</button>${ed?'<button class="btn" data-act="add-coffee">+ Novo café</button>':''}</div><div id="out" style="margin-bottom:16px"></div>
+  <button class="btn ghost" data-act="copy" data-k="menu">Copiar cardápio</button>${ed?'<button class="btn" data-act="add-coffee">+ Novo café</button>':''}${tools('menu','o cardápio')}</div>${vPanels()}<div id="out" style="margin-bottom:16px"></div>
   <div class="labels">${S.catalog.coffees.map(c=>vCoffee(c,ed)).join('')}</div>`;
 }
 function vCoffee(c,ed){
@@ -369,7 +373,7 @@ function vCoffee(c,ed){
 }
 function vPrices(){
   const P=S.catalog.prices,f=(k,l,v)=>`<label class="fld"><span>${l}</span><input inputmode="decimal" data-f="pf" data-k="${k}" value="${esc(num(v))}"></label>`;
-  return`${adminBar()}<div class="ptab"><p class="mut" style="margin:0">Tabela da torrefação. Vale para todos os pedidos em aberto; os que já saíram de “Em aberto” guardam os preços daquele momento.</p>
+  return`${adminBar()}<div class="ptab"><div class="menuhead" style="margin:0"><p class="mut">Tabela da torrefação. Vale para todos os pedidos em aberto; os que já saíram de “Em aberto” guardam os preços daquele momento.</p>${tools('prices','os preços')}</div>${vPanels()}
   <section><h2>Pacotes de 250g</h2><div class="row4">${P.p250.map((v,i)=>f('p250_'+i,`${i+1} pacote${i?'s':''} por`,v)).join('')}</div>${P.t250.map((x,i)=>`<div class="row3">${f(`t250_${i}_min`,'A partir de (pacotes)',x.min)}${f(`t250_${i}_kg`,'o kg sai a',x.kg)}<p class="mut" style="margin:0;align-self:end;padding-bottom:10px">= ${brl(x.kg/4)} o pacote</p></div>`).join('')}<p class="mut" style="margin:0;font-size:14px">De 1 a 4 pacotes vale a tabela acima; a partir daí, vale o preço por kg da maior faixa atingida. Para desligar uma faixa, deixe o kg em 0.</p></section>
   <section><h2>500g e 1kg</h2><div class="row3">${f('p500','1 pacote de 500g sozinho',P.p500)}${f('p1k','O kg, de 1 a 2 kg',P.p1k)}${f('p2k','Preço de 2 kg',P.p2k)}</div>
   <div class="row3">${f('bulkMin','A partir de (kg)',P.bulkMin)}${f('bulkKg','o kg sai a',P.bulkKg)}</div><p class="mut" style="margin:0;font-size:14px">Soma os kg dos pacotes de 500g e 1kg do pedido todo (os de 250g têm a tabela própria) e cobra tudo pelo preço do kg da faixa: abaixo de 2 kg, ${brl(P.p1k)}/kg; de 2 kg, ${brl(P.p2k/2)}/kg; de ${kgf(P.bulkMin)} kg, ${brl(P.bulkKg)}/kg. A única exceção é um pacote de 500g sozinho, que custa ${brl(P.p500)}.</p></section>
@@ -387,11 +391,11 @@ function vOrders(){
     <h2 class="hh">Pedidos</h2><div class="hist">${rows}</div>
     <p class="note" style="margin-top:24px">Prefere usar sem internet? <a href="/coffee.html">Baixe a versão local</a>: um arquivo só, que abre direto no navegador, já com o cardápio e os preços atuais.</p>`}
   const row=o=>{const C=calc(o),open=o.status==='open',a=`data-oid="${esc(o.id)}"`;
-    return`<div class="orow"><button class="otitle" data-act="open-order" ${a}><strong>${esc(o.title||'Sem nome')}</strong><span class="mut">${esc(dbr(o.date)||'sem data')} · ${C.act.length} pessoa${C.act.length===1?'':'s'} · ${C.N+C.A+C.B} pacotes</span></button>
+    return`<div class="orow"><button class="otitle" data-act="open-order" ${a}><strong>${esc(o.title||'Sem nome')} <span class="ccode">#${esc(o.code)}</span></strong><span class="mut">${esc(dbr(o.date)||'sem data')} · ${C.act.length} pessoa${C.act.length===1?'':'s'} · ${C.N+C.A+C.B} pacotes</span></button>
     <span class="ost ${open?'open':'closed'}">${stLabel(o.status)}</span><span class="otot">${brl(C.total)}</span>
-    <div class="oact"><button class="lnk" data-act="open-order" ${a}>Abrir</button><button class="lnk" data-act="dup-order" ${a}>Duplicar</button><button class="lnk" data-act="friend-file" ${a}>Arquivo para os amigos</button><button class="lnk" style="color:var(--warn)" data-act="del-order" ${a}>${confirmKey==='do'+o.id?'Confirmar exclusão':'Excluir'}</button></div></div>`};
+    <div class="oact"><button class="lnk" data-act="open-order" ${a}>Abrir</button><button class="lnk" data-act="dup-order" ${a}>Duplicar</button><button class="lnk" data-act="share-order" ${a}>Compartilhar</button><button class="lnk" data-act="friend-file" ${a}>Arquivo para os amigos</button><button class="lnk" style="color:var(--warn)" data-act="del-order" ${a}>${confirmKey==='do'+o.id?'Confirmar exclusão':'Excluir'}</button></div></div>`};
   const op=S.orders.filter(o=>o.status==='open'),cl=S.orders.filter(o=>o.status!=='open'),H=S.history;
-  return`<div class="hist"><div class="menuhead"><p>Cada pedido tem as próprias pessoas, endereço, frete e status. “Duplicar” cria um pedido novo em aberto com as mesmas pessoas e cafés. “Arquivo para os amigos” baixa um HTML só com aquele pedido, o cardápio e os preços, para seus amigos preencherem e te mandarem o pedido deles.</p><button class="btn" data-act="new-order">+ Novo pedido</button></div>
+  return`<div class="hist"><div class="menuhead"><p>Cada pedido tem as próprias pessoas, endereço, frete e status. “Duplicar” cria um pedido novo em aberto com as mesmas pessoas e cafés. “Compartilhar” copia uma mensagem com o pedido inteiro, para outra pessoa importar na versão dela (ou no pedido online). “Arquivo para os amigos” baixa um HTML só com aquele pedido, o cardápio e os preços, para seus amigos preencherem e te mandarem o pedido deles.</p><button class="btn" data-act="new-order">+ Novo pedido</button>${tools('orders','todos os pedidos')}</div>${vPanels()}
   <h2 class="hh">Em aberto · ${op.length}</h2>${op.map(row).join('')||'<p class="mut" style="margin:0">Nenhum pedido em aberto.</p>'}
   <h2 class="hh">Enviados e concluídos · ${cl.length}</h2>${cl.map(row).join('')||'<p class="mut" style="margin:0">Nenhum pedido fora de “Em aberto”.</p>'}
   ${H.length?`<h2 class="hh">Arquivados antes (só texto)</h2>${H.map(h=>`<details><summary><span>${esc(h.title)} · ${esc(dbr(h.date))}</span><span>${esc(brl(h.total))} · ${h.people} pessoa${h.people===1?'':'s'}</span></summary><pre>${esc(h.sup)}</pre><pre>${esc(h.charge)}</pre>
@@ -401,9 +405,10 @@ function vOrders(){
 function vPerson(p,C){
   const b=billOf(C,p),u=unitOf(C,p),av=coffees().filter(c=>c.available),a=`data-pid="${p.id}"`;
   const cardTot=C.U.filter(x=>x.card===p).reduce((s,x)=>s+x.total,0),others=b.units.length>1&&b.total!==u.total;
-  return`<section class="person ${p.paid&&b.total?'paid':''}"><div class="ph"><input class="pname" data-f="pname" ${a} value="${esc(p.name)}" placeholder="Nome" aria-label="Nome">
+  return`<section class="person ${p.paid&&b.total?'paid':''}"><div class="ph"><input class="pname" data-f="pname" ${a} value="${esc(p.name)}" placeholder="Nome" aria-label="Nome"><span class="ccode" title="Código deste card: identifica a pessoa ao compartilhar e importar">#${esc(p.code)}</span>
   ${b.total?`<button class="chip ${p.paid?'on':''}" data-act="paid" ${a}>${p.paid?'✓ Pago':'Marcar pago'}</button>`:''}${u.total?dchip(p,a):''}<span class="ptot" title="Quanto ${esc(nm(p))} paga">${brl(b.total)}</span>
   <button class="x" data-act="del-person" ${a} aria-label="Remover" title="${confirmKey==='dp'+p.id?'Clique de novo para remover':'Remover'}" style="${confirmKey==='dp'+p.id?'color:var(--warn)':''}">×</button></div>
+  <div data-dw="${p.id}">${dupHtml(p)}</div>
   ${p.items.map(it=>vItem(p,null,it,av)).join('')}
   <div class="pf"><span class="ibs"><button class="ib" data-act="add-item" ${a} aria-label="Adicionar café" data-tip="Adicionar café"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 10h11v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M15 12h1.5a2.5 2.5 0 0 1 0 5H15"/><path d="M8 3v3M11.5 3v3"/><circle cx="19" cy="5" r="0" /><path d="M19 2v6M16 5h6"/></svg></button><button class="ib" data-act="add-mem" ${a} aria-label="Adicionar pessoa neste subgrupo" data-tip="Adicionar pessoa neste subgrupo"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="M19 8v6M16 11h6"/></svg></button> <button class="ib" data-act="send-card" ${a} aria-label="Compartilhar este pedido" data-tip="Compartilhar este pedido"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button></span><span class="mut">${u.total?`café ${brl(u.coffee)} + entrega ${brl(u.fee)}`:''}${others?` · paga também por ${b.units.length-1} pessoa${b.units.length>2?'s':''}`:''}</span></div>
   <div class="cout" data-co="${p.id}"></div>
@@ -497,22 +502,129 @@ const item=(pid,mid,iid)=>owner(pid,mid)?.items.find(i=>i.id===iid);
 function newItem(){const c=coffees().find(c=>c.available);return{id:uid(),coffee:c?c.id:'',size:'250',grind:'Grão',qty:1}}
 const enc=o=>'CAFE:'+btoa(unescape(encodeURIComponent(JSON.stringify(o))));
 const dec=t=>{const m=String(t).match(/CAFE:([A-Za-z0-9+/=]+)/);if(!m)throw new Error('Não achei o código CAFE: na mensagem.');return JSON.parse(decodeURIComponent(escape(atob(m[1]))))};
-function cardText(p){const o=S.order,ls=[`Meu pedido de café — ${nm(p)} (${o.title})`];const own=lines(p);if(own.length)ls.push(...own.map(l=>'• '+l));
+const normN=x=>String(x||'').trim().toLowerCase();
+const dupOf=p=>{const n=normN(p.name);return!!n&&S.order.people.some(q=>q!==p&&normN(q.name)===n)};
+const dupHtml=p=>dupOf(p)?`<p class="dupw">Tem outra pessoa chamada “${esc(p.name.trim())}” neste pedido. Use um sobrenome ou apelido para não confundir na cobrança.</p>`:'';
+function cardText(p){const o=S.order,ls=[`Meu pedido de café — ${nm(p)} · #${p.code} (${o.title})`];const own=lines(p);if(own.length)ls.push(...own.map(l=>'• '+l));
   for(const m of p.members){const ml=lines(m);if(ml.length)ls.push(`${nm(m)}${m.payer==='self'?' (paga o próprio)':` (na conta de ${nm(p)})`}:`,...ml.map(l=>'  • '+l))}
   const cs={};for(const it of[...p.items,...p.members.flatMap(m=>m.items)]){const c=coffee(it.coffee);if(c)cs[c.id]=c.name}
-  ls.push('','Código para importar (não altere):',enc({v:1,oid:o.id,card:{id:p.id,name:p.name,items:p.items,members:p.members.map(m=>({id:m.id,name:m.name,payer:m.payer,items:m.items}))},cs}));return ls.join('\n')}
+  ls.push('','Código para importar (não altere):',enc({v:1,oid:o.id,card:{id:p.id,code:p.code,name:p.name,items:p.items,members:p.members.map(m=>({id:m.id,name:m.name,payer:m.payer,items:m.items}))},cs}));return ls.join('\n')}
 function cleanItems(arr,cs,warn){const out=[];for(const it of(Array.isArray(arr)?arr:[]).slice(0,60)){let c=coffee(String(it&&it.coffee));if(!c&&cs&&it){const n=String(cs[it.coffee]||'').trim().toLowerCase();c=coffees().find(k=>k.name.trim().toLowerCase()===n)}
   if(!c){warn.add(String((cs&&it&&cs[it.coffee])||'café desconhecido'));continue}const q=Math.max(1,Math.min(99,parseInt(it.qty)||1));
   out.push({id:uid(),coffee:c.id,size:SZ[it.size]?String(it.size):'250',grind:GR.includes(it.grind)?it.grind:'Grão',qty:q})}return out}
-function importCard(text){
-  const d=dec(text);if(!d||!d.card)throw new Error('Código inválido.');const k=d.card,warn=new Set(),norm=x=>String(x||'').trim().toLowerCase();
-  const card={id:String(k.id||uid()).slice(0,20),name:String(k.name||'').slice(0,80),paid:false,items:cleanItems(k.items,d.cs,warn),
-    members:(Array.isArray(k.members)?k.members:[]).slice(0,30).map(m=>({id:String(m.id||uid()).slice(0,20),name:String(m.name||'').slice(0,80),payer:m.payer==='self'?'self':'resp',paid:false,items:cleanItems(m.items,d.cs,warn)}))};
-  const o=S.order,old=o.people.find(p=>p.id===card.id)||o.people.find(p=>norm(p.name)&&norm(p.name)===norm(card.name));
-  let res;if(old){card.id=old.id;card.paid=old.paid;for(const m of card.members){const om=old.members.find(x=>x.id===m.id||norm(x.name)===norm(m.name));if(om){m.id=om.id;m.paid=om.paid}}o.people[o.people.indexOf(old)]=card;res=`Pedido de ${nm(card)} atualizado.`}
-  else{o.people.push(card);res=`${nm(card)} entrou no pedido.`}
-  if(warn.size)res+=` Atenção: não encontrei no cardápio: ${[...warn].join(', ')} — esses itens ficaram de fora.`;
+function cleanCard(k,cs,warn){return{id:uid(),code:validCode(k.code)?k.code:mkCode(),name:String(k.name||'').slice(0,80),paid:!!k.paid,delivered:!!k.delivered,items:cleanItems(k.items,cs,warn),
+  members:(Array.isArray(k.members)?k.members:[]).slice(0,30).map(m=>({id:uid(),name:String(m&&m.name||'').slice(0,80),payer:m&&m.payer==='self'?'self':'resp',paid:!!(m&&m.paid),delivered:!!(m&&m.delivered),items:cleanItems(m&&m.items,cs,warn)}))}}
+const warnTxt=w=>w.size?` Atenção: não encontrei no cardápio: ${[...w].join(', ')} — esses itens ficaram de fora.`:'';
+function importCard(d,choice){
+  const k=d.card,o=S.order,warn=new Set();if(o.status!=='open')throw new Error('Este pedido não está em aberto. Volte o status para “Em aberto” para importar.');
+  const card=cleanCard(k,d.cs,warn);card.id=String(k.id||uid()).slice(0,20);card.paid=card.delivered=false;card.members.forEach((m,i)=>{m.id=String(k.members[i]&&k.members[i].id||uid()).slice(0,20);m.paid=m.delivered=false});
+  const byId=(validCode(k.code)&&o.people.find(p=>p.code===card.code))||o.people.find(p=>p.id===card.id),byName=!byId&&o.people.find(p=>normN(p.name)&&normN(p.name)===normN(card.name));
+  if(byName&&!choice)return{ask:nm(card),have:byName.code,got:card.code};
+  const old=byId||(choice==='update'?byName:null);let res;
+  if(old){card.id=old.id;card.paid=old.paid;card.delivered=old.delivered;if(o.people.some(p=>p!==old&&p.code===card.code))card.code=old.code;
+    for(const m of card.members){const om=old.members.find(x=>x.id===m.id||normN(x.name)===normN(m.name));if(om){m.id=om.id;m.paid=om.paid;m.delivered=om.delivered}}
+    o.people[o.people.indexOf(old)]=card;res=`Pedido de ${nm(card)} (#${card.code}) atualizado.`}
+  else{if(o.people.some(p=>p.id===card.id))card.id=uid();if(o.people.some(p=>p.code===card.code))card.code=mkCode();o.people.push(card);
+    res=byName?`${nm(card)} (#${card.code}) entrou como outra pessoa. Agora há duas pessoas chamadas “${nm(card)}”: vale mudar um dos nomes para não confundir na cobrança.`:`${nm(card)} (#${card.code}) entrou no pedido.`}
+  res+=warnTxt(warn);
   if(d.oid&&d.oid!==o.id)res+=' (O código veio de outro pedido; importei neste que está aberto.)';return res}
+
+/* ---- compartilhar e importar: pessoa, pedido, todos os pedidos, cardápio, preços ---- */
+const SHSVG='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>';
+const IMSVG='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></svg>',CHSVG='<svg class="chev" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+const TN={card:'o pedido de uma pessoa',order:'um pedido inteiro',orders:'vários pedidos',menu:'o cardápio',prices:'a tabela de preços'};
+const KL={order:'o pedido',orders:'os pedidos',menu:'o cardápio',prices:'os preços'};
+const typeOf=d=>d&&(d.card?'card':d.order?'order':d.orders?'orders':d.menu?'menu':d.prices?'prices':'');
+function impTypes(){const v=view();if(inOrder(v))return['card','order'];if(v==='pedidos')return SRV?[]:['orders','order','menu','prices'];return canEditCatalog()?['menu','prices']:[]}
+function wrongPlace(t){const w=t==='card'?'dentro do pedido em que a pessoa vai entrar':t==='orders'?(SRV?'na versão local (o arquivo .html)':'na aba Pedidos'):t==='order'?(SRV?'dentro do pedido online em que ele vai entrar':'dentro de um pedido ou na aba Pedidos'):SRV&&!canEditCatalog()?'na aba Cardápio ou Preços, depois de entrar com o PIN de administrador':'na aba Cardápio ou Preços';return`esta mensagem traz ${TN[t]}. Importe ${w}.`}
+function tools(k,label){const imp=impTypes().length,on=!!(shareTxt&&shareKind===k);return`${imp?`<button class="btn ghost tog ${impOpen?'on':''}" data-act="imp-toggle" aria-pressed="${impOpen}" aria-expanded="${impOpen}">${IMSVG}Importar${CHSVG}</button>`:''}<button class="ib big ${on?'on':''}" data-act="share" data-k="${k}" aria-pressed="${on}" aria-label="Compartilhar ${label}" data-tip="Compartilhar ${label}">${SHSVG}</button>`}
+function vPanels(){
+  const ask=impAsk?`<div class="impask"><p><strong>Já existe “${esc(impAsk.ask)}” neste pedido</strong>, mas com outro código: o card daqui é <b>#${esc(impAsk.have)}</b> e a mensagem veio do card <b>#${esc(impAsk.got)}</b>. É a mesma pessoa?</p><div class="btns"><button class="btn" data-act="imp-choice" data-c="update">Sim, atualizar o pedido dela</button><button class="btn ghost" data-act="imp-choice" data-c="new">Não, é outra pessoa</button></div></div>`:'';
+  const what=impTypes().map(t=>TN[t]).join(', ').replace(/, ([^,]*)$/,' ou $1');
+  return`${shareTxt?`<div class="imp"><p class="impmsg">${shareOk?`Copiado! Mande a mensagem para quem vai importar ${KL[shareKind]}.`:'Selecione o texto abaixo e copie.'}</p><textarea id="shr" readonly rows="7" aria-label="Mensagem para compartilhar">${esc(shareTxt)}</textarea><div class="btns"><button class="btn ghost" data-act="share-close">Fechar</button></div></div>`:''}
+  ${impOpen?`<div class="imp"><label class="fld"><span>Cole aqui a mensagem com o código CAFE:… (${what})</span><textarea id="imp" rows="5"></textarea></label>${impPrev?vPrevAny():ask||`<div class="btns"><button class="btn" data-act="do-import">Importar</button><button class="btn ghost" data-act="imp-toggle">Fechar</button></div>`}${impMsg?`<p class="impmsg" style="${/^Não/.test(impMsg)?'color:var(--warn)':''}">${esc(impMsg)}</p>`:''}</div>`:''}`}
+const goBtns=(lbl,dis)=>`<div class="btns"><button class="btn" data-act="imp-go" ${dis?'disabled':''}>${lbl||'Importar'}</button><button class="btn ghost" data-act="imp-cancel">Cancelar</button></div>`;
+function vPrevAny(){const t=impPrev.type;return t==='order'?vPrev():t==='menu'?vPrevMenu():t==='prices'?vPrevPrices():vPrevOrders()}
+function closePanels(){impOpen=false;impPrev=null;impAsk='';pendImp='';impMsg='';shareTxt=''}
+/* pedido */
+const cardPayload=p=>({code:p.code,name:p.name,paid:p.paid,delivered:p.delivered,items:p.items,members:p.members.map(m=>({name:m.name,payer:m.payer,paid:m.paid,delivered:m.delivered,items:m.items}))});
+function slimFrozen(o){if(!o.frozen)return undefined;const used=new Set(o.people.flatMap(p=>[...p.items,...p.members.flatMap(m=>m.items)]).map(i=>i.coffee));return{coffees:o.frozen.coffees.filter(c=>used.has(c.id)),prices:o.frozen.prices}}
+const orderPayload=o=>({code:o.code,title:o.title,date:o.date,status:o.status,address:o.address,contact:o.contact,obs:o.obs,split:o.split,delivery:o.delivery,deliveryMode:o.deliveryMode,share:o.share,pix:o.pix,frozen:o.status!=='open'?slimFrozen(o):undefined,people:o.people.map(cardPayload)});
+function namesOf(list){const cs={};for(const o of list){const cc=cat(o).coffees;for(const p of o.people)for(const it of[...p.items,...p.members.flatMap(m=>m.items)]){const c=cc.find(x=>x.id===it.coffee);if(c)cs[c.id]=c.name}}return cs}
+function orderText(o){const C=calc(o),ls=[`Pedido de café — ${o.title} · ${SRV?'nº '+SRV.num:'#'+o.code}`,`${C.act.length} pessoa${C.act.length===1?'':'s'} · ${C.N+C.A+C.B} pacotes · ${brl(C.total)}`,''];
+  const prev=CTX;CTX=o;try{for(const p of o.people){const l=lines(p),ms=p.members.filter(m=>lines(m).length);if(!l.length&&!ms.length)continue;ls.push(`• ${nm(p)} (#${p.code})${l.length?': '+l.join(', '):''}`);for(const m of ms)ls.push(`   ↳ ${nm(m)}: ${lines(m).join(', ')}`)}}finally{CTX=prev}
+  ls.push('','Código para importar o pedido (não altere):',enc({v:1,order:orderPayload(o),cs:namesOf([o])}));return ls.join('\n')}
+function makeOrder(io,cs,warn){const st=STATUS.some(x=>x[0]===io.status)||io.status==='closed'?io.status:'open',dv=parseFloat(io.delivery);
+  const o={id:uid(),code:validCode(io.code)&&!S.orders.some(x=>x.code===io.code)?io.code:mkCode(),status:st,title:String(io.title||'Pedido importado').slice(0,100),date:/^\d{4}-\d\d-\d\d$/.test(io.date)?io.date:today(),
+    address:String(io.address||'').slice(0,200),contact:String(io.contact||'').slice(0,200),obs:String(io.obs||'').slice(0,300),split:!!io.split,
+    delivery:isFinite(dv)&&dv>=0&&dv<100000?dv:S.catalog.prices.delivery,deliveryMode:io.deliveryMode==='each'?'each':'split',share:io.share==='all'?'all':'sep',pix:String(io.pix||'').slice(0,300),people:[]};
+  if(st!=='open'){const f=io.frozen;o.frozen=f&&Array.isArray(f.coffees)?migrateCatalog({coffees:f.coffees.slice(0,200).map(cleanCoffee),prices:cleanPrices(f.prices)}):plainCatalog(S.catalog);o.closedAt=today()}
+  const prev=CTX;CTX=o;try{for(const k of(Array.isArray(io.people)?io.people:[]).slice(0,200)){const c=cleanCard(k||{},cs,warn);if(o.people.some(p=>p.code===c.code))c.code=mkCode();o.people.push(c)}}finally{CTX=prev}return o}
+function impTarget(){const io=impPrev.d.order;return S.orders.find(x=>x.code===io.code)||(impPrev.mode==='merge'?S.order:null)}
+function rowInfo(k,tgt){if(!tgt)return{};const bc=validCode(k.code)&&tgt.people.find(p=>p.code===k.code),bn=!bc&&tgt.people.find(p=>normN(p.name)&&normN(p.name)===normN(k.name));return{bc,bn,def:bc?'up:'+bc.code:bn?'':'new'}}
+function vPrev(){const io=impPrev.d.order,mo=S.orders.find(x=>x.code===io.code),tgt=impTarget(),ppl=(Array.isArray(io.people)?io.people:[]).slice(0,200),closed=tgt&&tgt.status!=='open';
+  const head=mo?`<p><strong>Pedido “${esc(mo.title)}” (#${esc(mo.code)})</strong> já existe aqui${closed?` e está como “${esc(stLabel(mo.status))}”: volte para “Em aberto” para importar`:''}. As pessoas abaixo serão juntadas a ele; quem já está lá e não veio na mensagem continua como está.</p>`
+   :SRV?`<p><strong>Pedido “${esc(String(io.title||''))}” (#${esc(String(io.code||''))})</strong>. As pessoas abaixo serão juntadas a este pedido${closed?`, mas ele está como “${esc(stLabel(tgt.status))}”: volte para “Em aberto” para importar`:''}.</p>`
+   :`<p><strong>Pedido “${esc(String(io.title||''))}” (#${esc(String(io.code||''))})</strong> não existe aqui.</p><label class="fld"><span>O que fazer</span><select data-f="impmode"><option value="new" ${impPrev.mode!=='merge'?'selected':''}>Criar como um pedido novo</option>${S.order?`<option value="merge" ${impPrev.mode==='merge'?'selected':''}>Juntar ao pedido “${esc(S.order.title)}”</option>`:''}</select></label>`;
+  const rows=ppl.map((k,i)=>{k=k||{};const ri=rowInfo(k,tgt),v=impPrev.acts[i]??ri.def,its=[...(k.items||[]),...(k.members||[]).flatMap(m=>m&&m.items||[])].reduce((a,it)=>a+(parseInt(it&&it.qty)||0),0);
+    const sel=tgt?`<select data-f="impact" data-i="${i}" aria-label="O que fazer com ${esc(String(k.name||''))}">${ri.bn&&!v?'<option value="" selected>— escolha —</option>':''}${ri.bc?`<option value="up:${esc(ri.bc.code)}" ${v==='up:'+ri.bc.code?'selected':''}>Atualizar ${esc(nm(ri.bc))} (#${esc(ri.bc.code)})</option>`:''}${ri.bn?`<option value="up:${esc(ri.bn.code)}" ${v==='up:'+ri.bn.code?'selected':''}>É a mesma: atualizar ${esc(nm(ri.bn))} (#${esc(ri.bn.code)})</option>`:''}<option value="new" ${v==='new'?'selected':''}>Adicionar como pessoa nova</option><option value="skip" ${v==='skip'?'selected':''}>Ignorar</option></select>`:'<span class="mut">entra no pedido novo</span>';
+    return`<tr class="${ri.bn&&!v?'need':''}"><td><strong>${esc(String(k.name||'Sem nome'))}</strong> <span class="ccode">#${esc(String(k.code||'?'))}</span>${ri.bn?`<small class="dupw">Mesmo nome de um card daqui com outro código</small>`:''}</td><td class="n">${its} pct</td><td>${sel}</td></tr>`}).join('');
+  return`<div class="impask">${head}<table class="prev"><thead><tr><th>Pessoa</th><th class="n">Itens</th><th>O que fazer</th></tr></thead><tbody>${rows}</tbody></table>${goBtns('Importar',closed)}</div>`}
+function importOrder(){const d=impPrev.d,io=d.order,warn=new Set(),ppl=(Array.isArray(io.people)?io.people:[]).slice(0,200),tgt=impTarget();let res;
+  if(!tgt){if(SRV)throw new Error('Abra o pedido online em que ele vai entrar.');const o=makeOrder({...io,status:'open'},d.cs,warn);S.orders.unshift(o);S.cur=o.id;S.sample=false;res=`Pedido “${o.title}” (#${o.code}) importado com ${o.people.length} pessoa${o.people.length===1?'':'s'}.`}
+  else{if(tgt.status!=='open')throw new Error('Esse pedido não está em aberto. Volte o status para “Em aberto” para importar.');
+    const acts=ppl.map((k,i)=>impPrev.acts[i]??rowInfo(k||{},tgt).def);if(acts.some(a=>a===''))throw new Error('Escolha o que fazer com as pessoas marcadas.');
+    let up=0,nw=0,sk=0;const prev=CTX;CTX=tgt;try{ppl.forEach((k,i)=>{const a=acts[i];if(a==='skip'){sk++;return}const c=cleanCard(k||{},d.cs,warn);
+      if(a.startsWith('up:')){const old=tgt.people.find(p=>p.code===a.slice(3));if(old){c.id=old.id;c.paid=old.paid;c.delivered=old.delivered;for(const m of c.members){const om=old.members.find(x=>normN(x.name)===normN(m.name));m.paid=om?om.paid:false;m.delivered=om?om.delivered:false}
+        if(tgt.people.some(p=>p!==old&&p.code===c.code))c.code=old.code;tgt.people[tgt.people.indexOf(old)]=c;up++;return}}
+      if(tgt.people.some(p=>p.code===c.code))c.code=mkCode();c.paid=c.delivered=false;c.members.forEach(m=>m.paid=m.delivered=false);tgt.people.push(c);nw++})}finally{CTX=prev}
+    S.cur=tgt.id;res=`Importado em “${tgt.title}”: ${up} atualizada${up===1?'':'s'}, ${nw} nova${nw===1?'':'s'}${sk?`, ${sk} ignorada${sk===1?'':'s'}`:''}.`}
+  return res+warnTxt(warn)}
+/* todos os pedidos (só na versão local) */
+function ordersText(){return[`Todos os pedidos de café — ${S.orders.length} pedido${S.orders.length===1?'':'s'}`,...S.orders.map(o=>`• ${o.title} (#${o.code}) · ${stLabel(o.status).toLowerCase()} · ${brl(calc(o).total)}`),'','Código para importar os pedidos (não altere):',enc({v:1,orders:S.orders.map(orderPayload),cs:namesOf(S.orders)})].join('\n')}
+function ordAct(io,i){const m=S.orders.find(x=>x.code===io.code);return impPrev.acts[i]??(!m?'add':m.status==='open'?'merge':'skip')}
+function vPrevOrders(){const L=(impPrev.d.orders||[]).slice(0,300);
+  const rows=L.map((io,i)=>{io=io||{};const m=S.orders.find(x=>x.code===io.code),v=ordAct(io,i),np=Array.isArray(io.people)?io.people.length:0;
+    return`<tr><td><strong>${esc(String(io.title||''))}</strong> <span class="ccode">#${esc(String(io.code||'?'))}</span><small class="mut">${np} card${np===1?'':'s'} · ${esc(stLabel(io.status||'open').toLowerCase())}</small></td><td>${m?`Já existe aqui${m.status!=='open'?` (${esc(stLabel(m.status).toLowerCase())})`:''}`:'<b>Novo</b>'}</td>
+    <td><select data-f="impact" data-i="${i}">${m?`${m.status==='open'?`<option value="merge" ${v==='merge'?'selected':''}>Juntar (atualiza pelo código do card)</option>`:''}<option value="replace" ${v==='replace'?'selected':''}>Substituir pelo recebido</option>`:`<option value="add" ${v==='add'?'selected':''}>Adicionar</option>`}<option value="skip" ${v==='skip'?'selected':''}>Ignorar</option></select></td></tr>`}).join('');
+  return`<div class="impask"><p><strong>${L.length} pedido${L.length===1?'':'s'} na mensagem.</strong> “Juntar” atualiza quem tem o mesmo código de card e adiciona os novos, sem apagar ninguém. “Substituir” troca o pedido daqui inteiro pelo recebido (pagamentos e entregas marcados aqui são mantidos para os mesmos cards).</p><table class="prev"><thead><tr><th>Pedido</th><th>Situação</th><th>O que fazer</th></tr></thead><tbody>${rows}</tbody></table>${goBtns('Importar pedidos')}</div>`}
+function applyOrders(){const d=impPrev.d,L=(d.orders||[]).slice(0,300),warn=new Set();let ad=0,mg=0,rp=0;
+  L.forEach((io,i)=>{io=io||{};const m=S.orders.find(x=>x.code===io.code),a=ordAct(io,i);if(a==='skip')return;const n=makeOrder(io,d.cs,warn);
+    if(!m){S.orders.push(n);ad++;return}
+    const keep=c=>{const old=m.people.find(p=>p.code===c.code);if(old){c.id=old.id;c.paid=old.paid;c.delivered=old.delivered;for(const mm of c.members){const om=old.members.find(x=>normN(x.name)===normN(mm.name));mm.paid=om?om.paid:false;mm.delivered=om?om.delivered:false}}else{c.paid=c.delivered=false;c.members.forEach(x=>x.paid=x.delivered=false)}return old};
+    if(a==='replace'){n.people.forEach(keep);n.id=m.id;n.code=m.code;S.orders[S.orders.indexOf(m)]=n;rp++;return}
+    if(m.status!=='open')return;
+    for(const c of n.people){const old=keep(c);if(old)m.people[m.people.indexOf(old)]=c;else{if(m.people.some(p=>p.code===c.code))c.code=mkCode();m.people.push(c)}}mg++});
+  S.sample=false;return`Pedidos importados: ${ad} adicionado${ad===1?'':'s'}, ${mg} juntado${mg===1?'':'s'}, ${rp} substituído${rp===1?'':'s'}.`+warnTxt(warn)}
+/* cardápio */
+const CF=['name','region','variety','profile','notes','color'];
+function menuText(){const cs=S.catalog.coffees.map(c=>{const o={id:c.id};for(const k of CF)o[k]=c[k];o.available=!!c.available;return o});
+  return[`Cardápio de cafés — ${cs.length} cafés (${cs.filter(c=>c.available).length} disponíveis)`,...cs.map(c=>`${c.available?'✅':'⛔'} ${c.name} — ${c.region} · ${c.variety}`),'','Código para importar o cardápio (não altere):',enc({v:1,menu:{coffees:cs}})].join('\n')}
+function cleanCoffee(c){const o={};for(const k of CF)o[k]=String(c&&c[k]||'').slice(0,k==='notes'||k==='profile'?200:80);if(!/^#[0-9a-f]{3,8}$/i.test(o.color))o.color='#5b4636';o.available=!!(c&&c.available);o.id=String(c&&c.id||'').slice(0,20);return o}
+function menuMatch(c){const L=S.catalog.coffees;return L.find(x=>x.id===c.id&&normN(x.name)===normN(c.name))||L.find(x=>normN(x.name)===normN(c.name))||null}
+const menuIn=()=>(Array.isArray(impPrev.d.menu.coffees)?impPrev.d.menu.coffees:[]).slice(0,200).map(cleanCoffee);
+function vPrevMenu(){const inc=menuIn(),miss=S.catalog.coffees.filter(x=>!inc.some(c=>menuMatch(c)===x));
+  const rows=inc.map(c=>{const m=menuMatch(c),ch=m?CF.filter(k=>String(m[k]||'')!==c[k]).length+(!!m.available!==c.available?1:0):0;
+    return`<tr><td><span class="dot" style="background:${col(c.color)};margin-right:6px"></span><strong>${esc(c.name)}</strong></td><td>${!m?'<b>Novo</b>':ch?`Atualiza ${ch} campo${ch>1?'s':''}${!!m.available!==c.available?` (fica ${c.available?'disponível':'indisponível'})`:''}`:'<span class="mut">Igual</span>'}</td><td>${c.available?'Disponível':'Indisponível'}</td></tr>`}).join('');
+  return`<div class="impask"><p><strong>Cardápio com ${inc.length} cafés.</strong> Cafés com o mesmo nome são atualizados; os novos são adicionados. Nada é apagado.</p><table class="prev"><thead><tr><th>Café</th><th>O que muda</th><th>Situação</th></tr></thead><tbody>${rows}</tbody></table>
+  ${miss.length?`<label class="ck"><input type="checkbox" data-f="impoff" ${impPrev.off?'checked':''}> Marcar como indisponíveis os cafés daqui que não vieram na mensagem (${miss.map(x=>esc(x.name)).join(', ')})</label>`:''}${goBtns('Importar cardápio')}</div>`}
+function applyMenu(){const inc=menuIn(),L=S.catalog.coffees,seen=new Set();let nw=0,up=0;
+  for(const c of inc){const m=menuMatch(c);if(m){if(CF.some(k=>String(m[k]||'')!==c[k])||!!m.available!==c.available)up++;for(const k of CF)m[k]=c[k];m.available=c.available;seen.add(m)}else{const n={...c};if(!n.id||L.some(x=>x.id===n.id))n.id=uid();L.push(n);seen.add(n);nw++}}
+  let off=0;if(impPrev.off)for(const x of L)if(!seen.has(x)&&x.available){x.available=false;off++}
+  return`Cardápio importado: ${up} atualizado${up===1?'':'s'}, ${nw} novo${nw===1?'':'s'}${off?`, ${off} marcado${off===1?'':'s'} como indisponível`:''}.`}
+/* preços */
+const PF=[['p500','500g sozinho'],['p1k','kg de 1 a 2 kg'],['p2k','preço de 2 kg'],['bulkMin','atacado a partir de (kg)'],['bulkKg','kg no atacado'],['delivery','frete padrão']];
+function pricesText(){const P=S.catalog.prices;return['Tabela de preços da torrefação',`250g: ${P.p250.map((v,i)=>`${i+1} por ${brl(v)}`).join(' · ')}`,...P.t250.filter(x=>x.kg>0).map(x=>`250g a partir de ${x.min}: ${brl(x.kg)}/kg`),`500g/1kg: ${brl(P.p1k)}/kg · 2 kg ${brl(P.p2k)} · a partir de ${kgf(P.bulkMin)} kg ${brl(P.bulkKg)}/kg · 500g sozinho ${brl(P.p500)}`,`Frete padrão: ${brl(P.delivery)}`,'','Código para importar os preços (não altere):',enc({v:1,prices:P})].join('\n')}
+function cleanPrices(p){const n=v=>{const x=parseFloat(v);return isFinite(x)&&x>=0&&x<100000?x:null},o=clone(S.catalog.prices);p=p&&typeof p==='object'?p:{};
+  if(Array.isArray(p.p250))p.p250.slice(0,4).forEach((v,i)=>{const x=n(v);if(x!==null)o.p250[i]=x});
+  if(Array.isArray(p.t250))o.t250=p.t250.slice(0,6).map(t=>({min:Math.max(1,Math.round(n(t&&t.min)||1)),kg:n(t&&t.kg)||0}));
+  for(const[k]of PF){const x=n(p[k]);if(x!==null)o[k]=x}return o}
+function vPrevPrices(){const P=S.catalog.prices,N=cleanPrices(impPrev.d.prices),rows=[];
+  P.p250.forEach((v,i)=>{if(v!==N.p250[i])rows.push([`${i+1} pacote${i?'s':''} de 250g`,brl(v),brl(N.p250[i])])});
+  const ts=t=>t.filter(x=>x.kg>0).map(x=>`${x.min}+: ${brl(x.kg)}/kg`).join(' · ')||'—';if(ts(P.t250)!==ts(N.t250))rows.push(['Faixas de 250g por kg',ts(P.t250),ts(N.t250)]);
+  for(const[k,l]of PF)if(P[k]!==N[k])rows.push([l,k==='bulkMin'?kgf(P[k])+' kg':brl(P[k]),k==='bulkMin'?kgf(N[k])+' kg':brl(N[k])]);
+  return`<div class="impask">${rows.length?`<p><strong>${rows.length} preço${rows.length>1?'s':''} vão mudar:</strong> (vale para os pedidos em aberto; os outros guardam os preços que tinham)</p><table class="prev"><thead><tr><th>Item</th><th>Atual</th><th>Recebido</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r[0])}</td><td class="mut">${esc(r[1])}</td><td><strong>${esc(r[2])}</strong></td></tr>`).join('')}</tbody></table>${goBtns('Aplicar preços')}`:`<p>Os preços recebidos são iguais aos daqui. Nada a mudar.</p>${goBtns('Ok',true)}`}</div>`}
+function applyPrices(){S.catalog.prices=cleanPrices(impPrev.d.prices);return'Preços atualizados.'}
 function note(t){const out=document.getElementById('out');if(out)out.innerHTML=`<p>${esc(t)}</p>`}
 async function giveFile(name,data){
   if(dl){try{await dl.save({filename:name,data});note('Arquivo salvo.');return}catch(e){note(e&&e.code==='declined'?'Download cancelado.':'Não foi possível baixar nesta visualização.');return}}
@@ -526,8 +638,22 @@ app.addEventListener('click',async e=>{
   if(act==='copy'){const C=inOrder(view())?calc():null,t=text(d.k,C),out=document.getElementById('out');let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(err){}
     out.innerHTML=`<p>${ok?'Copiado! Cole no WhatsApp.':'Selecione o texto abaixo e copie.'}</p><textarea readonly aria-label="Texto para copiar"></textarea>`;const ta=out.querySelector('textarea');ta.value=t;if(!ok){ta.focus();ta.select()}return}
   if(act==='save')return save();
-  if(act==='imp-toggle'){impOpen=!impOpen;impMsg='';render();if(impOpen)document.getElementById('imp')?.focus();return}
-  if(act==='do-import'){const t=document.getElementById('imp').value;try{if(S.order.status!=='open')throw new Error('Este pedido não está em aberto. Volte o status para importar.');impMsg=importCard(t);touch(true);document.getElementById('imp').value=''}catch(err){impMsg='Não deu para importar: '+(err&&err.message||'código inválido.');render()}return}
+  if(act==='imp-toggle'){const was=impOpen;closePanels();impOpen=!was;render();if(impOpen)document.getElementById('imp')?.focus();return}
+  if(act==='imp-cancel'){impPrev=null;render();return}
+  if(act==='imp-go'){try{const t=impPrev.type;impMsg=t==='order'?importOrder():t==='menu'?applyMenu():t==='prices'?applyPrices():applyOrders();impPrev=null;touch(true)}catch(err){impMsg='Não deu para importar: '+(err&&err.message||'erro.');render()}return}
+  if(act==='do-import'||act==='imp-choice'){const t=act==='imp-choice'?pendImp:(document.getElementById('imp')?.value||'');
+    try{let dd;try{dd=dec(t)}catch(err){throw new Error(/CAFE:/.test(t)?'o código está incompleto ou foi alterado. Copie a mensagem inteira de novo.':'não achei o código CAFE: na mensagem.')}
+      const ty=typeOf(dd);if(!ty)throw new Error('código inválido.');if(!impTypes().includes(ty))throw new Error(wrongPlace(ty));
+      if(ty!=='card'){impPrev={type:ty,d:dd,mode:SRV?'merge':'new',acts:{},off:false};impAsk='';pendImp='';impMsg='';render();return}
+      const res=importCard(dd,act==='imp-choice'?d.c:undefined);
+      if(res&&res.ask){pendImp=t;impAsk=res;impMsg='';render();return}
+      pendImp='';impAsk='';impMsg=res;touch(true)}
+    catch(err){pendImp='';impAsk='';impMsg='Não deu para importar: '+(err&&err.message||'código inválido.');render()}return}
+  if(act==='share'||act==='share-order'){const k=act==='share'?d.k:'order',o=act==='share-order'?S.orders.find(x=>x.id===d.oid):S.order;
+    if(act==='share'&&shareTxt&&shareKind===k){shareTxt='';render();return}
+    impOpen=false;impPrev=null;shareKind=k;shareTxt=k==='order'?orderText(o):k==='menu'?menuText():k==='prices'?pricesText():ordersText();shareOk=false;try{await navigator.clipboard.writeText(shareTxt);shareOk=true}catch(err){}
+    render();const ta=document.getElementById('shr');if(ta){ta.scrollIntoView({block:'nearest'});if(!shareOk){ta.focus();ta.select()}}return}
+  if(act==='share-close'){shareTxt='';render();return}
   if(act==='send-card'){const t=cardText(person(d.pid)),out=document.querySelector(`[data-co="${d.pid}"]`);let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(err){}
     out.innerHTML=`<p>${ok?'Copiado! Mande essa mensagem para quem organiza o pedido.':'Selecione o texto abaixo, copie e mande para quem organiza o pedido.'}</p><textarea readonly rows="6" aria-label="Mensagem para enviar"></textarea>`;const ta=out.querySelector('textarea');ta.value=t;if(!ok){ta.focus();ta.select()}return}
   if(act==='friend-file'){const st=JSON.parse(JSON.stringify({...S,rev:Date.now()}));const fo=S.orders.find(o=>o.id===(d.oid||S.cur));st.orders=st.orders.filter(o=>o.id===fo.id);st.cur=fo.id;st.history=[];st.sample=false;await giveFile(`Pedido de cafe ${String(fo.title).replace(/[^\p{L}\p{N} _.-]/gu,'').trim()}.html`,doc(st));return}
@@ -535,7 +661,7 @@ app.addEventListener('click',async e=>{
   if(act==='png'){note('Gerando imagem…');const blob=await sheetPNG();if(blob)await giveFile(`Pedido ${String(S.order.title).replace(/[^\p{L}\p{N} _.-]/gu,'').trim()||'cafe'}.png`,blob);else note('Não foi possível gerar a imagem.');return}
   if(act==='print'){try{window.print()}catch(err){}return}
   if(act==='export'){await giveFile(`Pedido ${SRV.num}.html`,doc({rev:Date.now(),sample:false,catalog:S.catalog,orders:[S.order],cur:S.order.id,history:[]}));return}
-  if(act==='add-person'){const p={id:uid(),name:'',paid:false,items:[newItem()],members:[]};S.order.people.push(p);touch(true);document.querySelector(`.pname[data-pid="${p.id}"]`)?.focus();return}
+  if(act==='add-person'){const p={id:uid(),code:mkCode(),name:'',paid:false,items:[newItem()],members:[]};S.order.people.push(p);touch(true);document.querySelector(`.pname[data-pid="${p.id}"]`)?.focus();return}
   if(act==='add-mem'){const m={id:uid(),name:'',payer:'resp',paid:false,items:[newItem()]};person(d.pid).members.push(m);touch(true);document.querySelector(`.mname[data-mid="${m.id}"]`)?.focus();return}
   if(act==='del-person'){if(prev!=='dp'+d.pid){confirmKey='dp'+d.pid;render();return}S.order.people=S.order.people.filter(p=>p.id!==d.pid);if(!S.order.people.length)S.sample=false}
   else if(act==='del-mem'){if(prev!=='dm'+d.mid){confirmKey='dm'+d.mid;render();return}const p=person(d.pid);p.members=p.members.filter(m=>m.id!==d.mid)}
@@ -546,12 +672,12 @@ app.addEventListener('click',async e=>{
   else if(act==='grind')item(d.pid,d.mid,d.iid).grind=d.g;
   else if(act==='inc')item(d.pid,d.mid,d.iid).qty++;
   else if(act==='dec'){const it=item(d.pid,d.mid,d.iid);if(it.qty>1)it.qty--;else{const o=owner(d.pid,d.mid);o.items=o.items.filter(i=>i!==it)}}
-  else if(act==='open-order'){S.cur=d.oid;dadosOpen=null;impOpen=false;if(view()==='pedido')render();else location.hash='pedido';return}
-  else if(act==='new-order'){const src=S.orders[0],ex=n=>/\(exemplo\)/.test(n),o={id:uid(),status:'open',title:'Novo pedido',date:today(),address:src?src.address:'',contact:src?src.contact:'',obs:'',split:src?src.split:false,
+  else if(act==='open-order'){S.cur=d.oid;dadosOpen=null;closePanels();if(view()==='pedido')render();else location.hash='pedido';return}
+  else if(act==='new-order'){const src=S.orders[0],ex=n=>/\(exemplo\)/.test(n),o={id:uid(),code:mkCode(),status:'open',title:'Novo pedido',date:today(),address:src?src.address:'',contact:src?src.contact:'',obs:'',split:src?src.split:false,
       delivery:S.catalog.prices.delivery,deliveryMode:src?src.deliveryMode:'split',share:src?src.share:'sep',pix:src?src.pix:'',
-      people:(src?src.people:[]).filter(p=>!ex(p.name)).map(p=>({id:uid(),name:p.name,paid:false,items:[],members:p.members.filter(m=>!ex(m.name)).map(m=>({id:uid(),name:m.name,payer:m.payer,paid:false,items:[]}))}))};
+      people:(src?src.people:[]).filter(p=>!ex(p.name)).map(p=>({id:uid(),code:p.code,name:p.name,paid:false,items:[],members:p.members.filter(m=>!ex(m.name)).map(m=>({id:uid(),name:m.name,payer:m.payer,paid:false,items:[]}))}))};
     S.orders.unshift(o);S.cur=o.id;S.sample=false;dadosOpen=null;touch(false);location.hash='pedido';return}
-  else if(act==='dup-order'){const src=S.orders.find(x=>x.id===d.oid),o=clone(src);o.id=uid();o.status='open';delete o.closedAt;delete o.frozen;o.title='Cópia de '+src.title;o.date=today();
+  else if(act==='dup-order'){const src=S.orders.find(x=>x.id===d.oid),o=clone(src);o.id=uid();o.code=mkCode();o.status='open';delete o.closedAt;delete o.frozen;o.title='Cópia de '+src.title;o.date=today();
     for(const p of o.people){p.paid=p.delivered=false;for(const m of p.members)m.paid=m.delivered=false}S.orders.unshift(o);S.cur=o.id;dadosOpen=null;touch(false);location.hash='pedido';return}
   else if(act==='del-order'){if(prev!=='do'+d.oid){confirmKey='do'+d.oid;render();return}S.orders=S.orders.filter(x=>x.id!==d.oid);if(!S.orders.some(x=>x.id===S.cur))S.cur=(S.orders[0]||{}).id||''}
   else if(act==='avail'){const c=gcoffee(d.cid);c.available=!c.available}
@@ -563,6 +689,7 @@ app.addEventListener('click',async e=>{
 });
 function field(e,full){
   const t=e.target,d=t.dataset;if(!d.f)return;const o=S.order;
+  if(d.f==='impoff'){impPrev.off=t.checked;return}if(d.f==='impact'){impPrev.acts[+d.i]=t.value;render();return}if(d.f==='impmode'){impPrev.mode=t.value;impPrev.acts={};render();return}
   if(d.f==='ostatus'){o.status=t.value;if(t.value==='open'){delete o.frozen;delete o.closedAt}else{if(!o.frozen)o.frozen=plainCatalog(S.catalog);if(!o.closedAt)o.closedAt=today()}full=true}
   else if(d.f==='otitle')o.title=t.value;else if(d.f==='odate')o.date=t.value;
   else if(d.f==='oaddr')o.address=t.value;else if(d.f==='ocont')o.contact=t.value;else if(d.f==='oobs')o.obs=t.value;else if(d.f==='opix')o.pix=t.value;
@@ -578,10 +705,10 @@ function field(e,full){
   touch(full);
 }
 app.addEventListener('input',e=>{if(e.target.tagName!=='SELECT'&&e.target.type!=='checkbox')field(e,false)});
-app.addEventListener('change',e=>{const t=e.target;if(t.tagName==='SELECT'||t.type==='checkbox')field(e,true);else if(t.dataset.f==='pname'){if(!t.dataset.mid){const p=person(t.dataset.pid);document.querySelectorAll(`[data-rn="${t.dataset.pid}"]`).forEach(e=>e.textContent=nm(p)+(e.dataset.suf||''))}}else if(t.dataset.f==='odel')refreshPeople();else if(t.dataset.f==='cf'){if(ptr)pend=true;else render()}});
+app.addEventListener('change',e=>{const t=e.target;if(t.tagName==='SELECT'||t.type==='checkbox')field(e,true);else if(t.dataset.f==='pname'){if(!t.dataset.mid){const p=person(t.dataset.pid);document.querySelectorAll(`[data-rn="${t.dataset.pid}"]`).forEach(e=>e.textContent=nm(p)+(e.dataset.suf||''));document.querySelectorAll('[data-dw]').forEach(el=>{const q=person(el.dataset.dw);if(q)el.innerHTML=dupHtml(q)})}}else if(t.dataset.f==='odel')refreshPeople();else if(t.dataset.f==='cf'){if(ptr)pend=true;else render()}});
 app.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('dados'))dadosOpen=e.target.open},true);
 let ptr=false,pend=false;document.addEventListener('pointerdown',()=>{ptr=true},true);document.addEventListener('pointerup',()=>{ptr=false;if(pend){pend=false;setTimeout(render,0)}},true);
-addEventListener('hashchange',()=>{confirmKey='';render();scrollTo(0,0)});
+addEventListener('hashchange',()=>{confirmKey='';closePanels();render();scrollTo(0,0)});
 
 function doc(state){
   const clean=clone(state);clean.catalog=plainCatalog(clean.catalog);

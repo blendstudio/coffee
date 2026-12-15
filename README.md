@@ -15,6 +15,8 @@ Pedido de café em grupo. O mesmo app funciona online (com servidor) e como um a
 - **Pedido:** status, dados do pedido (nome, data, endereço, contato, frete, como dividir o frete, texto da cobrança/Pix, observações), as pessoas e seus cafés, e o resumo com pagamentos e entregas.
 - **Para a torrefação:** a folha para mandar à torrefação (imagem, texto para WhatsApp, imprimir).
 
+**Compartilhar e importar:** o botão de compartilhar (no pedido, no cardápio, nos preços e na lista de pedidos) copia uma mensagem com um código `CAFE:…`; quem recebe cola em "Importar" e vê uma prévia do que vai mudar antes de aplicar. Serve para o pedido de uma pessoa, um pedido inteiro, todos os pedidos (só na versão local), o cardápio e os preços (online, só com o PIN de administrador). Cada pedido e cada pessoa têm um código curto (`#B2XCE`), que identifica quem é quem ao importar: se chegar alguém com o mesmo nome e outro código, o app pergunta se é a mesma pessoa. Dá para pegar um pedido feito na versão local e importar dentro de um pedido online.
+
 **Status do pedido:** Em aberto → Enviado → Aguardando resposta → Aguardando envio → Recebido. Ao sair de "Em aberto", o pedido guarda uma cópia dos cafés e preços daquele momento, então mudanças na tabela geral não alteram pedidos já enviados. Os itens ficam travados, mas ainda dá para marcar quem pagou e quem recebeu. Voltar para "Em aberto" destrava e passa a usar a tabela atual.
 
 ## Versão online
