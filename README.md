@@ -23,13 +23,17 @@ Pedido de café em grupo. O mesmo app funciona online (com servidor) e como um a
 
 Um servidor pequeno (Node, sem dependências):
 
-- **Número do pedido** `AAAAMM` + sequência de 4 dígitos que recomeça todo mês, no horário de Brasília: `2026120001`, `2026120002`, …
-- **PIN de 4 dígitos** por pedido, escolhido por quem cria. Sem ele não dá para ver nem editar o pedido; o PIN é pedido toda vez que alguém abre. Depois de 8 PINs errados, o pedido fica bloqueado por 15 minutos.
-- **PIN de administrador** (`ADMIN_PIN`) para editar cardápio e preços. Sem ele, todo mundo vê, mas ninguém edita. Se a variável não estiver configurada, a edição fica desligada.
-- **A lista de pedidos** mostra só número, nome, status, data e quantas pessoas.
-- **Salva sozinho** alguns instantes depois de cada alteração. Se duas pessoas salvam ao mesmo tempo, quem salvou depois recebe a versão mais nova e um aviso para conferir.
-- **Copiar convite** gera a mensagem com o link e o PIN para mandar no grupo.
-- **Usar sem internet:** a aba Pedidos oferece a versão local com o cardápio e os preços atuais, e cada pedido pode ser baixado como arquivo.
+- **Conta:** cada pessoa cria uma conta com nome, apelido (para entrar) e senha. No perfil dá para cadastrar a chave Pix, que vai no fim das cobranças dos pedidos que ela criar.
+- **Pedidos:** quem cria é o dono. Ele preenche o local de entrega (nome e endereço), o frete e o resto dos dados, e manda o convite no WhatsApp. O link é `/order/<UUID>`, impossível de adivinhar. Quem abre o link, entra na conta e clica em "Entrar no pedido" vira participante.
+- **Quem mexe no quê:** o participante mexe só no próprio card (e nas pessoas do subgrupo dele). O dono mexe em tudo e cadastra quem não tem conta; quem tiver conta depois pode "assumir" esse card. O servidor confere cada mudança.
+- **Meus pedidos:** a lista mostra só os pedidos de que a pessoa participa.
+- **Conversa e alterações:** cada pedido tem uma conversa, junto com o histórico do que mudou (quem entrou, frete, status, itens). Se o dono altera o card de alguém, a pessoa vê o aviso no próprio card e na conversa.
+- **Pedido feito:** quando o status sai de "Em aberto", ninguém muda mais os itens, e o pedido guarda os cafés e preços daquele momento. O dono ainda marca quem pagou e quem recebeu.
+- **WhatsApp:** os botões abrem o WhatsApp com a mensagem pronta para você escolher o contato ou o grupo: convite, rateio do grupo, cobrança de cada pessoa (valor, o que pediu e a chave Pix) e a folha para a torrefação. Não guardamos o telefone de ninguém.
+- **Número do pedido** `AAAAMM` + sequência de 4 dígitos que recomeça todo mês, no horário de Brasília, para conversar com a torrefação.
+- **Pedidos antigos (número + PIN):** continuam lá. Quem abrir com o número e o PIN vira o dono (ou participante, se já tiver dono) e o pedido passa a aparecer na lista.
+- **PIN de administrador** (`ADMIN_PIN`) para editar cardápio e preços. Sem ele, todo mundo vê, mas ninguém edita.
+- **Do arquivo para o online:** dentro de um pedido online, "Importar" aceita um pedido feito na versão local; o participante só importa o próprio card. Também dá para baixar o pedido como arquivo.
 
 ### Rodar na sua máquina
 
@@ -40,7 +44,7 @@ ADMIN_PIN=1234 npm start   # http://localhost:3000, dados em ./data
 npm test
 ```
 
-Variáveis de ambiente: `PORT` (padrão 3000), `DATA_DIR` (padrão `./data`) e `ADMIN_PIN`. Os dados ficam em `DATA_DIR/catalog.json` (cardápio e preços) e `DATA_DIR/orders/<número>.json` (um por pedido), então o backup é copiar essa pasta.
+Variáveis de ambiente: `PORT` (padrão 3000), `DATA_DIR` (padrão `./data`), `ADMIN_PIN` e, opcional, `SESSION_SECRET` (sem ela, a chave das sessões é criada em `DATA_DIR/secret`). Os dados ficam em `DATA_DIR/catalog.json` (cardápio e preços), `DATA_DIR/users.json` (contas, com senha em hash) e `DATA_DIR/orders/<uuid>.json` (um por pedido), então o backup é copiar essa pasta.
 
 ### Publicar
 
@@ -58,4 +62,4 @@ Abra o `coffee.html` direto no navegador (duplo clique). Tudo fica salvo no pró
 
 ## Contribuindo
 
-O `main` é protegido: mudanças entram por pull request, com uma aprovação e o CI (`npm test`) passando.
+Rode `npm test` antes de subir.
