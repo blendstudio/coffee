@@ -1,6 +1,6 @@
 # coffee
 
-Pedido de café em grupo. O mesmo app funciona online (com servidor) e como um arquivo só, sem internet.
+Café Texanos: pedido de café em grupo. O mesmo app funciona online (com servidor) e como um arquivo só, sem internet.
 
 ## Como o app é organizado
 
