@@ -83,6 +83,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;p
 a.btn{display:inline-flex;align-items:center;text-decoration:none}
 #out textarea{width:100%;min-height:170px;border:1px solid var(--line);border-radius:8px;padding:10px;font:14px/1.45 ui-monospace,monospace;background:var(--bg);color:var(--ink)}
 #out p{margin:4px 0;font-size:14px;color:var(--acc);font-weight:600}
+.pres{margin:28px 0}.pres h2{font-family:Oswald,sans-serif;text-transform:uppercase;border-bottom:3px solid var(--ink);display:inline-block;margin:0 0 14px}.pcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}.pcols h3{margin:0 0 6px;font-size:15px;text-transform:uppercase}.pcols ul{list-style:none;margin:0;padding:0}.pcols li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:5px 0}
 .menuhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}.menuhead p{flex:1 1 320px;margin:0}
 .labels{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:18px}
 .lab{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;border:1px solid var(--line);border-radius:4px;padding:12px;background:var(--bg);box-shadow:0 2px 0 var(--line)}
@@ -221,7 +222,7 @@ const placeTxt=o=>[o.place,o.address].filter(Boolean).join(' — ');
 const STATUS=[['open','Em aberto'],['sent','Enviado'],['awaiting_reply','Aguardando resposta'],['awaiting_shipment','Aguardando envio'],['received','Recebido']];
 const stLabel=s=>(STATUS.find(x=>x[0]===s)||[0,s==='closed'?'Fechado':'Em aberto'])[1];
 const statusSel=o=>`<label class="fld stsel"><span>Status</span><select data-f="ostatus" ${isOwner()?'':'disabled'}>${[...STATUS,...(STATUS.some(x=>x[0]===o.status)?[]:[[o.status,stLabel(o.status)]])].map(([k,l])=>`<option value="${k}" ${k===o.status?'selected':''}>${l}</option>`).join('')}</select></label>`;
-const GV=[['pedidos','Pedidos'],['cardapio','Cardápio'],['precos','Preços'],...(SRV?[['perfil','Perfil']]:[])],OV=[['pedido','Pedido'],['fornecedor','Para a torrefação']];
+const GV=[['pedidos','Pedidos'],['cardapio','Cardápio'],['precos','Preços'],...(SRV?[['perfil','Perfil']]:[])],OV=[['pedido','Pedido'],['cafes','Cardápio'],['fornecedor','Para a torrefação']];
 const inOrder=v=>OV.some(x=>x[0]===v);
 function view(){const h=location.hash.slice(1);if(PAGE==='order')return inOrder(h)?h:'pedido';if(PAGE==='local'&&inOrder(h)&&S.order)return h;return GV.some(x=>x[0]===h)?h:'pedidos'}
 function tier250(n,P){let t=null;for(const x of P.t250)if(x.kg>0&&n>=x.min&&(!t||x.min>t.min))t=x;return t}
@@ -317,8 +318,8 @@ function render(){
   const v=view();
   if(inOrder(v)){
     const o=S.order,C=calc();
-    app.innerHTML=`<header class="top"><a class="back" href="${PAGE==='order'?'/':'#pedidos'}">← Pedidos</a><h1 class="brand">${LOGO}<span class="bt">${esc(o.title||'Sem nome')}</span></h1><p>${oHead(C)}</p>${tabs(OV,v)}</header><main>${v==='pedido'?vPedido(C):vSup()}</main>${vBar()}`;
-    if(v==='pedido'){renderSum(C);lockPeople();renderTimeline()}else renderSheet(C);
+    app.innerHTML=`<header class="top"><a class="back" href="${PAGE==='order'?'/':'#pedidos'}">← Pedidos</a><h1 class="brand">${LOGO}<span class="bt">${esc(o.title||'Sem nome')}</span></h1><p>${oHead(C)}</p>${tabs(OV,v)}</header><main>${v==='pedido'?vPedido(C):v==='cafes'?vCafes():vSup()}</main>${vBar()}`;
+    if(v==='pedido'){renderSum(C);lockPeople();renderTimeline()}else if(v==='fornecedor')renderSheet(C);
     return}
   app.innerHTML=`<header class="top"><h1 class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 100 100"><mask id="beanm"><rect width="100" height="100" fill="#fff"/><path d="M30 18c22 14 4 38 26 64" stroke="#000" stroke-width="7" fill="none" stroke-linecap="round" transform="rotate(30 50 50) translate(-6 0)"/></mask><ellipse cx="50" cy="50" rx="30" ry="42" transform="rotate(30 50 50)" fill="#fff" mask="url(#beanm)"/></svg></span><span class="bt">Café Texanos</span></h1><p>${gHead()}</p>${tabs(GV,v)}</header><main>${v==='cardapio'?vMenu():v==='precos'?vPrices():v==='perfil'?vPerfil():vOrders()}</main>${vBar()}`;
   if(!canEditCatalog()&&v==='precos')app.querySelectorAll('.ptab input').forEach(e=>e.disabled=true);
@@ -441,6 +442,16 @@ function vMenu(){
   return`${adminBar()}<div class="menuhead"><p>${ed?'Ligue só os cafés que a torrefação tem nesta rodada. Os desligados somem da escolha nos pedidos em aberto, mas ficam guardados para quando voltarem.':'Cafés da torrefação. Os pedidos em aberto escolhem a partir deste cardápio.'}</p>
   <button class="btn ghost" data-act="copy" data-k="menu">Copiar cardápio</button>${ed?'<button class="btn" data-act="add-coffee">+ Novo café</button>':''}${tools('menu','o cardápio')}</div>${vPanels()}<div id="out" style="margin-bottom:16px"></div>
   <div class="labels">${S.catalog.coffees.map(c=>vCoffee(c,ed)).join('')}</div>`;
+}
+function vCafes(){
+  const o=S.order,K=cat(o),G=K.prices,cs=K.coffees.filter(c=>c.available),tiers=G.t250.filter(x=>x.kg>0).sort((a,b)=>a.min-b.min);
+  const li=(a,b)=>`<li><span>${a}</span><b>${b}</b></li>`;
+  return`<p class="note">${o.status==='open'?'Cafés que dá para escolher neste pedido. Para colocar o seu, volte em <a href="#pedido">Pedido</a>.':'Cardápio e preços do momento em que este pedido foi feito.'}</p>
+  <div class="labels">${cs.length?cs.map(c=>vCoffee(c,false)).join(''):'<p class="mut">Nenhum café disponível.</p>'}</div>
+  <section class="pres"><h2>Preços</h2><div class="pcols"><div><h3>250g</h3><ul>${[1,2,3,4].map(n=>li(n+(n>1?' pacotes':' pacote'),brl(G.p250[n-1]))).join('')}${tiers.map(x=>li(`${x.min} ou mais`,`${brl(x.kg/4)} cada`)).join('')}</ul></div>
+  <div><h3>500g e 1kg</h3><ul>${li('1 pacote de 500g sozinho',brl(G.p500))}${li('por kg',brl(G.p1k)+'/kg')}${li('a partir de 2 kg',brl(G.p2k/2)+'/kg')}${li(`a partir de ${kgf(G.bulkMin)} kg`,brl(G.bulkKg)+'/kg')}</ul></div>
+  <div><h3>Entrega</h3><ul>${li('frete do pedido',brl(+o.delivery||0))}</ul></div></div>
+  <p class="mut">Os descontos de 500g e 1kg valem pelo total em kg do grupo todo.</p></section>`;
 }
 function vCoffee(c,ed){
   const open=ed&&c._edit,a=`data-cid="${esc(c.id)}"`;
