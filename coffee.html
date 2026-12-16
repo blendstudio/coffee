@@ -302,6 +302,7 @@ function text(kind,C){
   t+=`\nPreços\n250g: 1 por ${brl(G.p250[0])} · 2 por ${brl(G.p250[1])} · 3 por ${brl(G.p250[2])} · 4 por ${brl(G.p250[3])}${G.t250.filter(x=>x.kg>0).sort((a,b)=>a.min-b.min).map(x=>` · ${x.min}+: ${brl(x.kg/4)} cada (${brl(x.kg)}/kg)`).join('')}\n500g e 1kg, pelo total em kg do grupo: ${brl(G.p1k)}/kg · a partir de 2 kg ${brl(G.p2k/2)}/kg · a partir de ${kgf(G.bulkMin)} kg ${brl(G.bulkKg)}/kg (1 pacote de 500g sozinho: ${brl(G.p500)})\nFrete (entrega BH): ${brl(o&&inOrder(view())?+o.delivery:G.delivery)}\n\nOs descontos valem pro pedido do grupo todo — responda com café, tamanho e se quer em grão ou moído.`;
   return t;
 }
+const LOGO=`<span class="logo" aria-hidden="true"><svg viewBox="0 0 100 100"><mask id="beanm"><rect width="100" height="100" fill="#fff"/><path d="M30 18c22 14 4 38 26 64" stroke="#000" stroke-width="7" fill="none" stroke-linecap="round" transform="rotate(30 50 50) translate(-6 0)"/></mask><ellipse cx="50" cy="50" rx="30" ry="42" transform="rotate(30 50 50)" fill="#fff" mask="url(#beanm)"/></svg></span>`;
 const bean=`<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="50" rx="30" ry="42" transform="rotate(30 50 50)" fill="#fff"/><path d="M30 18c22 14 4 38 26 64" stroke="currentColor" stroke-width="7" fill="none" stroke-linecap="round" transform="rotate(30 50 50) translate(-6 0)"/></svg>`;
 const tabs=(list,v)=>`<nav class="tabs">${list.map(([h,l])=>`<a href="#${h}" class="${v===h?'on':''}">${l}</a>`).join('')}</nav>`;
 function oHead(C){const o=S.order;return`${SRV?`Nº ${OI?OI.num:''}`:`#${o.code}`} · ${stLabel(o.status)} · ${C.act.length} pessoa${C.act.length===1?'':'s'} · ${brl(C.total)}`}
@@ -316,7 +317,7 @@ function render(){
   const v=view();
   if(inOrder(v)){
     const o=S.order,C=calc();
-    app.innerHTML=`<header class="top"><a class="back" href="${PAGE==='order'?'/':'#pedidos'}">← Pedidos</a><h1>${esc(o.title||'Sem nome')}</h1><p>${oHead(C)}</p>${tabs(OV,v)}</header><main>${v==='pedido'?vPedido(C):vSup()}</main>${vBar()}`;
+    app.innerHTML=`<header class="top"><a class="back" href="${PAGE==='order'?'/':'#pedidos'}">← Pedidos</a><h1 class="brand">${LOGO}<span class="bt">${esc(o.title||'Sem nome')}</span></h1><p>${oHead(C)}</p>${tabs(OV,v)}</header><main>${v==='pedido'?vPedido(C):vSup()}</main>${vBar()}`;
     if(v==='pedido'){renderSum(C);lockPeople();renderTimeline()}else renderSheet(C);
     return}
   app.innerHTML=`<header class="top"><h1 class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 100 100"><mask id="beanm"><rect width="100" height="100" fill="#fff"/><path d="M30 18c22 14 4 38 26 64" stroke="#000" stroke-width="7" fill="none" stroke-linecap="round" transform="rotate(30 50 50) translate(-6 0)"/></mask><ellipse cx="50" cy="50" rx="30" ry="42" transform="rotate(30 50 50)" fill="#fff" mask="url(#beanm)"/></svg></span><span class="bt">Café Texanos</span></h1><p>${gHead()}</p>${tabs(GV,v)}</header><main>${v==='cardapio'?vMenu():v==='precos'?vPrices():v==='perfil'?vPerfil():vOrders()}</main>${vBar()}`;
@@ -337,7 +338,7 @@ function vLegacy(){return`<header class="top"><a class="back" href="/">← Pedid
   <main><form class="gate" id="legacy"><label class="fld"><span>PIN do pedido (4 dígitos)</span><input name="pin" inputmode="numeric" maxlength="4" autocomplete="off" required></label>
   <button class="btn">Abrir pedido</button>${fmsg('legacy')}<p class="mut" style="margin:0">Com o PIN certo, o pedido passa a aparecer na sua lista. Se ninguém ainda tiver aberto ele assim, você vira o dono.</p></form></main>`}
 function vJoin(){const g=GUEST,open=g.status==='open',pl=placeTxt(g);
-  return`<header class="top"><a class="back" href="/">← Pedidos</a><h1>${esc(g.title||'Pedido de café')}</h1><p>${g.owner?`Pedido de ${esc(g.owner.name)}`:'Pedido'} · ${g.people} card${g.people===1?'':'s'}</p></header>
+  return`<header class="top"><a class="back" href="/">← Pedidos</a><h1 class="brand">${LOGO}<span class="bt">${esc(g.title||'Pedido de café')}</span></h1><p>${g.owner?`Pedido de ${esc(g.owner.name)}`:'Pedido'} · ${g.people} card${g.people===1?'':'s'}</p></header>
   <main><div class="gate">${pl?`<p style="margin:0"><strong>Entrega:</strong> ${esc(pl)}</p>`:''}${open?`<p style="margin:0">Você foi convidado para este pedido. Entrando, você coloca o seu café e acompanha a conta.</p><button class="btn" data-act="join">Entrar no pedido</button>`:`<p class="gmsg">Este pedido já foi feito (${esc(stLabel(g.status))}): não dá mais para entrar.</p>`}${fmsg('join')}</div></main>`}
 function vPerfil(){
   return`<div class="cols"><form id="profile"><h2 class="hh">Perfil</h2><p class="mut" style="margin:0">Você entra como <strong>@${esc(ME.user)}</strong>.</p>
@@ -573,7 +574,7 @@ async function sheetPNG(){
 }
 function touch(full){dirty=true;msg='';if(SRV){clearTimeout(srvTimer);srvTimer=setTimeout(save,1200)}else try{localStorage.setItem('cafe-grupo-draft',JSON.stringify({base:BASE,state:S}))}catch(e){}
   if(full)return render();
-  if(inOrder(view())){const C=calc();renderSum(C);renderSheet(C);const t=document.querySelector('.top p');if(t)t.textContent=oHead(C);const h=document.querySelector('.top h1');if(h)h.textContent=S.order.title||'Sem nome';const ds=document.querySelector('.dados summary .mut');if(ds)ds.textContent=dadosSummary(S.order)}
+  if(inOrder(view())){const C=calc();renderSum(C);renderSheet(C);const t=document.querySelector('.top p');if(t)t.textContent=oHead(C);const h=document.querySelector('.top h1 .bt')||document.querySelector('.top h1');if(h)h.textContent=S.order.title||'Sem nome';const ds=document.querySelector('.dados summary .mut');if(ds)ds.textContent=dadosSummary(S.order)}
   bar()}
 function bar(){const b=document.querySelector('.bar');if(b)b.remove();if(!SRV||ME)app.insertAdjacentHTML('beforeend',vBar())}
 const person=id=>S.order.people.find(p=>p.id===id);
